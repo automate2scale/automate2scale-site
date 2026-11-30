@@ -87,6 +87,8 @@ button{font:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--body);font-size:15px;font-weight:700;padding:15px 24px;border-radius:3px;text-decoration:none;border:1.5px solid var(--blue);background:var(--blue);color:var(--on-blue);cursor:pointer;transition:filter .15s,background .15s,border-color .15s,transform .15s;min-height:48px;text-align:center}
 .btn:hover{filter:brightness(1.1)}
 .btn .ar{transition:transform .15s}
+.btn.fbb{flex-direction:column;gap:2px;line-height:1.2;padding-top:11px;padding-bottom:11px}
+.btn.fbb small{font-size:12px;font-weight:600;opacity:.85}
 .btn:hover .ar{transform:translateX(3px)}
 .btn.ghost{background:transparent;color:var(--blue);border-color:var(--rule)}
 .btn.ghost:hover{border-color:var(--blue);filter:none}
@@ -1043,9 +1045,10 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <h1 class="h1">Replace founder hustle with an <span class="hl">AI-Powered Operating System</span>.</h1>
         <p class="lede">For owner-operated and founder-led organizations looking to scale. We align your leadership team, automate your revenue engine and add AI capacity, so growth stops depending on you remembering, deciding and following up.</p>
         <div class="acts">
-          <a class="btn" href="#session">Book a Strategy Session <span class="ar">→</span></a>
+          <a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a>
+          <a class="btn ghost" href="#scorecard">Where is your business actually stuck? <span class="ar">→</span></a>
         </div>
-        <p class="microline">Complimentary · 30 minutes · you leave with a written next step, whether or not we work together</p>
+        <p class="microline">Your Free Build Blueprint arrives within 24 hours · The Readiness Scorecard takes about 10 minutes</p>
         <a class="sublink" href="#session" style="justify-self:start">Ready to talk now? Book a complimentary Strategy Session with Mark →</a>
         <p class="microline" style="margin-top:-14px">30 minutes. You leave with a written Constraint Brief, your Five-Second Positioning Statement and an Ideal Client Precision Card, whether or not we ever work together.</p>
       </div>
@@ -1251,7 +1254,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <div class="wrap">
       <div class="head"><span class="label">Before you start</span><h2 class="h2">Questions founders ask first.</h2></div>
       <div class="faq">
-        <details><summary>What does it cost?</summary><div class="a">The Strategy Session is complimentary for qualified prospects, and every Sprint starts with a free Build Blueprint ($2,497 value). Through November 30, the 90-Day Founder Sprint is 50% off: $7,500 paid in full (regularly <s>$15,000</s>) or 3 payments of $2,800 (regularly <s>$5,600</s>), then $497 a month for the software. Coaches and consultants get the same build at 50% off: $3,750 paid in full (regularly <s>$7,500</s>) or 3 payments of $1,400 (regularly <s>$2,800</s>). The AI Skills Team is an optional add-on at $1,200 a year or 12 monthly payments of $100 (regularly <s>$2,400 a year</s>). If you only need the CRM working now, the CRM Track starts at $297 a month.</div></details>
+        <details><summary>What does it cost?</summary><div class="a">The Strategy Session is complimentary for qualified prospects, and every Sprint starts with a free Build Blueprint ($1,500 value). Through November 30, the 90-Day Founder Sprint is 50% off: $7,500 paid in full (regularly <s>$15,000</s>) or 3 payments of $2,800 (regularly <s>$5,600</s>), then $497 a month for the software. Coaches and consultants get the same build at 50% off: $3,750 paid in full (regularly <s>$7,500</s>) or 3 payments of $1,400 (regularly <s>$2,800</s>). The AI Skills Team is an optional add-on at $1,200 a year or 12 monthly payments of $100 (regularly <s>$2,400 a year</s>). If you only need the CRM working now, the CRM Track starts at $297 a month.</div></details>
         <details><summary>How much of my time will this take?</summary><div class="a">Less than you are spending today chasing updates. You and your leadership team join the working sessions and the weekly meeting rhythm; we do the design, the build and the automation. The point of the system is to take work off your plate, not add to it.</div></details>
         <details><summary>What if we are not a fit?</summary><div class="a">Then we will tell you on the first call. You still leave the Strategy Session with a Constraint Confirmation Brief and a documented next step, so the 30 minutes pays for itself either way.</div></details>
         <details><summary>Why not hire an EOS Implementer and a CRM agency separately?</summary><div class="a">You can. The risk is that strategy and technology stay separate: one team clarifies priorities, another builds tools, and your company is left to connect the two. We integrate operating rhythm, revenue process, CRM, automation, reporting and AI into one installed system.</div></details>
@@ -1274,7 +1277,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label">The A³ Revenue Operating System™</span>
     <h1 class="h1">One system. Three pillars. <em>The order matters.</em></h1>
     <p class="lede">Strategy before technology. We clarify how the business runs, connect the revenue engine to that clarity, then add AI capacity on top of a foundation that works.</p>
-    <div class="acts"><a class="btn" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a><a class="btn ghost" href="#session">Book a Complimentary Strategy Session</a></div>
+    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a></div>
     <p class="microline">Free · 10 minutes · see how you score on Align, Automate and Accelerate</p>
   </div></section>
 
@@ -1376,7 +1379,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label">The A³ Customer Ascension Journey</span>
     <h1 class="h1">We install a system that <em>runs without you.</em></h1>
     <p class="lede">Your business grew because you carried it. That same habit is now the ceiling. Here is how we work with owner-led companies, one clear step at a time, so you always know what you are deciding and what you get.</p>
-    <div class="acts"><a class="btn" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a><a class="btn ghost" href="#finder">Find your starting point</a></div>
+    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a></div>
     <p class="microline">The free Readiness Score takes less than 10 minutes and tells you which stage fits</p>
   </div></section>
 
@@ -1410,7 +1413,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label">A parallel path · The A³ Automate™ track</span>
     <h1 class="h1">Start with <em>a Revenue Operating System.</em></h1>
     <p class="lede">For companies that see the revenue-system problem but are not ready for the full Align, Automate and Accelerate transformation. Get the CRM working now. The path back into the System Install stays open.</p>
-    <div class="acts"><a class="btn" href="#session">Talk through the right tier <span class="ar">→</span></a><a class="btn ghost" href="#free-plan">Get My Free Build Blueprint</a></div>
+    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#session">Talk through the right tier <span class="ar">→</span></a></div>
     <p class="microline">Complimentary · 30 minutes · from $297/month, no long-term build required</p>
   </div></section>
   <div class="strip">
@@ -1503,7 +1506,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label" style="color:var(--al)">A³ Align™ · Leadership &amp; operating system</span>
     <h1 class="h1">Your business can only grow as fast as <em>the way it runs.</em></h1>
     <p class="lede">Most owner-led companies hit a ceiling that has nothing to do with demand. Decisions route back to the founder, priorities shift every week and nobody owns the numbers. Align installs a business operating system, led by Mark Cupp, who holds the EOS® Integrator Certification. Your leadership team runs the company, and you get your time back.</p>
-    <div class="acts"><a class="btn" href="#scorecard">Get My Company’s Health Checkup <span class="ar">→</span></a></div>
+    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#checkup">How healthy is your organization? <span class="ar">→</span></a></div>
     <p class="microline">Led by Mark Cupp · EOS® Integrator Certification · 25+ years running sales and operations</p>
     </div>
     <div class="scp hcard" id="hcCard" aria-labelledby="hcH">
@@ -1678,7 +1681,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label" style="color:var(--ac)">A³ Accelerate™ · Your AI-assisted team</span>
     <h1 class="h1">One team. <em>1,400+ business capabilities.</em></h1>
     <p class="lede">Add a coordinated AI workforce to any Automate2Scale product: 47 specialists across 11 departments, running more than 1,400 proven skills. Mark leads the team. Your people make the decisions. The work gets done faster.</p>
-    <div class="acts"><a class="btn" href="#session">Book a Complimentary Strategy Session <span class="ar">→</span></a><a class="btn ghost" href="#workforce">Meet Our AI Team <span class="ar">↓</span></a></div>
+    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#workforce">Meet Our AI Team <span class="ar">↓</span></a></div>
   </div></section>
 
   <div class="strip">
@@ -1745,7 +1748,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <thead><tr><th>Product</th><th>Base price</th><th>AI Team upgrade</th></tr></thead>
         <tbody>
           <tr><td>A³ Strategy Session™</td><td>Complimentary</td><td>AI Team preview included</td></tr>
-          <tr><td>Free Build Blueprint</td><td>$2,497 value, free</td><td>AI Team preview included</td></tr>
+          <tr><td>Free Build Blueprint</td><td>$1,500 value, free</td><td>AI Team preview included</td></tr>
           <tr><td>90-Day Founder Sprint</td><td><s>$15,000</s> $7,500 or <s>3 × $5,600</s> 3 × $2,800</td><td class="num"><s>$2,400/yr</s> +$1,200/yr or 12 × $100/mo</td></tr>
           <tr><td>Coach &amp; Consultant Sprint</td><td><s>$7,500</s> $3,750 or <s>3 × $2,800</s> 3 × $1,400</td><td class="num"><s>$2,400/yr</s> +$1,200/yr or 12 × $100/mo</td></tr>
           <tr><td>A³ Automate™ CRM Track</td><td>From $297/mo</td><td class="num"><s>$2,400/yr</s> +$1,200/yr or 12 × $100/mo</td></tr>
@@ -1864,7 +1867,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label">About Automate2Scale</span>
     <h1 class="h1">Built by founders, for founders who <em>carry too much.</em></h1>
     <p class="lede">Founders become the bottleneck of the business they built. Not from lack of effort, but because nothing else in the company was designed to carry the weight. Automate2Scale exists to install that design.</p>
-    <div class="acts"><a class="btn" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a><a class="btn ghost" href="#session">Book a Complimentary Strategy Session</a></div>
+    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a></div>
   </div></section>
   <section class="sec">
     <div class="wrap bio">
@@ -2150,7 +2153,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
       <span class="label">Find the constraint before adding more technology</span>
       <h2 class="h2">We install your system. You reclaim your life.</h2>
       <p class="lede">Why does everything still come back to you? Answer 15 plain-English statements and get your score, plus the one constraint to fix first. About 10 minutes, no login, no sales call required.</p>
-      <div class="acts" style="margin-top:8px"><a class="btn" href="#scorecard">Show me what&rsquo;s holding us back <span class="ar">→</span></a><a class="sublink" href="#session">Or book a complimentary Strategy Session with Mark →</a></div>
+      <div class="acts" style="margin-top:8px"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Show me what&rsquo;s holding us back <span class="ar">→</span></a><a class="sublink" href="#session">Or book a complimentary Strategy Session with Mark →</a></div>
       <p class="microline">Free · results on screen instantly, plus a copy by email</p>
     </div>
   </div>
@@ -2805,7 +2808,7 @@ render();
             <li>Your system installed and running in 90 days</li>
             <li>Then <b>$497/mo</b> software subscription</li>
           </ul>
-          <a class="btn bf-cta2" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$2,497 value</small></a>
+          <a class="btn bf-cta2" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a>
         </div>
         <div class="bf-card" style="--c:var(--au)">
           <span class="bf-tag">For coaches &amp; consultants</span>
@@ -2817,7 +2820,7 @@ render();
             <li>The full Sprint build at 50% off for coaches &amp; consultants</li>
             <li>Built in your own sub-account, ready to use with your clients</li>
           </ul>
-          <a class="btn bf-cta2" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$2,497 value</small></a>
+          <a class="btn bf-cta2" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a>
         </div>
         <div class="bf-card" style="--c:var(--ac)">
           <span class="bf-tag">Optional add-on</span>
@@ -2834,7 +2837,7 @@ render();
           <a class="btn ghost" href="#session">Add it to my Sprint <span class="ar">→</span></a>
         </div>
       </div>
-      <div class="bf-free"><b>Black Friday Deal for All:</b> <a href="#free-plan">Complimentary Build Plan ($2,497 value)</a>. Ends Nov 30.</div>
+      <div class="bf-free"><b>Black Friday Deal for All:</b> <a href="#free-plan">Complimentary Build Plan ($1,500 value)</a>. Ends Nov 30.</div>
       <p class="bf-fine">Black Friday pricing applies to agreements signed by November 30, 2026. The AI Skills Team is $1,200/yr or 12 monthly payments of $100 (regularly $2,400/yr) for Sprint clients and for coaches and consultants. Claude and ChatGPT subscriptions are bought directly by the client.</p>
     </div>
   </div>
@@ -3155,7 +3158,7 @@ html.fp-lock { overflow: hidden; }
         '<button type="button" class="fp-close" data-plan-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>' +
         '<div class="fp-intro">' +
           '<h2 class="fp-title" id="fp-title">Tell us how your business runs. Get the plan for how it should.</h2>' +
-          '<p class="fp-promise">Your Free Build Blueprint, within 24 hours. A $2,497 value, free.</p>' +
+          '<p class="fp-promise">Your Free Build Blueprint, within 24 hours. A $1,500 value, free.</p>' +
           '<p class="fp-lede">Walk us through how your business runs today, from the first call to the finished job, and how you want it to run. Type it or record it. We go through every answer by hand and email you a plan written for your business: where things slip, what to fix first, and what to automate. Free, and no call needed.</p>' +
         '</div>' +
         '<div class="fp-body">' +
