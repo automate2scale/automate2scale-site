@@ -1011,7 +1011,6 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 </head>
 <body>
 <header class="top">
-  <a class="bfbar" href="#blackfriday"><b>Black Friday Deals:</b> 50% Off 90-Day Founder Sprints, Coach &amp; Consultant Sprints and AI Skills Team Installs · Ends Nov 30 →</a>
   <div class="wrap">
     <a class="plaque" href="#home" aria-label="Automate2Scale home"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/3UbxqX8zLDM4QvDExPHM/media/6a0955a82e98e28fa1547b2b.png" alt="Automate2Scale"></a>
     <nav class="nav" aria-label="Main">
@@ -2788,76 +2787,11 @@ render();
 })();
 
 </script>
-<div class="bf-pop" id="blackfriday" hidden>
-  <div class="bf-dlg" role="dialog" aria-modal="true" aria-labelledby="bfTitle" tabindex="-1">
-    <button type="button" class="bf-x" aria-label="Close Black Friday offers">&times;</button>
-    <div class="wrap">
-      <div class="head">
-        <span class="label" style="color:var(--au)">Black Friday · Through Monday, November 30</span>
-        <h2 class="h2" id="bfTitle">Start your 90-Day Sprint before the year ends.</h2>
-        <div class="body"><p>In one 90-day Sprint we install your operating system: CRM, automations and a weekly leadership rhythm. These prices apply to agreements signed by November 30.</p></div>
-      </div>
-      <div class="bf-grid">
-        <div class="bf-card" style="--c:var(--al)">
-          <span class="bf-tag">For founder-led companies</span>
-          <h3>90-Day Install Sprint · 50% Off</h3>
-          <div class="bf-was">Regularly <s>$15,000</s> · <s>3 × $5,600</s></div>
-          <div class="bf-amt">$7,500<small>paid in full</small></div>
-          <p class="bf-or">or <b>3 payments of $2,800</b> · save $900 paid in full</p>
-          <ul>
-            <li>Your system installed and running in 90 days</li>
-            <li>Then <b>$497/mo</b> software subscription</li>
-          </ul>
-          <a class="btn bf-cta2" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a>
-        </div>
-        <div class="bf-card" style="--c:var(--au)">
-          <span class="bf-tag">For coaches &amp; consultants</span>
-          <h3>90-Day Install Sprint · 50% Off</h3>
-          <div class="bf-was">Regularly <s>$7,500</s> · <s>3 × $2,800</s></div>
-          <div class="bf-amt">$3,750<small>paid in full</small></div>
-          <p class="bf-or">or <b>3 payments of $1,400</b> · save $450 paid in full</p>
-          <ul>
-            <li>The full Sprint build at 50% off for coaches &amp; consultants</li>
-            <li>Built in your own sub-account, ready to use with your clients</li>
-          </ul>
-          <a class="btn bf-cta2" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a>
-        </div>
-        <div class="bf-card" style="--c:var(--ac)">
-          <span class="bf-tag">Optional add-on</span>
-          <h3>A2S AI Skills Team · 50% Off</h3>
-          <div class="bf-was">Regularly <s>$2,400/yr</s></div>
-          <div class="bf-amt">$1,200<small>/yr</small></div>
-          <p class="bf-or">or <b>12 monthly payments of $100</b></p>
-          <ul>
-            <li><b>47</b> AI specialists across <b>11</b> business departments</li>
-            <li><b>1,400+</b> skills &amp; playbooks</li>
-            <li>Installed and onboarded in your AI account (Claude or ChatGPT)</li>
-            <li>One price for Sprint clients and coaches &amp; consultants</li>
-          </ul>
-          <a class="btn ghost" href="#session">Add it to my Sprint <span class="ar">→</span></a>
-        </div>
-      </div>
-      <div class="bf-free"><b>Black Friday Deal for All:</b> <a href="#free-plan">Complimentary Build Plan ($1,500 value)</a>. Ends Nov 30.</div>
-      <p class="bf-fine">Black Friday pricing applies to agreements signed by November 30, 2026. The AI Skills Team is $1,200/yr or 12 monthly payments of $100 (regularly $2,400/yr) for Sprint clients and for coaches and consultants. Claude and ChatGPT subscriptions are bought directly by the client.</p>
-    </div>
-  </div>
-</div>
 <script>
-/* Black Friday popup: opens from the banner, and once per visit after 3 seconds */
-(function(){var pop=document.getElementById('blackfriday');if(!pop)return;var dlg=pop.querySelector('.bf-dlg'),last=null,KEY='a2sBFseen';
-function open(){if(!pop.hidden)return;last=document.activeElement;pop.hidden=false;document.body.classList.add('bf-open');dlg.focus({preventScroll:true});try{sessionStorage.setItem(KEY,'1')}catch(e){}try{typeof track==='function'&&track('bf_popup_open',{})}catch(e){}}
-function close(){if(pop.hidden)return;pop.hidden=true;document.body.classList.remove('bf-open');if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}}
-document.querySelectorAll('a[href="#blackfriday"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
-pop.addEventListener('click',function(e){if(e.target===pop||e.target.closest('.bf-x')||e.target.closest('a[href^="#"]'))close()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-if(location.hash==='#blackfriday')open();
-var seen=false;try{seen=sessionStorage.getItem(KEY)==='1'}catch(e){}
-/* Through Nov 30 (Central) the Black Friday popup opens after 3 seconds; from Dec 1 the Free Build Blueprint form does, once per visit */
-var BF_END=Date.UTC(2026,11,1,6,0,0);
-var skip=function(){var h=(location.hash||'').slice(1);return ['mark','privacy','checkup','visionary-integrator','free-plan','blackfriday'].indexOf(h)>=0||/^report-/.test(h)};
-if(Date.now()<BF_END){if(!seen)setTimeout(function(){if(!skip())open()},3000);}
-else{var PK='a2sPlanAuto',ps=false;try{ps=sessionStorage.getItem(PK)==='1'}catch(e){}
-if(!ps)setTimeout(function(){if(skip()||document.querySelector('dialog[open]')||!pop.hidden)return;try{sessionStorage.setItem(PK,'1')}catch(e){}var b=document.createElement('button');b.type='button';b.setAttribute('data-open-plan','');b.hidden=true;document.body.appendChild(b);b.click();b.remove()},3000);}
+/* Free Build Blueprint form opens once per visit after 3 seconds */
+(function(){var skip=function(){var h=(location.hash||'').slice(1);return ['mark','privacy','checkup','visionary-integrator','free-plan'].indexOf(h)>=0||/^report-/.test(h)};
+var PK='a2sPlanAuto',ps=false;try{ps=sessionStorage.getItem(PK)==='1'}catch(e){}
+if(!ps)setTimeout(function(){if(skip()||document.querySelector('dialog[open]'))return;try{sessionStorage.setItem(PK,'1')}catch(e){}var b=document.createElement('button');b.type='button';b.setAttribute('data-open-plan','');b.hidden=true;document.body.appendChild(b);b.click();b.remove()},3000);
 })();
 </script>
 <!-- Free Build Blueprint form: start. Generated from automate2scale-free-plan/widget/free-plan.js by tools/sync_to_site.py; edit there, not here. -->
