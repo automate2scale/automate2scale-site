@@ -157,6 +157,8 @@ button{font:inherit}
 .seg{display:inline-flex;background:var(--panel);border-radius:4px;padding:3px}
 .seg button{border:0;background:transparent;color:var(--ink-3);font-weight:700;font-size:13px;padding:8px 14px;border-radius:3px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--sh1)}
+.track-head .jt{flex-wrap:wrap}
+.track-head .jt button[aria-pressed="true"]{background:var(--blue);color:var(--on-blue)}
 .os-state{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
 .os-state.bad{color:var(--grey)}
 .os-state.good{color:var(--green)}
@@ -2179,12 +2181,12 @@ const STAGES=[
  {n:"02",name:"Strategy Session",full:"A³ Strategy Session™",q:"What should we build first, and which build fits?",price:"Complimentary",priceSub:"to discuss your build",tag:"Complimentary",kind:"",
   list:["Walk through your Free Build Blueprint together, line by line","Confirm the constraint and what it is costing the business","Agree on the build that fits: Coach &amp; Consultant or Founder-Led Business","<b>Five-Second Positioning Statement</b> and <b>Ideal Client Precision Card</b>","A documented next-step recommendation, whether or not we work together"],
   format:"30-minute executive session with Mark",outcome:"A clear decision on what to build, in what order, and what it will cost.",cta:["Book a Complimentary Strategy Session","#session"],next:"The plan is agreed. Now we build it with you."},
- {n:"03",name:"90-Day Install Sprint",full:"A³ 90-Day Install Sprint™",q:"Can you build it with us?",price:"$3,750–$7,500",priceSub:"pay in full or in 3 payments",tag:"Main offer",kind:"core",
+ {n:"03",name:"90-Day Install Sprint",full:"A³ 90-Day Install Sprint™",q:"Can you build it with us?",price:"$7,500",priceSub:"or 3 payments of $2,800",c:["$3,750","or 3 payments of $1,400"],tag:"Main offer",kind:"core",
   groups:[["Align","al",["V/TO completed with AI support: core focus, 3-year picture, 1-year plan, issues list","Accountability Chart: every seat, owner and decision right","Quarterly Rocks with owners, milestones and a definition of done","Weekly Level 10 system run in Ninety.io","Monthly executive reviews and quarterly planning"]],["Automate","au",["CRM and pipeline installation: migration, pipelines, calendars, forms, landing pages","Workflow installation: instant lead response, routing, no-show and proposal follow-up, onboarding, reactivation, reviews, referrals","Revenue visibility dashboards: leads, appointments, conversion, pipeline value, attribution"]],["Accelerate","ac",["AI Employees: receptionist, speed-to-lead, appointment setter, follow-up and reactivation, review agent","Campaign engine: segmentation, email, LinkedIn, call tasks, lead scoring","Sales enablement: discovery, qualification, objection handling, call scorecard"]]],
   format:"Done-with-you 90-day sprint: install, train your team and hand off",outcome:"The business runs from one connected system instead of owner memory: clear ownership, visible performance, less reliance on you.",opts:[["Coach &amp; Consultant","$3,750","or 3 payments of $1,400 · built in your own sub-account"],["Founder-Led Business","$7,500","or 3 payments of $2,800 · Align, Automate and Accelerate"]],
   up:["Included","every option","Our 47 AI specialists and 1,400+ skills work alongside your install team on campaigns, content, SOPs and analysis.",1],
   fine:"Every Sprint starts with your Free Build Blueprint. System Support begins when the Sprint ends.",cta:["Talk about my build","#session"],next:"Once installed, keep it sharp."},
- {n:"04",name:"System Support",full:"A³ System Support™",q:"Can you keep it working?",price:"$497–$997/mo",priceSub:"+ 50% off future builds",tag:"Ongoing",kind:"cont",
+ {n:"04",name:"System Support",full:"A³ System Support™",q:"Can you keep it working?",price:"$997/mo",priceSub:"+ 50% off future builds",c:["$497/mo","+ 50% off future builds"],tag:"Ongoing",kind:"cont",
   list:["CRM hosting and 24/7 technical support","Workflow monitoring and optimization","Monthly system-health review covering adoption and workflow performance","Controlled automation adjustments, approved before any live change","<b>50% off every future build</b>","Quarterly A³ maturity rescore"],opts:[["Coach &amp; Consultant","$497/mo","+ 50% off future builds"],["Founder-Led Business","$997/mo","+ 50% off future builds"]],
   up:["Included","","Ongoing AI Team access for new campaigns, content, reporting and optimization.",1],
   format:"Monthly retainer that begins automatically when your Sprint ends",outcome:"The system you installed stays sharp, and every new build costs half.",next:"When you want executive leadership on growth itself."},
@@ -2195,16 +2197,19 @@ const STAGES=[
 
 /* staircase */
 const heights=[200,245,300,245,215]; /* rises to 03 (main offer), then steps down */
+let MODE='f';try{MODE=localStorage.getItem('a2sJourney')==='c'?'c':'f'}catch(e){}
+const pr=st=>MODE==='c'&&st.c?{price:st.c[0],priceSub:st.c[1]}:st;
 function staircase(el){
-  let s='<div class="track-head"><b>The journey at a glance <span class="muted" style="font-weight:500">· the question each step answers</span></b><span>Select a stage to jump to it</span></div><div class="scroller"><div class="steps">';
-  STAGES.forEach((st,i)=>{s+=`<a class="step ${st.kind}" href="#stage-${st.n}"><div class="bar" style="min-height:${heights[i]}px"><span class="n">${st.n}</span>${st.kind==='core'?'<span class="tagm">Main offer</span>':''}<span class="nm">${st.name}</span><span class="sq">${st.q}</span><span class="pr">${st.price}${st.priceSub?'<br>'+st.priceSub:''}</span></div></a>`});
+  let s='<div class="track-head"><b>The journey at a glance <span class="muted" style="font-weight:500">· the question each step answers</span></b><div class="seg jt" role="group" aria-label="Show pricing for"><button type="button" data-m="f" aria-pressed="'+(MODE==='f')+'">Founder-led business</button><button type="button" data-m="c" aria-pressed="'+(MODE==='c')+'">Coach &amp; consultant</button></div></div><div class="scroller"><div class="steps">';
+  STAGES.forEach((st,i)=>{s+=`<a class="step ${st.kind}" href="#stage-${st.n}"><div class="bar" style="min-height:${heights[i]}px"><span class="n">${st.n}</span>${st.kind==='core'?'<span class="tagm">Main offer</span>':''}<span class="nm">${st.name}</span><span class="sq">${st.q}</span><span class="pr">${pr(st).price}${pr(st).priceSub?'<br>'+pr(st).priceSub:''}</span></div></a>`});
   s+='</div><div class="phases"><div>Plan</div><div>Decide</div><div>Install</div><div>Sustain &amp; lead</div></div></div>';
   el.innerHTML=s;
 }
 document.querySelectorAll('[data-staircase]').forEach(staircase);
 
 /* stage cards */
-const box=document.getElementById('stages');let h='';
+const box=document.getElementById('stages');
+function renderStages(){if(!box)return;let h='';
 STAGES.forEach((st,i)=>{
   let get='';
   if(st.groups){get='<span class="minih">What we install</span>'+st.groups.map(g=>`<p class="sub ${g[1]}">${g[0]}</p><ul class="blist" style="--bc:var(--${g[1]})">${g[2].map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}
@@ -2212,8 +2217,8 @@ STAGES.forEach((st,i)=>{
   h+=`<article class="stage ${st.kind==='core'?'main':''}" id="stage-${st.n}">
    <div class="id"><span class="num">STAGE ${st.n}</span><h3>${st.full}</h3><span class="tag ${st.kind}">${st.tag}</span><p class="q"><small>The question it answers</small>${st.q}</p></div>
    <div class="get">${get}</div>
-   <div class="meta"><dl><div><dt>Format</dt><dd>${st.format}</dd></div><div><dt>Investment</dt><dd class="price">${st.price}${st.priceSub?' <span class="muted" style="font-size:13px">· '+st.priceSub+'</span>':''}</dd></div></dl>
-   ${st.opts?`<div class="opts">${st.opts.map(o=>`<div class="opt${o[3]?' rec':''}"><div class="ot"><b>${o[0]}</b>${o[3]?`<span class="orec">${o[3]}</span>`:''}</div><span class="op">${o[1]}</span><span class="od">${o[2]}</span></div>`).join('')}</div>`:''}
+   <div class="meta"><dl><div><dt>Format</dt><dd>${st.format}</dd></div><div><dt>Investment</dt><dd class="price">${pr(st).price}${pr(st).priceSub?' <span class="muted" style="font-size:13px">· '+pr(st).priceSub+'</span>':''}</dd></div></dl>
+   ${st.opts?`<div class="opts">${st.opts.map((o,oi)=>`<div class="opt${(st.c?((oi===0)===(MODE==='c')):o[3])?' rec':''}"><div class="ot"><b>${o[0]}</b>${o[3]?`<span class="orec">${o[3]}</span>`:''}</div><span class="op">${o[1]}</span><span class="od">${o[2]}</span></div>`).join('')}</div>`:''}
    ${st.up?`<a class="aiup" href="#ai-upgrade"><span class="ai-tag">${st.up[3]?'Included':'Premium upgrade'}</span><span class="ai-txt"><b>${st.up[3]?'Our AI Team is included':'Add Our AI Team'}</b><br>${st.up[2]}</span>${st.up[3]?"":`<span class="ai-pr">${st.up[0]}${st.up[1]?'<br><small style="font-weight:500;font-size:11px;color:#C9D6E2">'+st.up[1]+'</small>':''}</span>`}</a>`:''}
    <div><span class="minih">Your outcome</span><p class="outcome" style="margin-top:6px">${st.outcome}</p></div>
    ${st.fine?`<p class="fine">${st.fine}</p>`:''}
@@ -2221,7 +2226,9 @@ STAGES.forEach((st,i)=>{
   </article>`;
   if(st.next)h+=`<div class="connector">${st.next}</div>`;
 });
-box.innerHTML=h;
+box.innerHTML=h;}
+renderStages();
+document.addEventListener('click',function(e){const b=e.target.closest('.jt button');if(!b)return;MODE=b.dataset.m;try{localStorage.setItem('a2sJourney',MODE)}catch(_){}document.querySelectorAll('[data-staircase]').forEach(staircase);renderStages();try{track('journey_toggle',{mode:MODE})}catch(_){}});
 
 /* closing bands */
 const tpl=document.getElementById('closingTpl');
