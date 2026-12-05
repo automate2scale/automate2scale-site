@@ -102,6 +102,25 @@ button{font:inherit}
 .bp-toc b{font-family:var(--display);font-size:16.5px;color:var(--ink)}
 .bp-toc span{font-size:14px;color:var(--ink-3);line-height:1.45}
 .bp-doc-foot{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:600}
+/* hero explainer videos */
+.a2s-vid{position:relative;margin:0;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#F3F5F7;border:1px solid var(--rule);box-shadow:var(--sh2)}
+.a2s-vid::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;z-index:2;background:linear-gradient(90deg,#005B8E 0 33.3%,#388E00 33.3% 66.6%,#666666 66.6%)}
+.a2s-vid video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:#F3F5F7}
+.a2s-vid-play{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(19,28,36,0) 40%,rgba(19,28,36,.28));font:600 14px/1.2 var(--body);color:#FFFFFF}
+.a2s-vid-play .tri{width:76px;height:76px;border-radius:50%;background:#005B8E;position:relative;box-shadow:0 14px 30px -10px rgba(0,61,112,.7),0 0 0 8px rgba(255,255,255,.55);transition:transform .2s}
+.a2s-vid-play .tri::after{content:"";position:absolute;left:31px;top:24px;border-left:22px solid #FFFFFF;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.a2s-vid-play:hover .tri,.a2s-vid-play:focus-visible .tri{transform:scale(1.07)}
+.a2s-vid-play .lbl{background:rgba(0,61,112,.92);padding:7px 13px;border-radius:999px;font-size:13px;letter-spacing:.01em}
+.a2s-vid.playing .a2s-vid-play{display:none}
+@media (max-width:600px){.a2s-vid-play{gap:8px}.a2s-vid-play .tri{width:54px;height:54px;box-shadow:0 10px 22px -8px rgba(0,61,112,.7),0 0 0 5px rgba(255,255,255,.55)}.a2s-vid-play .tri::after{left:22px;top:17px;border-left-width:15px;border-top-width:10px;border-bottom-width:10px}.a2s-vid-play .lbl{font-size:11.5px;padding:5px 10px}}
+.a2s-vid-end{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(243,245,247,.94);padding:16px;text-align:center}
+.a2s-vid-end[hidden]{display:none}
+.a2s-vid-end .btn{background:#005B8E;color:#FFFFFF;border-color:#005B8E}
+.a2s-vid-replay{font:600 14px var(--body);color:#005B8E;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px}
+.hero-copy .a2s-vid{margin-top:4px}
+.phero-split .wrap{grid-template-columns:1.1fr .9fr;align-items:center;column-gap:clamp(32px,5vw,64px)}
+.phero-split .phero-copy{display:grid;gap:22px;align-content:start;min-width:0}
+@media (max-width:960px){.phero-split .wrap{grid-template-columns:1fr}}
 .bp-inline{font:inherit;color:var(--blue);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600}
 .bp-cal{padding:clamp(18px,3vw,30px)}
 button.btn{font-family:var(--body)}
@@ -1068,6 +1087,14 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <p class="microline">Your Free Build Blueprint arrives within 24 hours · The Readiness Scorecard takes about 10 minutes</p>
         <a class="sublink" href="#session" style="justify-self:start">Ready to talk now? Book a complimentary Strategy Session with Mark →</a>
         <p class="microline" style="margin-top:-14px">30 minutes. You leave with a written Constraint Brief, your Five-Second Positioning Statement and an Ideal Client Precision Card, whether or not we ever work together.</p>
+        <figure class="a2s-vid" data-vid="blueprint-home">
+          <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/poster.jpg">
+            <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/explainer.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/captions.vtt">
+          </video>
+          <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 25 second video: What's in your Blueprint"><span class="tri"></span><span class="lbl">Watch · What's in your Blueprint · 1:25</span></button>
+          <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value · within 24 hours</small></button><button type="button" class="a2s-vid-replay">Watch again</button></div>
+        </figure>
       </div>
 
       <div class="scp" aria-labelledby="scpH">
@@ -1425,13 +1452,22 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 
 <!-- ======================= CRM ======================= -->
 <div class="page" id="free-plan" data-page="crm" hidden>
-  <section class="phero"><div class="wrap">
+  <section class="phero phero-split"><div class="wrap"><div class="phero-copy">
     <span class="crumb"><a href="#home">Home</a> / Automate</span>
     <span class="label">A parallel path · The A³ Automate™ track</span>
     <h1 class="h1">Start with <em>a Revenue Operating System.</em></h1>
     <p class="lede">For companies that see the revenue-system problem but are not ready for the full Align, Automate and Accelerate transformation. Get the CRM working now. The path back into the System Install stays open.</p>
     <div class="acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#session">Talk through the right tier <span class="ar">→</span></a></div>
     <p class="microline">Complimentary · 30 minutes · from $297/month, no long-term build required</p>
+    </div>
+    <figure class="a2s-vid" data-vid="blueprint-crm">
+          <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/poster.jpg">
+            <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/explainer.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/captions.vtt">
+          </video>
+          <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 25 second video: What's in your Blueprint"><span class="tri"></span><span class="lbl">Watch · What's in your Blueprint · 1:25</span></button>
+          <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value · within 24 hours</small></button><button type="button" class="a2s-vid-replay">Watch again</button></div>
+        </figure>
   </div></section>
   <div class="strip">
     <div class="wrap">
@@ -1856,18 +1892,14 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         </div>
         <ul class="bp-trust"><li>No sales call needed to get it</li><li>A person reads every answer</li><li>Yours to keep, whether or not we work together</li></ul>
       </div>
-      <div class="bp-doc" aria-label="What your Blueprint covers">
-        <div class="bp-doc-top"><span class="scp-tag">Sample outline</span><span class="scp-tm">A³ Free Build Blueprint™</span></div>
-        <h2 class="scp-h">Your Build Blueprint</h2>
-        <ol class="bp-toc">
-          <li><b>Where things slip</b><span>The handoffs where leads, quotes and follow-ups get lost today</span></li>
-          <li><b>What to fix first</b><span>The one constraint costing you the most, ranked against the rest</span></li>
-          <li><b>What to automate</b><span>The routine work your CRM and AI team can take off your plate</span></li>
-          <li><b>The build that fits</b><span>Coach &amp; Consultant or Founder-Led Business, and what it costs</span></li>
-          <li><b>Your next step</b><span>A 30-day install plan you can act on, with us or without us</span></li>
-        </ol>
-        <p class="bp-doc-foot">Delivered by email within 24 hours</p>
-      </div>
+      <figure class="a2s-vid" data-vid="blueprint-bp">
+          <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/poster.jpg">
+            <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/explainer.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/captions.vtt">
+          </video>
+          <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 25 second video: What's in your Blueprint"><span class="tri"></span><span class="lbl">Watch · What's in your Blueprint · 1:25</span></button>
+          <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>About 10 minutes · type or record it</small></button><button type="button" class="a2s-vid-replay">Watch again</button></div>
+        </figure>
     </div>
   </section>
 
@@ -2952,7 +2984,7 @@ render();
 /* Free Build Blueprint form opens once per visit after 3 seconds */
 (function(){var skip=function(){var h=(location.hash||'').slice(1);return ['mark','privacy','checkup','visionary-integrator','free-plan','blueprint','session'].indexOf(h)>=0||/^report-/.test(h)};
 var PK='a2sPlanAuto',ps=false;try{ps=sessionStorage.getItem(PK)==='1'}catch(e){}
-if(!ps)setTimeout(function(){if(skip()||document.querySelector('dialog[open]'))return;try{sessionStorage.setItem(PK,'1')}catch(e){}var b=document.createElement('button');b.type='button';b.setAttribute('data-open-plan','');b.hidden=true;document.body.appendChild(b);b.click();b.remove()},3000);
+if(!ps)setTimeout(function(){if(skip()||document.querySelector('dialog[open]')||document.querySelector('.a2s-vid.playing'))return;try{sessionStorage.setItem(PK,'1')}catch(e){}var b=document.createElement('button');b.type='button';b.setAttribute('data-open-plan','');b.hidden=true;document.body.appendChild(b);b.click();b.remove()},3000);
 })();
 </script>
 <!-- Free Build Blueprint form: start. Generated from automate2scale-free-plan/widget/free-plan.js by tools/sync_to_site.py; edit there, not here. -->
@@ -3804,5 +3836,20 @@ html.fp-lock { overflow: hidden; }
 </script>
 <!-- Blueprint Review booking: end -->
 
+<script>
+/* Hero explainer videos: poster + play button, end screen with the Blueprint CTA */
+(function(){
+  var T=function(ev,p){try{if(typeof track==='function')track(ev,p)}catch(e){}};
+  document.querySelectorAll('.a2s-vid').forEach(function(fig){
+    var v=fig.querySelector('video'),play=fig.querySelector('.a2s-vid-play'),end=fig.querySelector('.a2s-vid-end'),name=fig.dataset.vid,q={};
+    play.addEventListener('click',function(){v.controls=true;v.muted=false;var r=v.play();if(r&&r.catch)r.catch(function(){});});
+    fig.querySelector('.a2s-vid-replay').addEventListener('click',function(){end.hidden=true;v.currentTime=0;v.play();});
+    v.addEventListener('play',function(){fig.classList.add('playing');end.hidden=true;if(!q.s){q.s=1;T('video_start',{video:name})}});
+    v.addEventListener('timeupdate',function(){if(!v.duration)return;var pc=v.currentTime/v.duration;[25,50,75].forEach(function(m){if(pc*100>=m&&!q[m]){q[m]=1;T('video_progress',{video:name,percent:m})}});});
+    v.addEventListener('ended',function(){end.hidden=false;if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();T('video_complete',{video:name});});
+  });
+  addEventListener('hashchange',function(){document.querySelectorAll('.a2s-vid video').forEach(function(v){if(!v.paused)v.pause()});});
+})();
+</script>
 </body>
 </html>
