@@ -119,7 +119,7 @@ button{font:inherit}
 @media (max-width:600px){.a2s-vid-end .a2s-vid-alt{display:none}}
 .a2s-vid-replay{font:600 14px var(--body);color:#005B8E;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px}
 .hero-copy .a2s-vid,.al-hero-copy .a2s-vid{margin-top:4px}
-.hero-grid>.a2s-vid-hero{align-self:start;margin-top:clamp(0px,4vw,56px)}
+.hero-grid>.a2s-vid-hero,.al-hero>.a2s-vid-hero{align-self:start;margin-top:clamp(0px,4vw,56px)}
 .phero-split .wrap{grid-template-columns:1.1fr .9fr;align-items:center;column-gap:clamp(32px,5vw,64px)}
 .phero-split .phero-copy{display:grid;gap:22px;align-content:start;min-width:0}
 @media (max-width:960px){.phero-split .wrap{grid-template-columns:1fr}}
@@ -1535,46 +1535,15 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <p class="lede">Most owner-led companies hit a ceiling that has nothing to do with demand. Decisions route back to the founder, priorities shift every week and nobody owns the numbers. Align installs a business operating system, led by Mark Cupp, who holds the EOS® Integrator Certification. Your leadership team runs the company, and you get your time back.</p>
     <div class="acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#checkup">How healthy is your organization? <span class="ar">→</span></a></div>
     <p class="microline">Led by Mark Cupp · EOS® Integrator Certification · 25+ years running sales and operations</p>
-    <figure class="a2s-vid" data-vid="align">
-          <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@a67721596d006dfb3a6297bcf1d2e1d40b12d7f7/video/align/poster.jpg">
-            <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@a67721596d006dfb3a6297bcf1d2e1d40b12d7f7/video/align/explainer.mp4" type="video/mp4">
-            <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@a67721596d006dfb3a6297bcf1d2e1d40b12d7f7/video/align/captions.vtt">
-          </video>
-          <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 33 second video: How Align works"><span class="tri"></span><span class="lbl">Watch · How Align works · 1:33</span></button>
-          <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value · within 24 hours</small></button><button type="button" class="a2s-vid-replay">Watch again</button></div>
-        </figure>
     </div>
-    <div class="scp hcard" id="hcCard" aria-labelledby="hcH">
-      <div class="scp-top"><span class="scp-tag" style="color:var(--al);background:var(--tint)">Free · 5 minutes · 20 questions</span><span class="scp-tm">A³ Operating Health Checkup™</span></div>
-      <h2 class="scp-h" id="hcH">How healthy is your organization?</h2>
-      <div class="scp-prev" aria-hidden="true"><span class="scp-pl" id="hcPl">Sample result</span>
-        <div class="scp-dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" id="hcFg"/></svg><b id="hcOv">?</b><small>/ 100</small></div>
-        <div class="scp-bars hc6" id="hcBars">
-          <div style="--c:var(--al);--w:72%" data-k="vision"><span>Vision <em></em></span><i></i></div>
-          <div style="--c:var(--al);--w:60%" data-k="people"><span>People <em></em></span><i></i></div>
-          <div style="--c:var(--au);--w:44%" data-k="data"><span>Data <em></em></span><i></i></div>
-          <div style="--c:var(--au);--w:68%" data-k="issues"><span>Issues <em></em></span><i></i></div>
-          <div style="--c:var(--ac);--w:52%" data-k="process"><span>Process <em></em></span><i></i></div>
-          <div style="--c:var(--ac);--w:64%" data-k="traction"><span>Traction <em></em></span><i></i></div>
-          <p class="scp-con"><span>Weakest component</span><b id="hcCon">Found in 5 minutes</b></p>
-        </div>
-      </div>
-      <div class="scp-body" id="hcBody" aria-live="polite">
-        <div class="scp-q">
-        <p class="scp-qn">Start now · Question 1 of 20 · Vision</p>
-        <p class="scp-qt" id="hcQ">We have a clear vision in writing that has been properly communicated and is shared by everyone in the company.</p>
-        <div class="scp-scale" role="group" aria-labelledby="hcQ">
-          <button type="button" data-v="1"><b>1</b>Strongly disagree</button><button type="button" data-v="2"><b>2</b>Disagree</button><button type="button" data-v="3"><b>3</b>Neutral</button><button type="button" data-v="4"><b>4</b>Agree</button><button type="button" data-v="5"><b>5</b>Strongly agree</button>
-        </div>
-        </div>
-      </div>
-      <ul class="scp-get">
-        <li>A total score out of 100 and all six key components</li>
-        <li>Every answer laid out, and what to fix first</li>
-        <li>A full report to print or share with your leadership team</li>
-      </ul>
-      <p class="scp-foot" id="hcFoot">No login. Answer the first question to begin.</p>
-    </div>
+    <figure class="a2s-vid a2s-vid-hero" data-vid="align">
+        <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@995fa50a6c9b2735635fbf76376d6cbede22e982/video/align/poster.jpg">
+          <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@a67721596d006dfb3a6297bcf1d2e1d40b12d7f7/video/align/explainer.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@a67721596d006dfb3a6297bcf1d2e1d40b12d7f7/video/align/captions.vtt">
+        </video>
+        <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 33 second video: How Align works"><span class="tri"></span><span class="lbl">Watch · How Align works · 1:33</span></button>
+        <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value · within 24 hours</small></button><button type="button" class="a2s-vid-replay">Watch again</button></div>
+      </figure>
   </div></section>
 
   <div class="strip">
