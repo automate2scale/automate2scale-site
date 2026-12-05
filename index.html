@@ -89,6 +89,22 @@ button{font:inherit}
 .btn .ar{transition:transform .15s}
 .btn.fbb{flex-direction:column;gap:2px;line-height:1.2;padding-top:11px;padding-bottom:11px}
 .btn.fbb small{font-size:12px;font-weight:600;opacity:.85}
+/* free build blueprint landing page */
+.bp-trust{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-2)}
+.bp-trust li{position:relative;padding-left:22px}
+.bp-trust li::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:6px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.bp-doc{background:var(--paper);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--sh2);padding:clamp(20px,2.6vw,30px);display:grid;gap:16px;position:relative;overflow:hidden}
+.bp-doc::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--al) 0 33.3%,var(--au) 33.3% 66.6%,var(--ac) 66.6%)}
+.bp-doc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bp-toc{counter-reset:b;display:grid;gap:0;border-top:1px solid var(--rule-2)}
+.bp-toc li{counter-increment:b;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--rule-2)}
+.bp-toc li::before{content:"0" counter(b);grid-row:span 2;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--blue);padding-top:3px}
+.bp-toc b{font-family:var(--display);font-size:16.5px;color:var(--ink)}
+.bp-toc span{font-size:14px;color:var(--ink-3);line-height:1.45}
+.bp-doc-foot{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:600}
+.bp-inline{font:inherit;color:var(--blue);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600}
+.bp-cal{padding:12px}
+button.btn{font-family:var(--body)}
 .btn:hover .ar{transform:translateX(3px)}
 .btn.ghost{background:#388E00;color:#FFFFFF;border-color:#388E00}
 .btn.ghost:hover{background:#388E00;color:#FFFFFF;border-color:#388E00;filter:brightness(1.1)}
@@ -1046,7 +1062,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <h1 class="h1">Replace Founder-Dependent Growth with an <span class="hl">AI-Powered Operating System</span>, Installed in <span class="hl">30&nbsp;Days</span></h1>
         <p class="lede">For owner-operated and founder-led organizations looking to scale. We align your leadership team, automate your revenue engine and add AI capacity, so growth stops depending on you remembering, deciding and following up.</p>
         <div class="acts">
-          <a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a>
+          <a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a>
           <a class="btn ghost" href="#scorecard">Where is your business actually stuck? <span class="ar">→</span></a>
         </div>
         <p class="microline">Your Free Build Blueprint arrives within 24 hours · The Readiness Scorecard takes about 10 minutes</p>
@@ -1278,7 +1294,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label">The A³ Revenue Operating System™</span>
     <h1 class="h1">One system. Three pillars. <em>The order matters.</em></h1>
     <p class="lede">Strategy before technology. We clarify how the business runs, connect the revenue engine to that clarity, then add AI capacity on top of a foundation that works.</p>
-    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a></div>
+    <div class="acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a></div>
     <p class="microline">Free · 10 minutes · see how you score on Align, Automate and Accelerate</p>
   </div></section>
 
@@ -1380,7 +1396,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label">The A³ Customer Ascension Journey</span>
     <h1 class="h1">We install a system that <em>runs without you.</em></h1>
     <p class="lede">Your business grew because you carried it. That same habit is now the ceiling. Here is how we work with owner-led companies, one clear step at a time, so you always know what you are deciding and what you get.</p>
-    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a></div>
+    <div class="acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a></div>
     <p class="microline">The free Readiness Score takes less than 10 minutes and tells you which stage fits</p>
   </div></section>
 
@@ -1414,7 +1430,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label">A parallel path · The A³ Automate™ track</span>
     <h1 class="h1">Start with <em>a Revenue Operating System.</em></h1>
     <p class="lede">For companies that see the revenue-system problem but are not ready for the full Align, Automate and Accelerate transformation. Get the CRM working now. The path back into the System Install stays open.</p>
-    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#session">Talk through the right tier <span class="ar">→</span></a></div>
+    <div class="acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#session">Talk through the right tier <span class="ar">→</span></a></div>
     <p class="microline">Complimentary · 30 minutes · from $297/month, no long-term build required</p>
   </div></section>
   <div class="strip">
@@ -1507,7 +1523,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label" style="color:var(--al)">A³ Align™ · Leadership &amp; operating system</span>
     <h1 class="h1">Your business can only grow as fast as <em>the way it runs.</em></h1>
     <p class="lede">Most owner-led companies hit a ceiling that has nothing to do with demand. Decisions route back to the founder, priorities shift every week and nobody owns the numbers. Align installs a business operating system, led by Mark Cupp, who holds the EOS® Integrator Certification. Your leadership team runs the company, and you get your time back.</p>
-    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#checkup">How healthy is your organization? <span class="ar">→</span></a></div>
+    <div class="acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#checkup">How healthy is your organization? <span class="ar">→</span></a></div>
     <p class="microline">Led by Mark Cupp · EOS® Integrator Certification · 25+ years running sales and operations</p>
     </div>
     <div class="scp hcard" id="hcCard" aria-labelledby="hcH">
@@ -1682,7 +1698,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label" style="color:var(--ac)">A³ Accelerate™ · Your AI-assisted team</span>
     <h1 class="h1">One team. <em>1,400+ business capabilities.</em></h1>
     <p class="lede">Add a coordinated AI workforce to any Automate2Scale product: 47 specialists across 11 departments, running more than 1,400 proven skills. Mark leads the team. Your people make the decisions. The work gets done faster.</p>
-    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#workforce">Meet Our AI Team <span class="ar">↓</span></a></div>
+    <div class="acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#workforce">Meet Our AI Team <span class="ar">↓</span></a></div>
   </div></section>
 
   <div class="strip">
@@ -1827,6 +1843,144 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
   </section>
 </div>
 
+<!-- ======================= FREE BUILD BLUEPRINT (landing page) ======================= -->
+<div class="page" data-page="blueprint" hidden>
+  <section class="hero bp-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="label">Free Build Blueprint · $1,500 value</span>
+        <h1 class="h1">Get the plan to take growth <span class="hl">off your shoulders</span>, in 24&nbsp;hours.</h1>
+        <p class="lede">Tell us how your business runs today. We send back a written Blueprint for your business: where leads and work slip, what to fix first, what to automate and the build that fits. Then walk through it with Mark.</p>
+        <div class="acts">
+          <button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>About 10 minutes · type or record it</small></button>
+        </div>
+        <ul class="bp-trust"><li>No sales call needed to get it</li><li>A person reads every answer</li><li>Yours to keep, whether or not we work together</li></ul>
+      </div>
+      <div class="bp-doc" aria-label="What your Blueprint covers">
+        <div class="bp-doc-top"><span class="scp-tag">Sample outline</span><span class="scp-tm">A³ Free Build Blueprint™</span></div>
+        <h2 class="scp-h">Your Build Blueprint</h2>
+        <ol class="bp-toc">
+          <li><b>Where things slip</b><span>The handoffs where leads, quotes and follow-ups get lost today</span></li>
+          <li><b>What to fix first</b><span>The one constraint costing you the most, ranked against the rest</span></li>
+          <li><b>What to automate</b><span>The routine work your CRM and AI team can take off your plate</span></li>
+          <li><b>The build that fits</b><span>Coach &amp; Consultant or Founder-Led Business, and what it costs</span></li>
+          <li><b>Your next step</b><span>A 30-day install plan you can act on, with us or without us</span></li>
+        </ol>
+        <p class="bp-doc-foot">Delivered by email within 24 hours</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip creds">
+    <div class="wrap">
+      <a class="strip-who" href="#about">Every Blueprint is reviewed by Mark Cupp · Fractional Chief Growth Officer since 2018 →</a>
+      <div class="it"><b>25+ years</b><span>In sales, operations and growth</span></div>
+      <div class="it"><b>Certified EOS® Integrator</b><span>Leadership operating system</span></div>
+      <div class="it"><b>Certified HighLevel Admin</b><span>CRM, automation and funnels</span></div>
+      <div class="it"><b>Certified <em class="nw">AI-Assisted CMO</em></b><span>Marketing strategy and execution with AI</span></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Sound familiar?</span>
+        <h2 class="h2">You don't need more effort. You need a plan for how the business should run.</h2>
+      </div>
+      <div class="sym">
+        <div><span class="q">"New leads wait until I get to them."</span><h3 class="h4">Slow follow-up</h3><p>Inquiries sit in inboxes and voicemail, and the fastest competitor wins the job.</p></div>
+        <div><span class="q">"The quote is in my head."</span><h3 class="h4">Founder bottleneck</h3><p>Estimates, approvals and answers all route through you, so nothing moves while you're busy.</p></div>
+        <div><span class="q">"We pay for tools nobody fully uses."</span><h3 class="h4">Disconnected systems</h3><p>Calendar, CRM, email and spreadsheets don't talk to each other, so your team fills the gaps by hand.</p></div>
+        <div><span class="q">"I don't know where we really stand."</span><h3 class="h4">No visibility</h3><p>Pipeline, conversion and cash only become clear at month end, when it's too late to act.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="head" style="margin:0">
+        <span class="label">How it works</span>
+        <h2 class="h2">Three steps. About ten minutes of your time.</h2>
+        <div class="body"><p>You describe the business in your own words. We do the thinking, write it down and walk you through it.</p></div>
+        <div class="acts" style="margin-top:8px"><button type="button" class="btn" data-open-plan>Start My Free Build Blueprint <span class="ar">→</span></button></div>
+      </div>
+      <ol class="seq">
+        <li><div><b>Tell us how your business runs</b><span>Walk us through it from the first call to the finished job, and how you want it to run. Type it or record it. About 10 minutes.</span></div></li>
+        <li><div><b>Book your Blueprint Review</b><span>As soon as you send your answers, pick a time with Mark on the calendar. Your Blueprint arrives by email within 24 hours.</span></div></li>
+        <li><div><b>Walk through it with Mark</b><span>Go over your Blueprint together, confirm what to fix first and decide on the build that fits. No pressure, no obligation.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">What's inside</span>
+        <h2 class="h2">A written plan built around your business, not a template.</h2>
+      </div>
+      <div class="g3">
+        <div class="oc" style="--c:var(--al)"><h3 class="h4">Where things slip</h3><p>Every point where a lead, quote, handoff or follow-up depends on someone remembering.</p></div>
+        <div class="oc" style="--c:var(--al)"><h3 class="h4">What to fix first</h3><p>The single constraint costing you the most, so you stop spreading effort across ten problems.</p></div>
+        <div class="oc" style="--c:var(--au)"><h3 class="h4">What to automate</h3><p>The follow-up, scheduling, reminders and reporting that software and AI can run for you.</p></div>
+        <div class="oc" style="--c:var(--au)"><h3 class="h4">Your operating rhythm</h3><p>Who owns what, the numbers to watch each week and how decisions stop routing through you.</p></div>
+        <div class="oc" style="--c:var(--ac)"><h3 class="h4">The build that fits</h3><p>Whether the Coach &amp; Consultant or Founder-Led Business build is right for you, and what it costs.</p></div>
+        <div class="oc" style="--c:var(--ac)"><h3 class="h4">A 30-day next step</h3><p>A clear first-month plan you can act on with your own team, or have us install with you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-mist">
+    <div class="wrap">
+      <div class="icp">
+        <article>
+          <span class="mono">This is for you if</span>
+          <h3 class="h3">You're ready to stop being the system</h3>
+          <ul class="blist" style="--bc:var(--green)"><li>You run a founder-led business, or you're a coach or consultant growing a practice</li><li>Growth still depends on what you remember, decide and follow up on</li><li>You want a clear plan before you spend money on more software</li></ul>
+        </article>
+        <article>
+          <span class="mono">This isn't for you if</span>
+          <h3 class="h3">You want a quick tool or a magic fix</h3>
+          <ul class="blist" style="--bc:var(--grey)"><li>You're looking for a single app or a one-off automation</li><li>You're not open to changing how the business runs</li><li>You want results without your team being involved</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="bpBook">
+    <div class="wrap bp-book">
+      <div class="head" style="margin-bottom:24px">
+        <span class="label">Already sent your answers?</span>
+        <h2 class="h2">Book your Blueprint Review with Mark.</h2>
+        <div class="body"><p>Pick a time to walk through your Blueprint together. If you haven't started yet, <button type="button" class="bp-inline" data-open-plan>start your Free Build Blueprint first</button> so we have your answers before the call.</p></div>
+      </div>
+      <div class="diag bp-cal"><iframe data-bp-cal title="Book your Blueprint Review" allow="payment" scrolling="yes" style="width:100%;border:none;min-height:720px"></iframe>
+      <p class="microline" style="margin:0">Calendar not loading? <a href="https://link.automate2scale.io/widget/bookings/revenue-blueprint-6-lever-grow" target="_blank" rel="noopener">Open it in a new tab →</a></p></div>
+    </div>
+  </section>
+
+  <section class="sec bg-mist">
+    <div class="wrap">
+      <div class="head"><span class="label">Questions</span><h2 class="h2">Before you start.</h2></div>
+      <div class="faq">
+        <details><summary>Is it really free?</summary><div class="a">Yes. The Free Build Blueprint is a $1,500 value, and there is no charge and no obligation. It is the best way we know to show you how we think. You keep it whether or not we ever work together.</div></details>
+        <details><summary>How long does it take?</summary><div class="a">About 10 minutes to tell us how your business runs. You can type your answers or record them. Your answers save in your browser as you go, so you can come back and finish.</div></details>
+        <details><summary>Who reads my answers?</summary><div class="a">A person reads every request. Mark reviews each Blueprint before it goes out. If something is unclear, we may email you a quick question first.</div></details>
+        <details><summary>What happens on the Blueprint Review?</summary><div class="a">You and Mark walk through your Blueprint, confirm what to fix first and talk about the build that fits. If we're a fit, you'll know what it costs: the Coach &amp; Consultant build is $3,750 or 3 payments of $1,400, and the Founder-Led Business build is $7,500 or 3 payments of $2,800. If we're not, you still leave with a plan.</div></details>
+        <details><summary>What do you do with my information?</summary><div class="a">We use it only to build your Blueprint and follow up with you. Your details are never sold or shared. See our <a href="#privacy">privacy policy</a>.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap" style="display:grid;gap:22px;max-width:860px">
+      <span class="label">Free · $1,500 value · within 24 hours</span>
+      <h2 class="h2">Find out exactly what to fix, what to automate and what to build first.</h2>
+      <p class="lede">Ten minutes from you. A written plan from us. Then a conversation with Mark about what comes next.</p>
+      <div class="acts"><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value · free</small></button></div>
+    </div>
+  </section>
+</div>
+
 <!-- ======================= SESSION ======================= -->
 <div class="page" data-page="session" hidden>
   <section class="phero"><div class="wrap">
@@ -1868,7 +2022,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label">About Automate2Scale</span>
     <h1 class="h1">Built by founders, for founders who <em>carry too much.</em></h1>
     <p class="lede">Founders become the bottleneck of the business they built. Not from lack of effort, but because nothing else in the company was designed to carry the weight. Automate2Scale exists to install that design.</p>
-    <div class="acts"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a></div>
+    <div class="acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Get My Free Readiness Score <span class="ar">→</span></a></div>
   </div></section>
   <section class="sec">
     <div class="wrap bio">
@@ -2154,7 +2308,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
       <span class="label">Find the constraint before adding more technology</span>
       <h2 class="h2">We install your system. You reclaim your life.</h2>
       <p class="lede">Why does everything still come back to you? Answer 15 plain-English statements and get your score, plus the one constraint to fix first. About 10 minutes, no login, no sales call required.</p>
-      <div class="acts" style="margin-top:8px"><a class="btn fbb" href="#free-plan"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Show me what&rsquo;s holding us back <span class="ar">→</span></a><a class="sublink" href="#session">Or book a complimentary Strategy Session with Mark →</a></div>
+      <div class="acts" style="margin-top:8px"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#scorecard">Show me what&rsquo;s holding us back <span class="ar">→</span></a><a class="sublink" href="#session">Or book a complimentary Strategy Session with Mark →</a></div>
       <p class="microline">Free · results on screen instantly, plus a copy by email</p>
     </div>
   </div>
@@ -2177,7 +2331,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 const STAGES=[
  {n:"01",name:"Free Build Blueprint",full:"A³ Free Build Blueprint™",q:"How does my business run today, and how should it run?",price:"Free",priceSub:"$1,500 value",tag:"Start here · Free",kind:"",
   list:["Walk us through how your business runs today, from the first call to the finished job. Type it or record it.","<b>A plan written for your business:</b> where things slip, what to fix first and what to automate","Every answer read and reviewed by a person, not just software","Delivered to your inbox within 24 hours","No call needed, and no obligation"],
-  format:"Online form, typed or recorded · about 15 minutes",outcome:"A written plan for how your business should run, and a clear picture of what to build first.",fine:"Free for owner-led businesses, coaches and consultants. Your details are never sold or shared.",cta:["Start my Free Build Blueprint","#free-plan"],next:"With your blueprint in hand, talk it through with Mark."},
+  format:"Online form, typed or recorded · about 15 minutes",outcome:"A written plan for how your business should run, and a clear picture of what to build first.",fine:"Free for owner-led businesses, coaches and consultants. Your details are never sold or shared.",cta:["Start my Free Build Blueprint","#blueprint"],next:"With your blueprint in hand, talk it through with Mark."},
  {n:"02",name:"Strategy Session",full:"A³ Strategy Session™",q:"What should we build first, and which build fits?",price:"Complimentary",priceSub:"to discuss your build",tag:"Complimentary",kind:"",
   list:["Walk through your Free Build Blueprint together, line by line","Confirm the constraint and what it is costing the business","Agree on the build that fits: Coach &amp; Consultant or Founder-Led Business","<b>Five-Second Positioning Statement</b> and <b>Ideal Client Precision Card</b>","A documented next-step recommendation, whether or not we work together"],
   format:"30-minute executive session with Mark",outcome:"A clear decision on what to build, in what order, and what it will cost.",cta:["Book a Complimentary Strategy Session","#session"],next:"The plan is agreed. Now we build it with you."},
@@ -2242,7 +2396,7 @@ const howStyle=document.createElement('style');howStyle.textContent='#howSeq li:
 /* finder */
 const FIND=[
  ["I know something is off, but I can't name exactly what.","A³ Readiness Scorecard™","Ten minutes of honest answers gives you a scored view of Align, Automate and Accelerate, and names the constraint that is actually holding you back.","Free","#scorecard"],
- ["I need a plan: how my business should run and what to build first.","A³ Free Build Blueprint™","Walk us through how your business runs today and get a written plan within 24 hours: where things slip, what to fix first and what to automate.","Free · $1,500 value","#free-plan"],
+ ["I need a plan: how my business should run and what to build first.","A³ Free Build Blueprint™","Walk us through how your business runs today and get a written plan within 24 hours: where things slip, what to fix first and what to automate.","Free · $1,500 value","#blueprint"],
  ["I have a plan. I want to talk through what to build first.","A³ Strategy Session™","Thirty focused minutes with Mark to walk through your blueprint, confirm the constraint and agree on the right build.","Complimentary","#session"],
  ["We are ready. We need it built.","A³ 90-Day Install Sprint™","We install your system with your team in 90 days, then keep it running with System Support.","$3,750 coaches &amp; consultants · $7,500 founder-led","#stage-03"],
  ["Leads are slipping through the cracks and I need a working CRM now.","A³ Automate™ CRM Track","Get the revenue system working now with white-glove onboarding. The path to the full install stays open.","From $297/month","#crm"]
@@ -2471,7 +2625,7 @@ const mb=document.getElementById('menuBtn'),dr=document.getElementById('drawer')
 mb.onclick=()=>{const o=dr.hidden;dr.hidden=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
 
 /* router */
-const PAGES=['home','system','journey','align','crm','accelerate','scorecard','session','about','privacy','mark','inbox','audit'];
+const PAGES=['home','system','journey','align','crm','accelerate','scorecard','session','about','privacy','mark','inbox','audit','blueprint'];
 /* free assessments: open full-screen from the repo, so they work on GHL and Netlify alike
    #checkup · #visionary-integrator · #report-<answers>-<yyyymmdd> (a shareable checkup report) */
 let toolEl=null,toolKey='';
@@ -2491,6 +2645,7 @@ function openTool(file,childHash,title){
     toolEl.innerHTML='';toolEl.appendChild(f);
   }).catch(()=>{if(toolEl)toolEl.innerHTML='<div class="a2s-tool-msg">We couldn&rsquo;t load this page. Please refresh, or <a href="#home">go back to the site</a>.</div>'});
 }
+function bpCal(){const f=document.querySelector('[data-bp-cal]');if(f&&!f.src)f.src='https://link.automate2scale.io/widget/bookings/revenue-blueprint-6-lever-grow'}
 function route(){
   let h=(location.hash||'#home').slice(1),page=h,target=null;
   if(h==='checkup'||/^report-[1-5]{20}(-\d{8})?$/.test(h)){openTool('checkup.html',h==='checkup'?'':'#'+h,'A³ Operating Health Checkup™ | Automate2Scale');track('page_view',{page_title:document.title,page_path:'/'+(h==='checkup'?'checkup':'checkup-report')});return}
@@ -2502,10 +2657,11 @@ function route(){
     if(p){page=p.dataset.page;target=el}else page='home';
   }
   document.querySelectorAll('[data-page]').forEach(p=>p.hidden=p.dataset.page!==page);
+  if(page==='blueprint')bpCal();
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   dr.hidden=true;mb.setAttribute('aria-expanded','false');mb.textContent='Menu';
   const T={home:'Automate2Scale | Revenue Operating Systems for Owner-Led Companies',system:'The A³ Revenue Operating System™ | Automate2Scale',journey:'The A³ Customer Journey | Automate2Scale',align:'Align: Business Operating System & Integrator | Automate2Scale',crm:'Automate: AI-Powered CRM | Automate2Scale',accelerate:'Accelerate: Your AI Team | Automate2Scale',scorecard:'Free A³ Readiness Scorecard | Automate2Scale',session:'Book a Strategy Session | Automate2Scale',about:'About Mark Cupp | Automate2Scale',privacy:'Privacy Policy | Automate2Scale'};
-  T.mark='Book Time with Mark Cupp | Automate2Scale';T.inbox='Inbox Autopilot: AI Email Triage for Gmail | Automate2Scale';T.audit='Free Website Audit + Prototype | Automate2Scale';
+  T.mark='Book Time with Mark Cupp | Automate2Scale';T.blueprint='Free Build Blueprint ($1,500 Value) | Automate2Scale';T.inbox='Inbox Autopilot: AI Email Triage for Gmail | Automate2Scale';T.audit='Free Website Audit + Prototype | Automate2Scale';
   if(T[page])document.title=T[page];
   let rb=document.querySelector('meta[name="robots"]');if(page==='mark'){if(!rb){rb=document.createElement('meta');rb.name='robots';document.head.appendChild(rb)}rb.content='noindex, nofollow';const mf=document.querySelector('[data-page=mark] iframe[data-src]');if(mf){mf.src=mf.dataset.src;mf.removeAttribute('data-src');if(!window.__a2sFE){window.__a2sFE=1;try{const sc=document.createElement('script');sc.src='https://link.automate2scale.io/js/form_embed.js';sc.onerror=()=>{};document.body.appendChild(sc)}catch(e){}}}}else if(rb){rb.content='index, follow'}
   track('page_view',{page_title:document.title,page_path:'/'+(page==='home'?'':page)});
@@ -2625,7 +2781,7 @@ function results(){
   const ps=ans.map(score),ov=Math.round(ps.reduce((a,b)=>a+b)/3);
   const lo=ps.indexOf(Math.min(...ps)),names=["Align","Automate","Accelerate"];
   let rec;if(ov<45)rec=["A³ Strategy Session™","Your score points to a foundational constraint. Start by confirming it and putting a cost on it.","Complimentary","#session"];
-  else if(ov<70)rec=["A³ Free Build Blueprint™","You have pieces in place. The highest-leverage move is a written plan for how the business should run and what to build first.","Free · $1,500 value","#free-plan"];
+  else if(ov<70)rec=["A³ Free Build Blueprint™","You have pieces in place. The highest-leverage move is a written plan for how the business should run and what to build first.","Free · $1,500 value","#blueprint"];
   else rec=["A³ 90-Day Install Sprint™","You are further along than most. You are ready to install the full system with your team.","$3,750–$7,500","#stage-03"];
   if(lo===1&&ps[1]<40&&ov>=45)rec=["A³ Automate™ CRM Track","Your revenue engine is the clear gap. Get the CRM working now while you plan the rest.","From $297/month","#crm"];
   return {ps,ov,lo,names,rec};
@@ -2795,13 +2951,13 @@ render();
 </script>
 <script>
 /* Free Build Blueprint form opens once per visit after 3 seconds */
-(function(){var skip=function(){var h=(location.hash||'').slice(1);return ['mark','privacy','checkup','visionary-integrator','free-plan'].indexOf(h)>=0||/^report-/.test(h)};
+(function(){var skip=function(){var h=(location.hash||'').slice(1);return ['mark','privacy','checkup','visionary-integrator','free-plan','blueprint','session'].indexOf(h)>=0||/^report-/.test(h)};
 var PK='a2sPlanAuto',ps=false;try{ps=sessionStorage.getItem(PK)==='1'}catch(e){}
 if(!ps)setTimeout(function(){if(skip()||document.querySelector('dialog[open]'))return;try{sessionStorage.setItem(PK,'1')}catch(e){}var b=document.createElement('button');b.type='button';b.setAttribute('data-open-plan','');b.hidden=true;document.body.appendChild(b);b.click();b.remove()},3000);
 })();
 </script>
 <!-- Free Build Blueprint form: start. Generated from automate2scale-free-plan/widget/free-plan.js by tools/sync_to_site.py; edit there, not here. -->
-<script>window.A2S_PLAN = { api: (/^(localhost|127\.)/.test(location.hostname) ? 'http://localhost:8787' : 'https://a2s-free-plan.automate2scale.workers.dev') + '/api/plan', book: '#bookInline', privacy: 'https://automate2scale.io/#privacy' };</script>
+<script>window.A2S_PLAN = { api: (/^(localhost|127\.)/.test(location.hostname) ? 'http://localhost:8787' : 'https://a2s-free-plan.automate2scale.workers.dev') + '/api/plan', book: 'https://link.automate2scale.io/widget/bookings/revenue-blueprint-6-lever-grow', privacy: 'https://automate2scale.io/#privacy' };</script>
 <script>
 /* Free build plan form for automate2scale.io. One self-contained file: it brings its own styles,
    built on the site's own tokens (--ink, --blue, --rule, --display), with fallbacks.
@@ -3136,6 +3292,7 @@ html.fp-lock { overflow: hidden; }
     var a = e.target.closest && e.target.closest('a, button, [data-open-plan]');
     if (!a || (dialog && dialog.contains(a))) return;
     var href = a.getAttribute('href') || '';
+    if (/#blueprint$/.test(href)) return;  // the Free Build Blueprint landing page
     if (!(a.hasAttribute('data-open-plan') || /#free-plan$/.test(href) || WORDS.test(a.textContent || ''))) return;
     e.preventDefault();
     open(a.closest('footer') ? 'footer' : a.closest('header, nav') ? 'nav' : 'page');
@@ -3475,8 +3632,12 @@ html.fp-lock { overflow: hidden; }
         '<h3 class="fp-step-title" tabindex="-1">Got it, ' + esc(first) + '.</h3>' +
         '<p>We will ' + (recorded ? 'go through your recording' : 'go through your answers') + ' and send your Free Build Blueprint to <strong>' + esc(d.email) + '</strong> within 24 hours. If something is unclear, we may email you a quick question first.</p>' +
         '<p class="fp-spam"><strong>Please check your spam and other folders.</strong> Gmail and other inboxes sometimes put a first email from a new sender in Spam, Promotions or Updates. If you find ours there, mark it as &ldquo;Not spam&rdquo; or move it to your inbox, so your plan reaches you.</p>' +
-        '<p>Want to talk it through sooner?</p>' +
-        '<a class="fp-btn" href="' + esc(BOOK) + '" data-plan-close>Book a Complimentary Strategy Call</a>' +
+        (/^https?:/.test(BOOK)
+          ? '<p><strong>Last step: book your Blueprint Review.</strong> Pick a time below to walk through your Blueprint with Mark.</p>' +
+            '<iframe src="' + esc(BOOK) + '" title="Book your Blueprint Review" allow="payment" style="width:100%;min-height:620px;border:1px solid var(--fp-rule);border-radius:4px;background:#fff"></iframe>' +
+            '<a class="fp-btn" href="' + esc(BOOK) + '" target="_blank" rel="noopener">Open the calendar in a new tab</a>'
+          : '<p>Want to talk it through sooner?</p>' +
+            '<a class="fp-btn" href="' + esc(BOOK) + '" data-plan-close>Book a Complimentary Strategy Call</a>') +
         '</div>';
       root.querySelector('.fp-step-title').focus({ preventScroll: true });
       sent = true;
