@@ -89,6 +89,14 @@ button{font:inherit}
 .btn .ar{transition:transform .15s}
 .btn.fbb{flex-direction:column;gap:2px;line-height:1.2;padding-top:11px;padding-bottom:11px}
 .btn.fbb small{font-size:12px;font-weight:600;opacity:.85}
+/* hero: CTA buttons under the video in the right column */
+.hero-side{display:grid;gap:16px;align-content:start;min-width:0}
+.hero-side>.a2s-vid{margin:0}
+.hero-side-acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-side-acts .btn{width:100%}
+.hero-side-note{margin-top:-4px;text-align:center}
+.hero-side-acts:has(>:only-child){grid-template-columns:1fr}
+@media (max-width:640px){.hero-side-acts{grid-template-columns:1fr}}
 /* free build blueprint landing page */
 .bp-trust{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-2)}
 .bp-trust li{position:relative;padding-left:22px}
@@ -120,6 +128,8 @@ button{font:inherit}
 .a2s-vid-replay{font:600 14px var(--body);color:#005B8E;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px}
 .hero-copy .a2s-vid,.al-hero-copy .a2s-vid{margin-top:4px}
 .hero-grid>.a2s-vid-hero,.al-hero>.a2s-vid-hero{align-self:start;margin-top:clamp(0px,4vw,56px)}
+.hero-grid>.hero-side,.al-hero>.hero-side{align-self:start;margin-top:clamp(0px,4vw,56px)}
+.phero-split .hero-side{align-self:center}
 .phero-split .wrap{grid-template-columns:1.1fr .9fr;align-items:center;column-gap:clamp(32px,5vw,64px)}
 .phero-split .phero-copy{display:grid;gap:22px;align-content:start;min-width:0}
 @media (max-width:960px){.phero-split .wrap{grid-template-columns:1fr}}
@@ -1082,16 +1092,13 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <span class="label">A³ <span class="sl">/</span> The Revenue Operating System™</span>
         <h1 class="h1">Replace Founder-Dependent Growth with an <span class="hl">AI-Powered Operating System</span>, Installed in <span class="hl">30&nbsp;Days</span></h1>
         <p class="lede">For owner-operated and founder-led organizations looking to scale. We align your leadership team, automate your revenue engine and add AI capacity, so growth stops depending on you remembering, deciding and following up.</p>
-        <div class="acts">
-          <a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a>
-          <a class="btn ghost" href="#scorecard">Or take the free Readiness Scorecard <span class="ar">→</span></a>
-        </div>
-        <p class="microline">Your Free Build Blueprint arrives within 24 hours · The Readiness Scorecard takes about 10 minutes</p>
+        
         <a class="sublink" href="#session" style="justify-self:start">Ready to talk now? Book a complimentary Strategy Session with Mark →</a>
         <p class="microline" style="margin-top:-14px">30 minutes. You leave with a written Constraint Brief, your Five-Second Positioning Statement and an Ideal Client Precision Card, whether or not we ever work together.</p>
       </div>
 
-      <figure class="a2s-vid a2s-vid-hero" data-vid="home">
+      <div class="hero-side">
+<figure class="a2s-vid a2s-vid-hero" data-vid="home">
         <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@c2decc4a7875eff232b3f742b7c2c34f2bf37067/video/home/poster.jpg">
           <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@bd4799aa89d35d031c321943604687a8487515ab/video/home/explainer.mp4" type="video/mp4">
           <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@bd4799aa89d35d031c321943604687a8487515ab/video/home/captions.vtt">
@@ -1099,6 +1106,12 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 32 second video: How Automate2Scale works"><span class="tri"></span><span class="lbl">Watch · How Automate2Scale works · 1:32</span></button>
         <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value · within 24 hours</small></button><a class="btn ghost a2s-vid-alt" href="#scorecard">Or take the free Readiness Scorecard <span class="ar">→</span></a><button type="button" class="a2s-vid-replay">Watch again</button></div>
       </figure>
+<div class="acts hero-side-acts">
+          <a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a>
+          <a class="btn ghost" href="#scorecard">Or take the free Readiness Scorecard <span class="ar">→</span></a>
+        </div>
+<p class="microline hero-side-note">Your Free Build Blueprint arrives within 24 hours · The Readiness Scorecard takes about 10 minutes</p>
+</div>
     </div>
   </section>
 
@@ -1431,10 +1444,11 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label">A parallel path · The A³ Automate™ track</span>
     <h1 class="h1">Start with <em>a Revenue Operating System.</em></h1>
     <p class="lede">For companies that see the revenue-system problem but are not ready for the full Align, Automate and Accelerate transformation. Get the CRM working now. The path back into the System Install stays open.</p>
-    <div class="acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#session">Talk through the right tier <span class="ar">→</span></a></div>
+    
     <p class="microline">Complimentary · 30 minutes · from $297/month, no long-term build required</p>
     </div>
-    <figure class="a2s-vid" data-vid="crm">
+    <div class="hero-side">
+<figure class="a2s-vid" data-vid="crm">
       <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@250c20066b052e9faadee7d11c1d62b1abf62dab/video/crm/poster.jpg">
         <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@250c20066b052e9faadee7d11c1d62b1abf62dab/video/crm/explainer.mp4" type="video/mp4">
         <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@250c20066b052e9faadee7d11c1d62b1abf62dab/video/crm/captions.vtt">
@@ -1442,6 +1456,8 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
       <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 21 second video: How Automate works"><span class="tri"></span><span class="lbl">Watch · How Automate works · 1:21</span></button>
       <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value · within 24 hours</small></button><button type="button" class="a2s-vid-replay">Watch again</button></div>
     </figure>
+<div class="acts hero-side-acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#session">Talk through the right tier <span class="ar">→</span></a></div>
+</div>
   </div></section>
   <div class="strip">
     <div class="wrap">
@@ -1533,10 +1549,11 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label" style="color:var(--al)">A³ Align™ · Leadership &amp; operating system</span>
     <h1 class="h1">Your business can only grow as fast as <em>the way it runs.</em></h1>
     <p class="lede">Most owner-led companies hit a ceiling that has nothing to do with demand. Decisions route back to the founder, priorities shift every week and nobody owns the numbers. Align installs a business operating system, led by Mark Cupp, who holds the EOS® Integrator Certification. Your leadership team runs the company, and you get your time back.</p>
-    <div class="acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#checkup">How healthy is your organization? <span class="ar">→</span></a></div>
+    
     <p class="microline">Led by Mark Cupp · EOS® Integrator Certification · 25+ years running sales and operations</p>
     </div>
-    <figure class="a2s-vid a2s-vid-hero" data-vid="align">
+    <div class="hero-side">
+<figure class="a2s-vid a2s-vid-hero" data-vid="align">
         <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@995fa50a6c9b2735635fbf76376d6cbede22e982/video/align/poster.jpg">
           <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@a67721596d006dfb3a6297bcf1d2e1d40b12d7f7/video/align/explainer.mp4" type="video/mp4">
           <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@a67721596d006dfb3a6297bcf1d2e1d40b12d7f7/video/align/captions.vtt">
@@ -1544,6 +1561,8 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 33 second video: How Align works"><span class="tri"></span><span class="lbl">Watch · How Align works · 1:33</span></button>
         <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value · within 24 hours</small></button><button type="button" class="a2s-vid-replay">Watch again</button></div>
       </figure>
+<div class="acts hero-side-acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#checkup">How healthy is your organization? <span class="ar">→</span></a></div>
+</div>
   </div></section>
 
   <div class="strip">
@@ -1685,9 +1704,10 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label" style="color:var(--ac)">A³ Accelerate™ · Your AI-assisted team</span>
     <h1 class="h1">One team. <em>1,400+ business capabilities.</em></h1>
     <p class="lede">Add a coordinated AI workforce to any Automate2Scale product: 47 specialists across 11 departments, running more than 1,400 proven skills. Mark leads the team. Your people make the decisions. The work gets done faster.</p>
-    <div class="acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#workforce">Meet Our AI Team <span class="ar">↓</span></a></div>
+    
     </div>
-    <figure class="a2s-vid" data-vid="accelerate">
+    <div class="hero-side">
+<figure class="a2s-vid" data-vid="accelerate">
           <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@a67721596d006dfb3a6297bcf1d2e1d40b12d7f7/video/accelerate/poster.jpg">
             <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@a67721596d006dfb3a6297bcf1d2e1d40b12d7f7/video/accelerate/explainer.mp4" type="video/mp4">
             <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@a67721596d006dfb3a6297bcf1d2e1d40b12d7f7/video/accelerate/captions.vtt">
@@ -1695,6 +1715,8 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
           <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 24 second video: Meet your AI team"><span class="tri"></span><span class="lbl">Watch · Meet your AI team · 1:24</span></button>
           <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value · within 24 hours</small></button><button type="button" class="a2s-vid-replay">Watch again</button></div>
         </figure>
+<div class="acts hero-side-acts"><a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a><a class="btn ghost" href="#workforce">Meet Our AI Team <span class="ar">↓</span></a></div>
+</div>
   </div></section>
 
   <div class="strip">
@@ -1847,12 +1869,11 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <span class="label">Free Build Blueprint · $1,500 value</span>
         <h1 class="h1">Get the plan to take growth <span class="hl">off your shoulders</span>, in 24&nbsp;hours.</h1>
         <p class="lede">Tell us how your business runs today. We send back a written Blueprint for your business: where leads and work slip, what to fix first, what to automate and the build that fits. Then walk through it with Mark.</p>
-        <div class="acts">
-          <button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>About 10 minutes · type or record it</small></button>
-        </div>
+        
         <ul class="bp-trust"><li>No sales call needed to get it</li><li>A person reads every answer</li><li>Yours to keep, whether or not we work together</li></ul>
       </div>
-      <figure class="a2s-vid" data-vid="blueprint-bp">
+      <div class="hero-side">
+<figure class="a2s-vid" data-vid="blueprint-bp">
           <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/poster.jpg">
             <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/explainer.mp4" type="video/mp4">
             <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/captions.vtt">
@@ -1860,6 +1881,10 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
           <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 25 second video: What's in your Blueprint"><span class="tri"></span><span class="lbl">Watch · What's in your Blueprint · 1:25</span></button>
           <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>About 10 minutes · type or record it</small></button><button type="button" class="a2s-vid-replay">Watch again</button></div>
         </figure>
+<div class="acts hero-side-acts">
+          <button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>About 10 minutes · type or record it</small></button>
+        </div>
+</div>
     </div>
   </section>
 
