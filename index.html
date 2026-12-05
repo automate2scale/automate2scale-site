@@ -116,8 +116,10 @@ button{font:inherit}
 .a2s-vid-end{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(243,245,247,.94);padding:16px;text-align:center}
 .a2s-vid-end[hidden]{display:none}
 .a2s-vid-end .btn{background:#005B8E;color:#FFFFFF;border-color:#005B8E}
+@media (max-width:600px){.a2s-vid-end .a2s-vid-alt{display:none}}
 .a2s-vid-replay{font:600 14px var(--body);color:#005B8E;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px}
 .hero-copy .a2s-vid,.al-hero-copy .a2s-vid{margin-top:4px}
+.hero-grid>.a2s-vid-hero{align-self:start;margin-top:clamp(0px,4vw,56px)}
 .phero-split .wrap{grid-template-columns:1.1fr .9fr;align-items:center;column-gap:clamp(32px,5vw,64px)}
 .phero-split .phero-copy{display:grid;gap:22px;align-content:start;min-width:0}
 @media (max-width:960px){.phero-split .wrap{grid-template-columns:1fr}}
@@ -1082,49 +1084,21 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <p class="lede">For owner-operated and founder-led organizations looking to scale. We align your leadership team, automate your revenue engine and add AI capacity, so growth stops depending on you remembering, deciding and following up.</p>
         <div class="acts">
           <a class="btn fbb" href="#blueprint"><span>Start with a Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value</small></a>
-          <a class="btn ghost" href="#scorecard">Where is your business actually stuck? <span class="ar">→</span></a>
+          <a class="btn ghost" href="#scorecard">Or take the free Readiness Scorecard <span class="ar">→</span></a>
         </div>
         <p class="microline">Your Free Build Blueprint arrives within 24 hours · The Readiness Scorecard takes about 10 minutes</p>
         <a class="sublink" href="#session" style="justify-self:start">Ready to talk now? Book a complimentary Strategy Session with Mark →</a>
         <p class="microline" style="margin-top:-14px">30 minutes. You leave with a written Constraint Brief, your Five-Second Positioning Statement and an Ideal Client Precision Card, whether or not we ever work together.</p>
-        <figure class="a2s-vid" data-vid="blueprint-home">
-          <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/poster.jpg">
-            <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/explainer.mp4" type="video/mp4">
-            <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@89996f630aed5cbed201c3db943ac0706f91ea68/video/blueprint/captions.vtt">
-          </video>
-          <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 25 second video: What's in your Blueprint"><span class="tri"></span><span class="lbl">Watch · What's in your Blueprint · 1:25</span></button>
-          <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value · within 24 hours</small></button><button type="button" class="a2s-vid-replay">Watch again</button></div>
-        </figure>
       </div>
 
-      <div class="scp" aria-labelledby="scpH">
-        <div class="scp-top"><span class="scp-tag">Free · 10 minutes · 15 questions</span><span class="scp-tm">A³ Readiness Scorecard™</span></div>
-        <h2 class="scp-h" id="scpH">Where is your business actually stuck?</h2>
-        <div class="scp-prev" aria-hidden="true"><span class="scp-pl" id="scpPl">Sample result</span>
-          <div class="scp-dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" id="scpFg"/></svg><b id="scpOv">?</b><small>/ 100</small></div>
-          <div class="scp-bars">
-            <div style="--c:var(--al);--w:72%" data-p="0"><span>A¹ Align <em></em></span><i></i></div>
-            <div style="--c:var(--au);--w:38%" data-p="1"><span>A² Automate <em></em></span><i></i></div>
-            <div style="--c:var(--ac);--w:55%" data-p="2"><span>A³ Accelerate <em></em></span><i></i></div>
-            <p class="scp-con"><span>Primary constraint</span><b id="scpCon">Found in 10 minutes</b></p>
-          </div>
-        </div>
-        <div class="scp-body" id="scpBody" aria-live="polite">
-          <div class="scp-q">
-          <p class="scp-qn">Start now · Question 1 of 15 · Align</p>
-          <p class="scp-qt" id="scpQ">Our leadership team can name the company&rsquo;s top three priorities this quarter.</p>
-          <div class="scp-scale" role="group" aria-labelledby="scpQ">
-            <button type="button" data-v="1"><b>1</b>Strongly disagree</button><button type="button" data-v="2"><b>2</b>Disagree</button><button type="button" data-v="3"><b>3</b>Neutral</button><button type="button" data-v="4"><b>4</b>Agree</button><button type="button" data-v="5"><b>5</b>Strongly agree</button>
-          </div>
-          </div>
-        </div>
-        <ul class="scp-get">
-          <li>Your score across Align, Automate and Accelerate</li>
-          <li>The one constraint to fix first, and the right next step</li>
-          <li>A one-page PDF to share with your leadership team</li>
-        </ul>
-        <p class="scp-foot" id="scpFoot">No login. Answer the first question to begin.</p>
-      </div>
+      <figure class="a2s-vid a2s-vid-hero" data-vid="home">
+        <video preload="none" playsinline crossorigin="anonymous" poster="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@c2decc4a7875eff232b3f742b7c2c34f2bf37067/video/home/poster.jpg">
+          <source src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@bd4799aa89d35d031c321943604687a8487515ab/video/home/explainer.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" src="https://cdn.jsdelivr.net/gh/automate2scale/automate2scale-site@bd4799aa89d35d031c321943604687a8487515ab/video/home/captions.vtt">
+        </video>
+        <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 32 second video: How Automate2Scale works"><span class="tri"></span><span class="lbl">Watch · How Automate2Scale works · 1:32</span></button>
+        <div class="a2s-vid-end" hidden><button type="button" class="btn fbb" data-open-plan><span>Start My Free Build Blueprint <span class="ar">→</span></span><small>$1,500 value · within 24 hours</small></button><a class="btn ghost a2s-vid-alt" href="#scorecard">Or take the free Readiness Scorecard <span class="ar">→</span></a><button type="button" class="a2s-vid-replay">Watch again</button></div>
+      </figure>
     </div>
   </section>
 
@@ -1133,7 +1107,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
       <a class="strip-who" href="#about">Led by Mark Cupp · Fractional Chief Growth Officer since 2018 →</a>
       <div class="it"><b>25+ years</b><span>In sales, operations and growth</span></div>
       <div class="it"><b>Certified EOS® Integrator</b><span>Leadership operating system</span></div>
-      <div class="it"><b>Certified HighLevel Admin</b><span>CRM, automation and funnels</span></div>
+      <div class="it"><b>Certified HighLevel Partner</b><span>CRM, automation and funnels</span></div>
       <div class="it"><b>Certified <em class="nw">AI-Assisted CMO</em></b><span>Marketing strategy and execution with AI</span></div>
     </div>
   </div>
@@ -1925,7 +1899,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
       <a class="strip-who" href="#about">Every Blueprint is reviewed by Mark Cupp · Fractional Chief Growth Officer since 2018 →</a>
       <div class="it"><b>25+ years</b><span>In sales, operations and growth</span></div>
       <div class="it"><b>Certified EOS® Integrator</b><span>Leadership operating system</span></div>
-      <div class="it"><b>Certified HighLevel Admin</b><span>CRM, automation and funnels</span></div>
+      <div class="it"><b>Certified HighLevel Partner</b><span>CRM, automation and funnels</span></div>
       <div class="it"><b>Certified <em class="nw">AI-Assisted CMO</em></b><span>Marketing strategy and execution with AI</span></div>
     </div>
   </div>
@@ -2156,7 +2130,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 
   <section class="iap-proof" aria-label="Credentials"><div class="iap-wrap">
     <div><b>Certified EOS&reg; Integrator</b><span>Leadership operating system</span></div>
-    <div><b>Certified HighLevel Admin</b><span>CRM, automation and funnels</span></div>
+    <div><b>Certified HighLevel Partner</b><span>CRM, automation and funnels</span></div>
     <div><b>Certified <em>AI-Assisted CMO</em></b><span>Marketing strategy and execution with AI</span></div>
   </div></section>
 
@@ -2260,7 +2234,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 <section class="wa-proof" aria-label="Credentials"><div class="wa-wrap">
   <div><b>25+ years</b><span>In sales, operations and growth</span></div>
   <div><b>Certified EOS&reg; Integrator</b><span>Leadership operating system</span></div>
-  <div><b>Certified HighLevel Admin</b><span>CRM, automation and funnels</span></div>
+  <div><b>Certified HighLevel Partner</b><span>CRM, automation and funnels</span></div>
   <div><b>Certified AI-Assisted CMO</b><span>Marketing strategy and execution with AI</span></div>
 </div></section>
 
@@ -2296,7 +2270,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <div class="wa-nums">
       <div><b>25+ years</b><span>In sales, operations and growth</span></div>
       <div><b>Certified EOS&reg; Integrator</b><span>Leadership operating system</span></div>
-      <div><b>Certified HighLevel Admin</b><span>CRM, automation and funnels</span></div>
+      <div><b>Certified HighLevel Partner</b><span>CRM, automation and funnels</span></div>
       <div><b>Certified AI-Assisted CMO</b><span>Marketing strategy and execution with AI</span></div>
     </div>
   </div>
