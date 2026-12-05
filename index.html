@@ -103,7 +103,7 @@ button{font:inherit}
 .bp-toc span{font-size:14px;color:var(--ink-3);line-height:1.45}
 .bp-doc-foot{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:600}
 .bp-inline{font:inherit;color:var(--blue);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600}
-.bp-cal{padding:12px}
+.bp-cal{padding:clamp(18px,3vw,30px)}
 button.btn{font-family:var(--body)}
 .btn:hover .ar{transform:translateX(3px)}
 .btn.ghost{background:#388E00;color:#FFFFFF;border-color:#388E00}
@@ -1953,8 +1953,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <h2 class="h2">Book your Blueprint Review with Mark.</h2>
         <div class="body"><p>Pick a time to walk through your Blueprint together. If you haven't started yet, <button type="button" class="bp-inline" data-open-plan>start your Free Build Blueprint first</button> so we have your answers before the call.</p></div>
       </div>
-      <div class="diag bp-cal"><iframe data-bp-cal title="Book your Blueprint Review" allow="payment" scrolling="yes" style="width:100%;border:none;min-height:720px"></iframe>
-      <p class="microline" style="margin:0">Calendar not loading? <a href="https://link.automate2scale.io/widget/bookings/revenue-blueprint-6-lever-grow" target="_blank" rel="noopener">Open it in a new tab →</a></p></div>
+      <div class="diag bp-cal"><div data-bk-page></div></div>
     </div>
   </section>
 
@@ -2645,7 +2644,7 @@ function openTool(file,childHash,title){
     toolEl.innerHTML='';toolEl.appendChild(f);
   }).catch(()=>{if(toolEl)toolEl.innerHTML='<div class="a2s-tool-msg">We couldn&rsquo;t load this page. Please refresh, or <a href="#home">go back to the site</a>.</div>'});
 }
-function bpCal(){const f=document.querySelector('[data-bp-cal]');if(f&&!f.src)f.src='https://link.automate2scale.io/widget/bookings/revenue-blueprint-6-lever-grow'}
+function bpCal(){const m=document.querySelector('[data-bk-page]');if(!m)return;const go=()=>window.A2SBook&&window.A2SBook.mount(m,{});if(window.A2SBook)go();else window.addEventListener('load',go,{once:true})}
 function route(){
   let h=(location.hash||'#home').slice(1),page=h,target=null;
   if(h==='checkup'||/^report-[1-5]{20}(-\d{8})?$/.test(h)){openTool('checkup.html',h==='checkup'?'':'#'+h,'A³ Operating Health Checkup™ | Automate2Scale');track('page_view',{page_title:document.title,page_path:'/'+(h==='checkup'?'checkup':'checkup-report')});return}
@@ -3634,11 +3633,12 @@ html.fp-lock { overflow: hidden; }
         '<p class="fp-spam"><strong>Please check your spam and other folders.</strong> Gmail and other inboxes sometimes put a first email from a new sender in Spam, Promotions or Updates. If you find ours there, mark it as &ldquo;Not spam&rdquo; or move it to your inbox, so your plan reaches you.</p>' +
         (/^https?:/.test(BOOK)
           ? '<p><strong>Last step: book your Blueprint Review.</strong> Pick a time below to walk through your Blueprint with Mark.</p>' +
-            '<iframe src="' + esc(BOOK) + '" title="Book your Blueprint Review" allow="payment" style="width:100%;min-height:620px;border:1px solid var(--fp-rule);border-radius:4px;background:#fff"></iframe>' +
-            '<a class="fp-btn" href="' + esc(BOOK) + '" target="_blank" rel="noopener">Open the calendar in a new tab</a>'
+            '<div data-bk-mount></div>'
           : '<p>Want to talk it through sooner?</p>' +
             '<a class="fp-btn" href="' + esc(BOOK) + '" data-plan-close>Book a Complimentary Strategy Call</a>') +
         '</div>';
+      var bkm = root.querySelector('[data-bk-mount]');
+      if (bkm) { if (window.A2SBook) window.A2SBook.mount(bkm, { name: d.name, email: d.email, phone: d.phone, company: d.business || d.company || d.website || '' }); else bkm.innerHTML = '<a class="fp-btn" href="' + esc(BOOK) + '" target="_blank" rel="noopener">Open the calendar</a>'; }
       root.querySelector('.fp-step-title').focus({ preventScroll: true });
       sent = true;
       track('plan_request_sent', { mode: recorded ? 'record' : 'type' });
@@ -3659,5 +3659,150 @@ html.fp-lock { overflow: hidden; }
 })();
 </script>
 <!-- Free Build Blueprint form: end -->
+<!-- Blueprint Review booking: start. Books into the GHL Blueprint calendar through the Free Build Blueprint server (/api/slots, /api/book). Falls back to the GHL calendar embed if those are not available. -->
+<style>
+.bk2 { --bk-ink: var(--fp-ink, var(--ink, #131C24)); --bk-ink-2: var(--fp-ink-2, var(--ink-2, #3E4C57)); --bk-ink-3: var(--fp-ink-3, var(--ink-3, #6C7C88));
+  --bk-rule: var(--fp-rule, var(--rule, #D7DEE4)); --bk-rule-2: var(--fp-rule-2, var(--rule-2, #E6EBEF)); --bk-blue: var(--fp-blue, var(--blue, #005B8E));
+  --bk-navy: var(--fp-navy, var(--navy, #003D70)); --bk-paper: var(--fp-paper, var(--paper, #FFFFFF)); --bk-mist: var(--fp-mist, var(--mist, #F7FAFC));
+  --bk-tint: var(--fp-tint, var(--tint, #E6F0F6)); --bk-display: var(--fp-display, var(--display, "Archivo", Arial, sans-serif));
+  display: grid; gap: 18px; color: var(--bk-ink); font-size: 16px; line-height: 1.5; }
+.bk2 * { box-sizing: border-box; }
+.bk2, .bk2 > *, .bp-cal > * { min-width: 0; }
+.bk2-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 16px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--bk-rule-2); }
+.bk2 .bk2-label { margin: 0; font-size: 13px; font-weight: 700; color: var(--bk-blue); }
+.bk2 .bk2-title { margin: 4px 0 0; font-family: var(--bk-display); font-size: 23px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 760; color: var(--bk-ink); }
+.bk2-tz { font-size: 13.5px; color: var(--bk-ink-3); }
+.bk2 .bk2-q { margin: 0 0 10px; font-size: 14.5px; font-weight: 600; color: var(--bk-ink); }
+.bk2-days { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+.bk2-day, .bk2-time { font: inherit; cursor: pointer; border: 1px solid var(--bk-rule); border-radius: 3px; background: var(--bk-paper); color: var(--bk-ink-2); transition: border-color .15s ease, background-color .15s ease; }
+.bk2-day { flex: none; display: grid; gap: 1px; min-width: 76px; padding: 9px 10px; text-align: center; }
+.bk2-day b { font-size: 13px; font-weight: 700; color: var(--bk-ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.bk2-day span { font-size: 15.5px; font-weight: 700; color: var(--bk-ink); }
+.bk2-day small { font-size: 12px; color: var(--bk-ink-3); }
+.bk2-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.bk2-time { padding: 11px 10px; font-size: 15px; font-weight: 600; text-align: center; }
+.bk2-day:hover, .bk2-time:hover { border-color: var(--bk-ink-3); color: var(--bk-ink); }
+.bk2-day[aria-pressed="true"], .bk2-time[aria-pressed="true"] { border-color: var(--bk-blue); background: var(--bk-tint); color: var(--bk-navy); }
+.bk2-day[aria-pressed="true"] b, .bk2-day[aria-pressed="true"] span { color: var(--bk-navy); }
+.bk2-day:focus-visible, .bk2-time:focus-visible, .bk2-btn:focus-visible { outline: 2px solid var(--bk-blue); outline-offset: 2px; }
+.bk2-confirm { display: grid; gap: 14px; padding: 16px 18px; border-left: 3px solid var(--bk-blue); background: var(--bk-mist); border-radius: 0 3px 3px 0; }
+.bk2-confirm[hidden], .bk2-error[hidden] { display: none; }
+.bk2 .bk2-when { margin: 0; font-size: 16px; font-weight: 700; color: var(--bk-ink); }
+.bk2-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bk2-field { display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; color: var(--bk-ink); min-width: 0; }
+.bk2-field input { font: inherit; font-size: 15.5px; font-weight: 400; color: var(--bk-ink); background: var(--bk-paper); border: 1px solid var(--bk-rule); border-radius: 3px; padding: 10px 12px; width: 100%; min-width: 0; }
+.bk2-field input:focus-visible { outline: none; border-color: var(--bk-blue); box-shadow: 0 0 0 3px rgba(0,91,142,.18); }
+.bk2-opt { font-weight: 400; color: var(--bk-ink-3); }
+.bk2-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; justify-self: start; min-width: 210px; padding: 13px 22px; border: 1px solid var(--bk-blue); border-radius: 3px; background: var(--bk-blue); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; }
+.bk2-btn:hover { background: var(--bk-navy); border-color: var(--bk-navy); }
+.bk2-btn:disabled { opacity: .7; cursor: progress; }
+.bk2 .bk2-error { margin: 0; padding: 12px 14px; font-size: 14px; color: var(--bk-ink); border-left: 3px solid #B42318; background: #FDF0EF; }
+.bk2 .bk2-fine { margin: 0; font-size: 13px; color: var(--bk-ink-3); }
+.bk2-fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.bk2-msg { padding: 28px 0; text-align: center; font-size: 15px; color: var(--bk-ink-3); }
+.bk2-done { display: grid; gap: 12px; }
+.bk2-mark { position: relative; width: 52px; height: 52px; border-radius: 50%; background: var(--bk-blue); }
+.bk2-mark::after { content: ''; position: absolute; left: 19px; top: 13px; width: 11px; height: 20px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.bk2-done p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--bk-ink-2); }
+.bk2-done strong { color: var(--bk-ink); }
+.bk2-frame { width: 100%; min-height: 640px; border: 1px solid var(--bk-rule); border-radius: 3px; background: #fff; }
+@media (max-width: 640px) { .bk2-row { grid-template-columns: 1fr; } .bk2-btn { width: 100%; } }
+</style>
+<script>
+/* Blueprint Review booking, styled like the Free Build Blueprint form.
+   A2SBook.mount(el, { name, email, phone, company }) */
+(function () {
+  var CFG = window.A2S_PLAN || {};
+  var BASE = String(CFG.api || '').replace(/\/api\/plan$/, '');
+  var CAL = CFG.book || 'https://link.automate2scale.io/widget/bookings/revenue-blueprint-6-lever-grow';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var track = function (n, p) { try { if (typeof window.track === 'function') window.track(n, p || {}); else if (window.gtag) gtag('event', n, p || {}); } catch (e) {} };
+  var TZ = 'America/Chicago';
+  try { TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || TZ; } catch (e) {}
+  var fmt = function (iso, o) { try { return new Intl.DateTimeFormat(undefined, Object.assign({ timeZone: TZ }, o)).format(new Date(iso)); } catch (e) { return iso; } };
+  var tzName = function () { try { var p = new Intl.DateTimeFormat(undefined, { timeZone: TZ, timeZoneName: 'long' }).formatToParts(new Date()); for (var i = 0; i < p.length; i++) if (p[i].type === 'timeZoneName') return p[i].value; } catch (e) {} return TZ; };
+
+  function fallback(el, why) {
+    track('blueprint_booking_fallback', { reason: why || '' });
+    el.innerHTML = '<div class="bk2"><iframe class="bk2-frame" src="' + esc(CAL) + '" title="Book your Blueprint Review" allow="payment"></iframe>' +
+      '<p class="bk2-fine">Calendar not loading? <a href="' + esc(CAL) + '" target="_blank" rel="noopener">Open it in a new tab</a>.</p></div>';
+  }
+
+  function mount(el, who) {
+    if (!el || el.getAttribute('data-bk-on')) return; el.setAttribute('data-bk-on', '1');
+    who = who || {};
+    if (!BASE || !window.fetch) return fallback(el, 'no_api');
+    el.innerHTML = '<div class="bk2"><div class="bk2-msg">Loading open times&hellip;</div></div>';
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+    fetch(BASE + '/api/slots?tz=' + encodeURIComponent(TZ), { signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (d) { clearTimeout(timer); var days = (d && d.days || []).filter(function (x) { return x.slots && x.slots.length; }); if (!days.length) throw 'empty'; render(el, who, days, d.durationMin || 30); })
+      .catch(function (e) { clearTimeout(timer); fallback(el, String(e)); });
+  }
+
+  function render(el, who, days, mins) {
+    var needWho = !(who.name && who.email);
+    el.innerHTML = '<div class="bk2">' +
+      '<div class="bk2-head"><div><p class="bk2-label">Blueprint Review &middot; ' + esc(mins) + ' minutes with Mark</p><h3 class="bk2-title">Pick a day and time</h3></div><span class="bk2-tz">Times in ' + esc(tzName()) + '</span></div>' +
+      '<div><p class="bk2-q">Day</p><div class="bk2-days" role="group" aria-label="Choose a day"></div></div>' +
+      '<div><p class="bk2-q">Time</p><div class="bk2-times" role="group" aria-label="Choose a time"></div></div>' +
+      '<form class="bk2-confirm" hidden novalidate>' +
+        '<p class="bk2-when"></p>' +
+        (needWho ? '<div class="bk2-row"><label class="bk2-field"><span>Your name</span><input name="name" autocomplete="name" required></label><label class="bk2-field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label></div>' : '') +
+        '<label class="bk2-field"><span>Mobile phone <span class="bk2-opt">optional, for a text reminder</span></span><input name="phone" type="tel" autocomplete="tel" value="' + esc(who.phone || '') + '"></label>' +
+        '<input name="website" class="fp-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
+        '<p class="bk2-error" role="alert" hidden></p>' +
+        '<button type="submit" class="bk2-btn">Confirm my Blueprint Review</button>' +
+      '</form>' +
+      '<p class="bk2-fine">Prefer the full calendar? <a href="' + esc(CAL) + '" target="_blank" rel="noopener">Open it in a new tab</a>.</p>' +
+      '</div>';
+    var dayBox = el.querySelector('.bk2-days'), timeBox = el.querySelector('.bk2-times'), form = el.querySelector('.bk2-confirm');
+    var err = el.querySelector('.bk2-error'), when = el.querySelector('.bk2-when'), btn = el.querySelector('.bk2-btn');
+    var pick = null;
+    dayBox.innerHTML = days.slice(0, 14).map(function (d, i) {
+      var iso = d.slots[0];
+      return '<button type="button" class="bk2-day" data-i="' + i + '" aria-pressed="false"><b>' + esc(fmt(iso, { weekday: 'short' })) + '</b><span>' + esc(fmt(iso, { month: 'short', day: 'numeric' })) + '</span><small>' + d.slots.length + ' open</small></button>';
+    }).join('');
+    function showDay(i) {
+      [].forEach.call(dayBox.children, function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-i') === i)); });
+      timeBox.innerHTML = days[i].slots.map(function (s) { return '<button type="button" class="bk2-time" data-s="' + esc(s) + '" aria-pressed="false">' + esc(fmt(s, { hour: 'numeric', minute: '2-digit' })) + '</button>'; }).join('');
+      pick = null; form.hidden = true;
+    }
+    dayBox.addEventListener('click', function (e) { var b = e.target.closest('.bk2-day'); if (b) showDay(+b.getAttribute('data-i')); });
+    timeBox.addEventListener('click', function (e) {
+      var b = e.target.closest('.bk2-time'); if (!b) return;
+      [].forEach.call(timeBox.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      pick = b.getAttribute('data-s');
+      when.textContent = fmt(pick, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + fmt(pick, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+      form.hidden = false; err.hidden = true;
+      var f = form.querySelector('input:not([type=hidden])'); if (needWho && f) f.focus({ preventScroll: true });
+      form.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); if (!pick) return;
+      var name = needWho ? form.elements.name.value.trim() : who.name, email = needWho ? form.elements.email.value.trim() : who.email;
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please add your name and a valid email.'; err.hidden = false; return; }
+      btn.disabled = true; btn.textContent = 'Booking…'; err.hidden = true;
+      fetch(BASE + '/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        name: name, email: email, phone: form.elements.phone.value.trim(), company: who.company || '', start: pick, tz: TZ, website: form.elements.website.value, page: location.href }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw (j.error || 'That time could not be booked.'); return j; }); })
+        .then(function () {
+          track('blueprint_review_booked', {});
+          el.innerHTML = '<div class="bk2"><div class="bk2-done" role="status"><div class="bk2-mark" aria-hidden="true"></div>' +
+            '<h3 class="bk2-title" tabindex="-1">You&rsquo;re booked.</h3>' +
+            '<p>Your Blueprint Review with Mark is on <strong>' + esc(fmt(pick, { weekday: 'long', month: 'long', day: 'numeric' })) + ' at ' + esc(fmt(pick, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })) + '</strong>.</p>' +
+            '<p>A calendar invite is on its way to <strong>' + esc(email) + '</strong>.</p></div></div>';
+          var t = el.querySelector('.bk2-title'); if (t) t.focus({ preventScroll: true });
+        })
+        .catch(function (m) { btn.disabled = false; btn.textContent = 'Confirm my Blueprint Review'; err.innerHTML = esc(typeof m === 'string' ? m : 'That time could not be booked.') + ' Please pick another time, or <a href="' + esc(CAL) + '" target="_blank" rel="noopener">use the full calendar</a>.'; err.hidden = false; });
+    });
+    showDay(0);
+  }
+  window.A2SBook = { mount: mount };
+})();
+</script>
+<!-- Blueprint Review booking: end -->
+
 </body>
 </html>
