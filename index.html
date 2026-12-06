@@ -1068,7 +1068,32 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 <meta property="og:image" content="https://assets.cdn.filesafe.space/3UbxqX8zLDM4QvDExPHM/media/6a0955a82e98e28fa1547b2b.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/3UbxqX8zLDM4QvDExPHM/media/6a0955a82e98e28fa1547b2b.png">
-</head>
+<style id="a2s-type-scale">
+/* Site-wide type and spacing scale: one size per role on every page */
+:root{
+  --t-h1:clamp(32px,3.9vw,50px);
+  --t-h2:clamp(28px,3.2vw,40px);
+  --t-h3:clamp(20px,1.8vw,23px);
+  --t-lede:clamp(16.5px,1.3vw,18.5px);
+  --t-faq:18px;
+  --s-hero:clamp(48px,6vw,80px);
+  --s-sec:clamp(56px,7vw,96px);
+}
+/* headlines */
+.h1,#iap .iap-h1,#lpwa .wa-h1,.hero .h1{font-family:var(--display);font-size:var(--t-h1);font-weight:740;font-stretch:80%;line-height:1.06;letter-spacing:-.018em}
+.h2,#iap .iap-h2,#lpwa .wa-h2,#iap .iap-band h2,#lpwa .wa-band h2{font-family:var(--display);font-size:var(--t-h2);font-weight:720;font-stretch:84%;line-height:1.1;letter-spacing:-.014em}
+.h3{font-size:var(--t-h3);line-height:1.2}
+/* intro paragraph under a headline */
+.lede,#iap .iap-sub,#lpwa .wa-sub{font-size:var(--t-lede);line-height:1.62}
+/* FAQ questions */
+.faq summary,#iap .iap-faq h3,#lpwa .wa-faq h3{font-size:var(--t-faq)}
+/* hero and section rhythm */
+.hero,.phero,#iap .iap-hero,#lpwa .wa-hero{padding-block:var(--s-hero)}
+.sec:not(.tight),.band,#iap .iap-sec,#iap .iap-band,#lpwa .wa-sec{padding-block:var(--s-sec)}
+.head{margin-bottom:clamp(28px,3.5vw,44px)}
+.h1.ses-h1{font-size:clamp(24px,2.5vw,34px);line-height:1.15}
+@media (max-width:640px){#iap .iap-sub,#lpwa .wa-sub{font-size:var(--t-lede)}}
+</style></head>
 <body>
 <header class="top">
   <div class="wrap">
