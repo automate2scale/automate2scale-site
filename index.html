@@ -130,6 +130,10 @@ button{font:inherit}
 .hero-grid>.a2s-vid-hero,.al-hero>.a2s-vid-hero{align-self:start;margin-top:clamp(0px,4vw,56px)}
 .hero-grid>.hero-side,.al-hero>.hero-side{align-self:start;margin-top:clamp(0px,4vw,56px)}
 .phero-split .hero-side{align-self:center}
+.ses-hero .wrap{align-items:start!important}
+.ses-hero .phero-copy{align-self:start!important}
+.ses-hero .ses-cal{max-width:none!important;align-self:start}
+@media (min-width:961px){.ses-jump{display:none}}
 .phero-split .wrap{grid-template-columns:1.1fr .9fr;align-items:center;column-gap:clamp(32px,5vw,64px)}
 .phero-split .phero-copy{display:grid;gap:22px;align-content:start;min-width:0}
 @media (max-width:960px){.phero-split .wrap{grid-template-columns:1fr}}
@@ -1984,36 +1988,21 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 
 <!-- ======================= SESSION ======================= -->
 <div class="page" data-page="session" hidden>
-  <section class="phero"><div class="wrap">
+  <section class="phero phero-split ses-hero"><div class="wrap"><div class="phero-copy">
     <span class="crumb"><a href="#home">Home</a> / A³ Strategy Session™</span>
     <span class="label">Stage 01 · Complimentary for qualified prospects · 30-minute executive session</span>
     <h1 class="h1">What is this constraint costing you, and <em>what should you do first?</em></h1>
     <p class="lede">A focused working session with Mark Cupp. We confirm the constraint, put a cost on it, and leave you with a documented next step, whether or not we ever work together.</p>
-    <div class="acts"><a class="btn" href="#bookInline">Pick a time <span class="ar">↓</span></a><a class="btn ghost" href="#scorecard">Readiness Score</a></div>
+    <div class="acts ses-jump"><a class="btn" href="#bookInline">Pick a time <span class="ar">↓</span></a></div>
     <p class="microline">Complimentary · 30 minutes · you leave with a written next step, whether or not we work together</p>
-  </div></section>
-  <section class="sec">
-    <div class="wrap split" style="align-items:start">
-      <div style="display:grid;gap:22px">
-        <span class="minih">What you leave with</span>
-        <ul class="blist">
-          <li><b>Constraint Confirmation Brief:</b> the root cause, business impact, cost of inaction and recommended next stage</li>
-          <li><b>Five-Second Positioning Statement:</b> who you help, the problem you solve, the outcome you create</li>
-          <li><b>Audio Logo™:</b> one sentence that explains your company, in networking, sales-call, referral, website and LinkedIn versions</li>
-          <li><b>Ideal Client Precision Card:</b> company profile, triggers, decision makers and disqualifiers</li>
-          <li><b>A documented next-step recommendation</b></li>
-        </ul>
-        <span class="minih" style="margin-top:12px">How it works</span>
-        <ol class="seq" style="border-color:var(--rule)" id="howSeq"></ol>
-      </div>
-      <div class="diag" id="bookInline" style="gap:14px">
-        <span class="diag-h">Book your session</span>
-        <h2 class="h3">Pick a time that works for you.</h2>
-        <iframe src="https://link.automate2scale.io/widget/booking/idheapeqKiT7JGpk9Z5K" allow="payment" style="width:100%;border:none;overflow:hidden;min-height:680px" scrolling="no" id="k0yRIZSEs4DWHkZxn5MU_1790874872177" title="Book a Strategy Session"></iframe>
-        <script src="https://link.automate2scale.io/js/form_embed.js" type="text/javascript"></script>
-      </div>
     </div>
-  </section>
+      <div class="diag ses-cal" id="bookInline" style="gap:14px">
+      <span class="diag-h">Book your session</span>
+      <h2 class="h3">Pick a time that works for you.</h2>
+      <iframe src="https://link.automate2scale.io/widget/booking/idheapeqKiT7JGpk9Z5K" allow="payment" style="width:100%;border:none;overflow:hidden;min-height:680px" scrolling="no" id="k0yRIZSEs4DWHkZxn5MU_1790874872177" title="Book a Strategy Session"></iframe>
+      <script src="https://link.automate2scale.io/js/form_embed.js" type="text/javascript"></script>
+    </div>
+  </div></section>
 </div>
 
 <!-- ======================= ABOUT ======================= -->
@@ -2390,7 +2379,7 @@ const tpl=document.getElementById('closingTpl');
 document.querySelectorAll('[data-closing]').forEach(b=>b.appendChild(tpl.content.cloneNode(true)));
 
 /* how it works sequence */
-document.getElementById('howSeq').innerHTML=[["Pick a time","Choose a 30-minute slot on the booking calendar. Confirmation arrives right away."],["Thirty focused minutes","We review where the business is getting stuck and your current revenue process, then put a cost on the constraint."],["Leave with the brief","You receive the Constraint Confirmation Brief and your next-step recommendation, whether or not there is a fit."]].map(x=>`<li style="border-color:var(--rule-2)"><div><b style="color:var(--ink)">${x[0]}</b><span style="color:var(--ink-2)">${x[1]}</span></div></li>`).join('');
+if(document.getElementById('howSeq'))document.getElementById('howSeq').innerHTML=[["Pick a time","Choose a 30-minute slot on the booking calendar. Confirmation arrives right away."],["Thirty focused minutes","We review where the business is getting stuck and your current revenue process, then put a cost on the constraint."],["Leave with the brief","You receive the Constraint Confirmation Brief and your next-step recommendation, whether or not there is a fit."]].map(x=>`<li style="border-color:var(--rule-2)"><div><b style="color:var(--ink)">${x[0]}</b><span style="color:var(--ink-2)">${x[1]}</span></div></li>`).join('');
 document.querySelectorAll('#howSeq li').forEach(li=>li.style.setProperty('--x','1'));
 const howStyle=document.createElement('style');howStyle.textContent='#howSeq li::before{color:var(--blue)}';document.head.appendChild(howStyle);
 
