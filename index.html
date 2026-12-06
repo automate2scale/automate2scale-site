@@ -1091,6 +1091,11 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 .hero,.phero,#iap .iap-hero,#lpwa .wa-hero{padding-block:var(--s-hero)}
 .sec:not(.tight),.band,#iap .iap-sec,#iap .iap-band,#lpwa .wa-sec{padding-block:var(--s-sec)}
 .head{margin-bottom:clamp(28px,3.5vw,44px)}
+/* hero columns: copy starts at the top on every page; video column lines up with the headline */
+.hero-grid,.al-hero,.phero-split .wrap{align-items:start!important}
+.hero-copy,.al-hero-copy,.phero-split .phero-copy{align-self:start!important}
+.hero-grid>.hero-side,.al-hero>.hero-side,.phero-split .wrap>.hero-side{align-self:start!important;margin-top:clamp(0px,3.4vw,44px)!important}
+@media (max-width:960px){.hero-grid>.hero-side,.al-hero>.hero-side,.phero-split .wrap>.hero-side{margin-top:0!important}}
 .h1.ses-h1{font-size:clamp(24px,2.5vw,34px);line-height:1.15}
 @media (max-width:640px){#iap .iap-sub,#lpwa .wa-sub{font-size:var(--t-lede)}}
 </style></head>
@@ -1474,7 +1479,6 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 <!-- ======================= CRM ======================= -->
 <div class="page" id="free-plan" data-page="crm" hidden>
   <section class="phero phero-split"><div class="wrap"><div class="phero-copy">
-    <span class="crumb"><a href="#home">Home</a> / Automate</span>
     <span class="label">A parallel path · The A³ Automate™ track</span>
     <h1 class="h1">Start with <em>a Revenue Operating System.</em></h1>
     <p class="lede">For companies that see the revenue-system problem but are not ready for the full Align, Automate and Accelerate transformation. Get the CRM working now. The path back into the System Install stays open.</p>
@@ -1579,7 +1583,6 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 <div class="page" data-page="align" hidden>
   <section class="phero"><div class="wrap al-hero">
     <div class="al-hero-copy">
-    <span class="crumb"><a href="#home">Home</a> / Align</span>
     <span class="label" style="color:var(--al)">A³ Align™ · Leadership &amp; operating system</span>
     <h1 class="h1">Your business can only grow as fast as <em>the way it runs.</em></h1>
     <p class="lede">Align installs a business operating system, led by Mark Cupp, who holds the EOS® Integrator Certification. Your leadership team runs the company, and you get your time back.</p>
@@ -1734,7 +1737,6 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 <!-- ======================= ACCELERATE ======================= -->
 <div class="page" data-page="accelerate" hidden>
   <section class="phero phero-split"><div class="wrap"><div class="phero-copy">
-    <span class="crumb"><a href="#home">Home</a> / Accelerate</span>
     <span class="label" style="color:var(--ac)">A³ Accelerate™ · Your AI-assisted team</span>
     <h1 class="h1">One team. <em>1,400+ business capabilities.</em></h1>
     <p class="lede">Add a coordinated AI workforce to any Automate2Scale product: 47 specialists across 11 departments, running more than 1,400 proven skills. Mark leads the team. Your people make the decisions. The work gets done faster.</p>
@@ -2041,7 +2043,6 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 <!-- ======================= ABOUT ======================= -->
 <div class="page" data-page="about" hidden>
   <section class="phero"><div class="wrap">
-    <span class="crumb"><a href="#home">Home</a> / About</span>
     <span class="label">About Automate2Scale</span>
     <h1 class="h1">Built by founders, for founders who <em>carry too much.</em></h1>
     <p class="lede">Founders become the bottleneck of the business they built. Not from lack of effort, but because nothing else in the company was designed to carry the weight. Automate2Scale exists to install that design.</p>
