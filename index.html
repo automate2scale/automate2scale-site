@@ -130,10 +130,17 @@ button{font:inherit}
 .hero-grid>.a2s-vid-hero,.al-hero>.a2s-vid-hero{align-self:start;margin-top:clamp(0px,4vw,56px)}
 .hero-grid>.hero-side,.al-hero>.hero-side{align-self:start;margin-top:clamp(0px,4vw,56px)}
 .phero-split .hero-side{align-self:center}
-.ses-hero .wrap{align-items:start!important}
-.ses-hero .phero-copy{align-self:start!important}
-.ses-hero .ses-cal{max-width:none!important;align-self:start}
-@media (min-width:961px){.ses-jump{display:none}}
+/* strategy session page: compact intro, calendar above the fold */
+.ses-sec{background:var(--mist);border-bottom:1px solid var(--rule-2);padding-block:clamp(18px,2.4vw,28px) clamp(24px,3vw,40px)}
+.ses-top{display:grid;gap:10px;margin-bottom:4px}
+.ses-h1{font-size:clamp(24px,2.5vw,34px);line-height:1.15}
+.ses-facts{display:flex;flex-wrap:wrap;gap:6px 26px;padding:0;margin:0;list-style:none;font-size:14.5px;color:var(--ink-2)}
+.ses-facts li{position:relative;padding-left:22px}
+.ses-facts li::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:6px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.ses-facts b{color:var(--ink)}
+.ses-cal{scroll-margin-top:90px;overflow:hidden}
+.ses-cal iframe{margin-top:-48px}
+@media (max-width:700px){.ses-cal iframe{margin-top:-8px}}
 .phero-split .wrap{grid-template-columns:1.1fr .9fr;align-items:center;column-gap:clamp(32px,5vw,64px)}
 .phero-split .phero-copy{display:grid;gap:22px;align-content:start;min-width:0}
 @media (max-width:960px){.phero-split .wrap{grid-template-columns:1fr}}
@@ -1988,21 +1995,22 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 
 <!-- ======================= SESSION ======================= -->
 <div class="page" data-page="session" hidden>
-  <section class="phero phero-split ses-hero"><div class="wrap"><div class="phero-copy">
-    <span class="crumb"><a href="#home">Home</a> / A³ Strategy Session™</span>
-    <span class="label">Stage 01 · Complimentary for qualified prospects · 30-minute executive session</span>
-    <h1 class="h1">What is this constraint costing you, and <em>what should you do first?</em></h1>
-    <p class="lede">A focused working session with Mark Cupp. We confirm the constraint, put a cost on it, and leave you with a documented next step, whether or not we ever work together.</p>
-    <div class="acts ses-jump"><a class="btn" href="#bookInline">Pick a time <span class="ar">↓</span></a></div>
-    <p class="microline">Complimentary · 30 minutes · you leave with a written next step, whether or not we work together</p>
+  <section class="ses-sec">
+    <div class="wrap">
+      <div class="ses-top">
+        <h1 class="h1 ses-h1">What is this constraint costing you, and <em>what should you do first?</em></h1>
+        <ul class="ses-facts">
+          <li><b>Complimentary</b> for qualified prospects</li>
+          <li><b>30 minutes</b> with Mark Cupp</li>
+          <li><b>A written next step</b>, whether or not we work together</li>
+        </ul>
+      </div>
+      <div class="ses-cal" id="bookInline">
+        <iframe src="https://link.automate2scale.io/widget/booking/idheapeqKiT7JGpk9Z5K" allow="payment" style="width:100%;border:none;overflow:hidden;min-height:740px;display:block" scrolling="no" id="k0yRIZSEs4DWHkZxn5MU_1790874872177" title="Book a Strategy Session"></iframe>
+        <script src="https://link.automate2scale.io/js/form_embed.js" type="text/javascript"></script>
+      </div>
     </div>
-      <div class="diag ses-cal" id="bookInline" style="gap:14px">
-      <span class="diag-h">Book your session</span>
-      <h2 class="h3">Pick a time that works for you.</h2>
-      <iframe src="https://link.automate2scale.io/widget/booking/idheapeqKiT7JGpk9Z5K" allow="payment" style="width:100%;border:none;overflow:hidden;min-height:680px" scrolling="no" id="k0yRIZSEs4DWHkZxn5MU_1790874872177" title="Book a Strategy Session"></iframe>
-      <script src="https://link.automate2scale.io/js/form_embed.js" type="text/javascript"></script>
-    </div>
-  </div></section>
+  </section>
 </div>
 
 <!-- ======================= ABOUT ======================= -->
