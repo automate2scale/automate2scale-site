@@ -145,6 +145,10 @@ button{font:inherit}
 .dlr-stats b{font-family:var(--display);font-size:clamp(30px,3vw,40px);line-height:1;color:var(--blue)}
 .dlr-stats span{font-size:14.5px;color:var(--ink-2)}
 @media(max-width:860px){.dlr{grid-template-columns:minmax(0,1fr)}}
+.acc-stats{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:14px 36px}
+.acc-stats li{display:grid;gap:2px}
+.acc-stats b{font-family:var(--display);font-size:clamp(28px,2.6vw,36px);font-weight:800;font-stretch:76%;line-height:1;color:var(--blue)}
+.acc-stats span{font-size:14px;color:var(--ink-2)}
 .ses-lede{margin:0;max-width:1000px;font-size:16px;line-height:1.55;color:var(--ink-2)}
 .ses-facts{display:flex;flex-wrap:wrap;gap:6px 26px;padding:0;margin:0;list-style:none;font-size:14.5px;color:var(--ink-2)}
 .ses-facts li{position:relative;padding-left:22px}
@@ -1780,6 +1784,11 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <span class="label" style="color:var(--ac)">A³ Accelerate™ · Your AI-assisted team</span>
     <h1 class="h1">One team. <em>1,400+ business capabilities.</em></h1>
     <p class="lede">Add a coordinated AI workforce to any Automate2Scale product: 47 specialists across 11 departments, running more than 1,400 proven skills. We lead the team. Your people make the decisions. The work gets done faster.</p>
+    <ul class="acc-stats">
+      <li><b data-acc="spec">47</b><span>AI specialists</span></li>
+      <li><b>11</b><span>Business departments</span></li>
+      <li><b data-acc="skills">1,400+</b><span>Proven skills and playbooks</span></li>
+    </ul>
     
     </div>
     <div class="hero-side">
@@ -1794,15 +1803,6 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 <div class="acts hero-side-acts"><a class="btn" href="#blueprint">Free Build Blueprint <span class="ar">→</span></a><a class="btn ghost" href="#workforce">Meet Our AI Team <span class="ar">↓</span></a></div>
 </div>
   </div></section>
-
-  <div class="strip">
-    <div class="wrap">
-      <div class="it"><b data-acc="spec">47</b><span>AI specialists</span></div>
-      <div class="it"><b>11</b><span>Business departments</span></div>
-      <div class="it"><b data-acc="skills">1,400+</b><span>Proven skills and playbooks</span></div>
-      <div class="it"><b>1</b><span>Connected growth system</span></div>
-    </div>
-  </div>
 
   <section class="sec" id="workforce">
     <div class="wrap">
