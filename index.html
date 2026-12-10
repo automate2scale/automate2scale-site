@@ -1132,7 +1132,20 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 @media (max-width:860px){.strip.creds .it:nth-of-type(n+3){border-top-color:rgba(255,255,255,.22)}}
 .h1.ses-h1{font-size:clamp(24px,2.5vw,34px);line-height:1.15}
 @media (max-width:640px){#iap .iap-sub,#lpwa .wa-sub{font-size:var(--t-lede)}}
-</style><!-- HighLevel affiliate manager tracking -->
+</style><!-- Repair affiliate links where HighLevel put the page hash inside the am_id value:
+     ?am_id=#blueprintcoach1971  ->  ?am_id=coach1971#blueprint   (also handles #blueprint?am_id=coach1971).
+     Runs before am.js so the click is recorded against the right affiliate. -->
+<script>
+(function(){try{
+  var P=['home','system','journey','align','crm','accelerate','scorecard','session','about','privacy','mark','inbox','audit','blueprint','review'];
+  var q=new URLSearchParams(location.search),h=location.hash.slice(1),id=q.get('am_id'),page=null;
+  var m=h.match(/^([a-z-]+)\?(.*)$/);
+  if(m){var hq=new URLSearchParams(m[2]);if(hq.get('am_id')){id=hq.get('am_id');page=m[1];hq.forEach(function(v,k){if(k!=='am_id')q.set(k,v)})}}
+  else if(q.has('am_id')&&!id&&h){P.slice().sort(function(a,b){return b.length-a.length}).some(function(pg){if(h.indexOf(pg)===0&&h.length>pg.length){page=pg;id=h.slice(pg.length);return true}})}
+  if(id&&page){q.set('am_id',id);history.replaceState(null,'',location.pathname+'?'+q.toString()+'#'+page)}
+}catch(e){}})();
+</script>
+<!-- HighLevel affiliate manager tracking -->
 <script type="text/javascript">
   (function() {
     var t = document.createElement("script");
