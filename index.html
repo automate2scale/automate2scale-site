@@ -1212,6 +1212,67 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 .f-copy p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
 .f-copy .sublink{padding:2px 0}
 .f-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+/* header dropdown */
+.dd{position:relative}
+.dd-btn{background:none;border:0;font:600 14.5px var(--body);color:var(--ink-2);padding:8px 12px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.dd-btn:hover,.dd:focus-within .dd-btn{color:var(--ink);background:var(--panel)}
+.dd-car{font-size:11px}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:-8px;min-width:300px;background:var(--paper);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--sh2);padding:8px;display:none;z-index:60}
+.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:grid}
+.nav .dd-menu a{display:grid;gap:2px;padding:10px 12px;white-space:normal}
+.nav .dd-menu a b{color:var(--ink);font-size:14.5px}
+.nav .dd-menu a span{color:var(--ink-3);font-size:13px;font-weight:500}
+.nav .dd-menu a[aria-current="page"]::after{display:none}
+.nav .dd-menu a[aria-current="page"] b{color:var(--blue)}
+.drawer-h{display:block;padding:12px 0 4px;font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.drawer a.sub{padding-left:16px}
+/* home: dark credential band */
+.page[data-page="home"] .strip.creds{background:var(--band);border-color:var(--band)}
+.page[data-page="home"] .strip.creds b{color:#FFFFFF}
+.page[data-page="home"] .strip.creds span{color:var(--band-ink-2)}
+.page[data-page="home"] .strip.creds .strip-who{color:var(--band-accent)}
+.page[data-page="home"] .strip.creds .it{border-color:var(--band-rule)}
+/* home: A3 outcome cards */
+.a3x{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.a3c{display:grid;gap:10px;align-content:start;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:24px;text-decoration:none;color:var(--ink);box-shadow:inset 0 4px 0 var(--c);transition:transform .15s,box-shadow .15s}
+.a3c:hover{transform:translateY(-2px);box-shadow:inset 0 4px 0 var(--c),var(--sh2)}
+.a3c.c-al{--c:var(--al)}.a3c.c-au{--c:var(--au)}.a3c.c-ac{--c:var(--ac)}
+.a3c .k{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.a3c .out{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.a3c .tools{margin:0;font-size:13.5px;color:var(--ink-3);border-top:1px solid var(--rule-2);padding-top:10px}
+.a3c .go{font-weight:700;font-size:14.5px;color:var(--blue)}
+@media (max-width:860px){.a3x{grid-template-columns:1fr}}
+/* home: five steps */
+.steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.steps5 li{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:18px;display:grid;gap:6px;align-content:start}
+.steps5 .k{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.steps5 b{font-family:var(--display);font-size:17px;line-height:1.25;color:var(--ink)}
+.steps5 p{margin:0;font-size:14px;color:var(--ink-2)}
+.steps5 li.main{border:2px solid var(--blue)}
+.steps-cta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
+@media (max-width:1000px){.steps5{grid-template-columns:repeat(2,minmax(0,1fr))}.steps5 li.main{grid-column:1/-1}}
+@media (max-width:520px){.steps5{grid-template-columns:1fr}}
+/* pricing: CRM box */
+.crmbox{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;background:var(--mist);border:1px solid var(--rule);border-radius:8px;padding:24px}
+.crmbox>div{display:grid;gap:8px;max-width:64ch}
+.crmbox p{margin:0;color:var(--ink-2)}
+/* partners */
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pcards article{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:26px;display:grid;gap:12px;align-content:start;justify-items:start}
+.pcards article.main{border:2px solid #2F7A00}
+.pcards .k{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.pcards p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.pcards .pr{font-family:var(--display);font-size:30px;font-weight:700;color:var(--ink)}
+.pcards .pr small{font-family:var(--body);font-size:14px;font-weight:500;color:var(--ink-3)}
+.pwhy{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pwhy li{display:grid;gap:6px;border-top:3px solid var(--blue);padding-top:14px}
+.pwhy b{font-family:var(--display);font-size:18px;color:var(--ink)}
+.pwhy span{color:var(--ink-2);font-size:15px;line-height:1.55}
+@media (max-width:900px){.pcards,.pwhy{grid-template-columns:1fr}}
+@media (max-width:1180px){.dd-menu{display:none!important}}
+.page[data-page="journey"] a.btn[href="#blueprint"]{background:#2F7A00;border-color:#2F7A00;color:#FFFFFF}
+.page[data-page="journey"] a.btn[href="#blueprint"]:hover{background:#276600;border-color:#276600}
 .toplink.tel{color:var(--ink-2)}
 @media (max-width:1280px){.toplink.tel{display:none}}
 .f-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -1230,7 +1291,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
      Runs before am.js so the click is recorded against the right affiliate. -->
 <script>
 (function(){try{
-  var P=['home','system','journey','align','crm','accelerate','scorecard','session','about','privacy','mark','inbox','audit','blueprint','review'];
+  var P=['home','system','journey','align','crm','accelerate','scorecard','session','about','privacy','mark','inbox','audit','blueprint','review','partners'];
   var q=new URLSearchParams(location.search),h=location.hash.slice(1),id=q.get('am_id'),page=null;
   var m=h.match(/^([a-z-]+)\?(.*)$/);
   if(m){var hq=new URLSearchParams(m[2]);if(hq.get('am_id')){id=hq.get('am_id');page=m[1];hq.forEach(function(v,k){if(k!=='am_id')q.set(k,v)})}}
@@ -1256,9 +1317,11 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
   <div class="wrap">
     <a class="plaque" href="#home" aria-label="Automate2Scale home"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/3UbxqX8zLDM4QvDExPHM/media/6a0955a82e98e28fa1547b2b.png" alt="Automate2Scale"></a>
     <nav class="nav" aria-label="Main">
-      <a href="#align" data-nav="align">Align</a>
-      <a href="#crm" data-nav="crm">Automate</a>
-      <a href="#accelerate" data-nav="accelerate">Accelerate</a>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddSys">The system <span class="dd-car" aria-hidden="true">▾</span></button>
+        <div class="dd-menu" id="ddSys"><a href="#system" data-nav="system"><b>The A³ framework</b><span>How the three parts fit, and in what order</span></a><a href="#align" data-nav="align"><b>Align</b><span>Leadership rhythm and accountability</span></a><a href="#crm" data-nav="crm"><b>Automate</b><span>The CRM and revenue engine</span></a><a href="#accelerate" data-nav="accelerate"><b>Accelerate</b><span>Your AI team</span></a></div></div>
+      <a href="#proof">Results</a>
+      <a href="#journey" data-nav="journey">Pricing</a>
+      <a href="#partners" data-nav="partners">For coaches</a>
       <a href="#about" data-nav="about">About</a>
     </nav>
     <div class="acts desk">
@@ -1270,7 +1333,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
   </div>
   <div class="drawer" id="drawer" hidden>
     <div class="wrap">
-      <a href="#home">Home</a><a href="#align">Align</a><a href="#crm">Automate</a><a href="#accelerate">Accelerate</a><a href="#about">About</a>
+      <a href="#home">Home</a><span class="drawer-h">The system</span><a class="sub" href="#system">The A³ framework</a><a class="sub" href="#align">Align</a><a class="sub" href="#crm">Automate</a><a class="sub" href="#accelerate">Accelerate</a><a href="#proof">Results</a><a href="#journey">Pricing</a><a href="#partners">For coaches</a><a href="#about">About</a>
       <div class="acts"><a class="btn cta" href="#blueprint">Free Build Blueprint <span class="ar">→</span></a><a class="btn outline" href="#session">Book a Strategy Session</a><a class="drawer-sub" href="#scorecard">Take the Readiness Score →</a><a class="drawer-sub" href="tel:+18175271980">Call 817-527-1980</a><a class="drawer-sub" href="https://app.automate2scale.io/" target="_blank" rel="noopener">Client login (existing clients) →</a></div>
     </div>
   </div>
@@ -1319,7 +1382,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
   </div>
 
 
-  <section class="sec bg-mist dlr-sec">
+  <section class="sec bg-mist dlr-sec" id="proof">
     <div class="wrap">
       <div class="head">
         <span class="label">Client result · DBL Design · Verified Google review</span>
@@ -1389,7 +1452,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
       <div class="lanes">
         <a class="lane lane-main" href="#blueprint"><span class="q">“Everything still comes back to me.”</span><span class="d">You are the best salesperson and the bottleneck. Get the written plan for taking it off your shoulders.</span><span class="go">Free Build Blueprint →</span></a>
         <a class="lane" href="#scorecard"><span class="q">“I'm not sure we're ready.”</span><span class="d">15 plain-English statements, about 10 minutes. See your score and the one constraint to fix first.</span><span class="go">Readiness Score →</span></a>
-        <a class="lane" href="#blueprint"><span class="q">“I advise founders who need this.”</span><span class="d">Coaches and consultants get the same system for their own practice, with Sprint pricing built for coaches.</span><span class="go">Start with a Blueprint →</span></a>
+        <a class="lane" href="#partners"><span class="q">“I advise founders who need this.”</span><span class="d">Coaches and consultants get the same system for their own practice, with Sprint pricing built for coaches.</span><span class="go">See the partner path →</span></a>
         <a class="lane" href="#crm"><span class="q">“I just need the CRM working.”</span><span class="d">The A³ Automate™ CRM Track gets leads captured and followed up now, from $297 a month.</span><span class="go">See the CRM Track →</span></a>
       </div>
     </div>
@@ -1438,68 +1501,19 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     </div>
   </section>
 
-  <section class="sec bg-mist">
-    <div class="wrap">
-      <div class="head">
-        <span class="label">The transformation</span>
-        <h2 class="h2">From founder memory to an installed operating system.</h2>
-      </div>
-      <div class="shift">
-        <div class="col"><span class="minih">Today</span>
-          <ul class="ticks dashes">
-            <li>Decisions, approvals and customer issues keep coming back to you</li>
-            <li>Revenue depends on who followed up and when</li>
-            <li>Leaders are unsure what they own</li>
-            <li>Information lives in people's heads and disconnected tools</li>
-            <li>AI feels like one more thing to figure out</li>
-          </ul>
-        </div>
-        <div class="arrow" aria-hidden="true"><span>→</span></div>
-        <div class="col after"><span class="minih" style="color:var(--blue)">After A³</span>
-          <ul class="ticks check">
-            <li>Decisions happen at the right level, without waiting on you</li>
-            <li>One source of truth for pipeline and performance</li>
-            <li>Clear ownership, a weekly scorecard and a steady meeting rhythm</li>
-            <li>Follow-up, reporting and routine work run automatically</li>
-            <li>AI employees add capacity on a foundation that works</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
+  <section class="sec a3-sec">
     <div class="wrap">
       <div class="head">
         <span class="label">The A³ framework</span>
         <h2 class="h2">Align the company. Automate the revenue engine. Accelerate execution with AI.</h2>
-        <div class="body"><p>Not a consulting-hour model and not a software handoff. We install the operating structure, revenue workflows, dashboards and AI-assisted capacity your company needs to scale with less founder dependence.</p></div>
+        <div class="body"><p>Not a consulting-hour model and not a software handoff. We install the structure, the revenue workflows and the AI capacity with your team, and hand it over running.</p></div>
       </div>
-      <div class="spine">
-        <div class="pillar p-al"><span class="k">Align · Leadership</span><span class="big">A<sup>1</sup></span><h3 class="h3">Clarify how the business runs</h3><p>A leadership rhythm your team runs without you: clear accountability, quarterly priorities and a weekly scorecard.</p><div class="chips"><span class="chip">EOS</span><span class="chip">Accountability Chart</span><span class="chip">Rocks</span><span class="chip">Level 10</span></div><p class="outp"><span>Output</span>Leadership clarity</p></div>
-        <div class="pillar p-au"><span class="k">Automate · Revenue</span><span class="big">A<sup>2</sup></span><h3 class="h3">Connect the revenue engine</h3><p>Every lead captured, followed up, tracked and reported in one place.</p><div class="chips"><span class="chip">Revenue CRM</span><span class="chip">Pipelines</span><span class="chip">Workflows</span><span class="chip">Dashboards</span></div><p class="outp"><span>Output</span>Revenue visibility</p></div>
-        <div class="pillar p-ac"><span class="k">Accelerate · Capacity</span><span class="big">A<sup>3</sup></span><h3 class="h3">Add execution capacity</h3><p>AI employees take on sales, marketing, service and operations work, so your team does more with the same headcount.</p><div class="chips"><span class="chip">AI sales</span><span class="chip">AI marketing</span><span class="chip">AI service</span><span class="chip">AI ops</span></div><p class="outp"><span>Output</span>Scalable execution</p></div>
+      <div class="a3x">
+        <a class="a3c c-al" href="#align"><span class="k">A1 · Align</span><h3 class="h3">Leadership clarity</h3><p class="out">Your team knows what matters, who owns it and how progress is measured, without waiting on you.</p><p class="tools">EOS · Accountability Chart · Rocks · Level 10</p><span class="go">Explore Align →</span></a>
+        <a class="a3c c-au" href="#crm"><span class="k">A2 · Automate</span><h3 class="h3">Revenue visibility</h3><p class="out">Every lead captured, followed up, tracked and reported in one place, whether or not someone remembered.</p><p class="tools">Revenue CRM · Pipelines · Workflows · Dashboards</p><span class="go">Explore Automate →</span></a>
+        <a class="a3c c-ac" href="#accelerate"><span class="k">A3 · Accelerate</span><h3 class="h3">Execution capacity</h3><p class="out">AI employees take on sales, marketing, service and operations work, so the same team does more.</p><p class="tools">AI sales · AI marketing · AI service · AI ops</p><span class="go">Explore Accelerate →</span></a>
       </div>
-      <p class="order-note"><b>Why the order matters.</b> AI only accelerates what is already aligned and automated. We build the foundation first, so the technology has something solid to amplify. <a class="textlink" href="#system">See the full system →</a></p>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap split">
-      <div class="head" style="margin:0">
-        <span class="label">Strategy before technology</span>
-        <h2 class="h2">Do not automate confusion.</h2>
-        <div class="body">
-          <p>If priorities are unclear, roles overlap, pipeline stages are vague and follow-up is inconsistent, automation simply makes the mess move faster.</p>
-          <p>That is why every engagement starts with operating clarity and revenue architecture before a single tool gets installed.</p>
-        </div>
-      </div>
-      <ol class="seq">
-        <li><div><b>Clarity</b><span>Identify the growth constraint, the leadership gaps and the revenue process that needs to be made visible.</span></div></li>
-        <li><div><b>System design</b><span>Map the workflows, ownership, reporting and automation required to support execution.</span></div></li>
-        <li><div><b>Installation</b><span>Implement the platform, cadence, dashboards and AI-assisted workflows with your team.</span></div></li>
-        <li><div><b>Acceleration</b><span>Support the operating rhythm until the system is simply how the business runs.</span></div></li>
-      </ol>
+      <p class="order-note"><b>Why the order matters.</b> Do not automate confusion. AI only accelerates what is already aligned and automated, so we build the foundation first and the technology has something solid to amplify. <a class="textlink" href="#system">See the full system →</a></p>
     </div>
   </section>
 
@@ -1510,17 +1524,16 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <h2 class="h2">One clear decision at every step.</h2>
         <div class="body"><p>You never commit to the whole path up front. Each stage answers one question and tells you whether the next step makes sense.</p></div>
       </div>
-      <a class="starthere" href="#blueprint">
-            <span class="sh-tag">Start here · Free</span>
-            <span class="sh-txt"><b>Get your Free Build Blueprint.</b> Tell us how the business runs today and get a written plan within 24 hours, reviewed by Mark.</span>
-            <span class="sh-go">Get My Free Build Blueprint <span class="ar">→</span></span>
-          </a>
-      <div class="track" data-staircase></div>
-      <div class="acts" style="margin-top:26px"><a class="sublink" href="#finder">Find my starting point →</a></div>
-      <p class="microline" style="margin-top:12px">Every stage stands on its own. Your Build Blueprint is free, and the Strategy Session to talk it through is complimentary.</p>
+      <ol class="steps5">
+        <li><span class="k">01 · Free</span><b>Free Build Blueprint</b><p>How does my business run today, and how should it run?</p></li>
+        <li><span class="k">02 · Complimentary</span><b>Strategy Session</b><p>What should we build first, and which build fits?</p></li>
+        <li class="main"><span class="k">03 · Main offer</span><b>90-Day AI Operating System Sprints</b><p>Can you build it with us?</p></li>
+        <li><span class="k">04 · Monthly</span><b>Optimization &amp; System Support</b><p>Can you keep it working?</p></li>
+        <li><span class="k">05 · Monthly</span><b>Fractional Growth Executive</b><p>Can you help lead and improve it?</p></li>
+      </ol>
+      <div class="steps-cta"><a class="btn outline" href="#journey">See pricing for every step <span class="ar">→</span></a><a class="sublink" href="#finder">Find my starting point →</a></div>
     </div>
   </section>
-
 
   <section class="band alt rr-band">
     <div class="wrap rr">
@@ -1661,25 +1674,26 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 
 <!-- ======================= JOURNEY ======================= -->
 <div class="page" data-page="journey" hidden>
-  <section class="phero"><div class="wrap">
-    <span class="crumb"><a href="#home">Home</a> / The Journey</span>
-    <span class="label">The A³ Customer Ascension Journey</span>
-    <h1 class="h1">We install a system that <em>runs without you.</em></h1>
-    <p class="lede">Your business grew because you carried it. That same habit is now the ceiling. Here is how we work with owner-led companies, one clear step at a time, so you always know what you are deciding and what you get.</p>
-    <div class="acts"><a class="btn" href="#blueprint">Free Build Blueprint <span class="ar">→</span></a><a class="btn ghost" href="#scorecard">Readiness Score <span class="ar">→</span></a></div>
-    <p class="microline">The free Readiness Score takes less than 10 minutes and tells you which stage fits</p>
+  <section class="phero" id="pricing"><div class="wrap">
+    <span class="crumb"><a href="#home">Home</a> / Pricing</span>
+    <span class="label">Pricing · The A³ Ascension Journey</span>
+    <h1 class="h1">One clear decision <em>at every step.</em></h1>
+    <p class="lede">You never commit to the whole path up front. Each stage answers one question, shows what it costs and tells you whether the next one makes sense.</p>
+    <div class="acts"><a class="btn cta" href="#blueprint">Get my Free Build Blueprint <span class="ar">→</span></a><a class="sublink" href="#scorecard">Not sure you're ready? Take the 10-minute Readiness Score →</a></div>
   </div></section>
 
   <section class="sec tight"><div class="wrap">
-    <a class="starthere" href="#scorecard">
+    <a class="starthere" href="#blueprint">
       <span class="sh-tag">Start here · Free</span>
-      <span class="sh-txt"><b>Not sure where you fit?</b> Take the free A³ Readiness Score. It takes less than 10 minutes and qualifies you for a complimentary Strategy Session.</span>
-      <span class="sh-go">Get My Free Readiness Score <span class="ar">→</span></span>
+      <span class="sh-txt"><b>Every path starts with a Free Build Blueprint.</b> Tell us how the business runs today and get a written plan within 24 hours.</span>
+      <span class="sh-go">Get My Free Build Blueprint <span class="ar">→</span></span>
     </a>
     <div class="track" data-staircase></div>
   </div></section>
 
-  <section class="sec" style="padding-top:0"><div class="wrap"><div class="stages" id="stages"></div></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="stages" id="stages"></div>
+    <div class="crmbox"><div><span class="label">Just need the CRM?</span><h2 class="h3">A³ Automate™ CRM Track, from $297 a month</h2><p>White-label HighLevel with AI employees, set up well, without the strategy work. For people who only want the platform working now.</p></div><a class="btn outline" href="#tiers">Compare the CRM tiers <span class="ar">→</span></a></div>
+  </div></section>
 
   <section class="sec bg-mist" id="finder">
     <div class="wrap">
@@ -2273,6 +2287,36 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
   </section>
 </div>
 
+<!-- ======================= PARTNERS ======================= -->
+<div class="page" data-page="partners" hidden>
+  <section class="phero"><div class="wrap">
+    <span class="crumb"><a href="#home">Home</a> / For coaches &amp; consultants</span>
+    <span class="label">For coaches &amp; consultants</span>
+    <h1 class="h1">Your clients need systems, <em>not just more advice.</em></h1>
+    <p class="lede">You advise founder-led businesses. We give you the same operating system to run your own practice, and a way to bring it to the founders you serve without becoming their automation department.</p>
+    <div class="acts"><a class="btn cta" href="#blueprint">Get my Free Build Blueprint <span class="ar">→</span></a><a class="sublink" href="#session">Or book a partner call with Mark →</a></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="pcards">
+      <article><span class="k">For your own practice</span><h2 class="h3">Install it in your practice</h2><p>A 90-Day AI Operating System Sprint built in your own sub-account, so your follow-up, pipeline and delivery stop depending on what you remember that week.</p><p class="pr">$3,750 <small>or 3 payments of $1,400</small></p><a class="sublink" href="#journey">See the full path →</a></article>
+      <article><span class="k">For your clients</span><h2 class="h3">Become a Certified Partner</h2><p>Bring us a founder who needs the build. We install it, you stay the trusted advisor, and you're paid on what they buy in their first year. We walk through the partner terms on a call.</p><a class="btn outline" href="#session">Book a partner call <span class="ar">→</span></a></article>
+      <article class="main"><span class="k">Not sure which?</span><h2 class="h3">Start with a Blueprint</h2><p>Start where every client starts: a written plan of how your own practice runs today, and what to fix first. Free, within 24 hours.</p><a class="btn cta" href="#blueprint">Get my Free Build Blueprint <span class="ar">→</span></a></article>
+    </div>
+  </div></section>
+
+  <section class="sec bg-mist"><div class="wrap">
+    <div class="head"><span class="label">Why coaches partner with us</span><h2 class="h2">Your advice lands better when the system is already running.</h2></div>
+    <ul class="pwhy">
+      <li><b>Your clients need systems, not more advice</b><span>The leadership rhythm you teach sticks when the CRM and follow-up run on the same priorities.</span></li>
+      <li><b>You don't become the automation department</b><span>We design, build and support the install. You keep the relationship.</span></li>
+      <li><b>Your own practice runs on the same system</b><span>Referrals and follow-up stop depending on how much time you have that month.</span></li>
+    </ul>
+  </div></section>
+
+  <section class="band" data-closing></section>
+</div>
+
 <!-- ======================= ABOUT ======================= -->
 <div class="page" data-page="about" hidden>
   <section class="phero"><div class="wrap">
@@ -2552,8 +2596,8 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <div class="grid">
       <div><a class="flogo" href="#home" aria-label="Automate2Scale home"><img src="https://assets.cdn.filesafe.space/3UbxqX8zLDM4QvDExPHM/media/6ac2d014bbad531ac8b1be31.png" alt="Automate2Scale" onerror="this.onerror=null;this.src='https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/3UbxqX8zLDM4QvDExPHM/media/6a0955a82e98e28fa1547b2b.png';this.parentNode.className='plaque'"></a><p class="tag-line">A³ Business Operating Systems™ for founder-led businesses and the coaches and consultants who serve them. We install your system. You reclaim your life.</p></div>
       <div><h4>System</h4><a href="#system">The A³ framework</a><a href="#align">Align (operating system)</a><a href="#crm">Automate (CRM)</a><a href="#accelerate">Accelerate (AI workforce)</a><a href="#scorecard">Readiness Scorecard</a><a href="#inbox">Inbox Autopilot</a><a href="#audit">Free Website Audit</a><a href="https://www.crystalknows.com/disc-personality-test" target="_blank" rel="noopener">DISC Assessment</a></div>
-      <div><h4>Journey</h4><a href="#blueprint">Free Build Blueprint</a><a href="#stage-02">Strategy Session</a><a href="#stage-03">90-Day AI Operating System Sprints</a><a href="#stage-04">Optimization &amp; System Support</a><a href="#stage-05">Fractional Growth Executive</a></div>
-      <div><h4>Company</h4><a href="#about">About Mark</a><a href="https://app.automate2scale.io/" target="_blank" rel="noopener">Client Login</a><a href="#session">Book a Complimentary Strategy Session</a><a href="#privacy">Privacy Policy</a><a href="tel:+18175271980">817-527-1980</a><span style="display:block;padding:4px 0;color:var(--band-ink)">mark@automate2scale.io</span><span style="display:block;padding:4px 0;color:var(--band-ink-2)">Fort Worth, Texas</span></div>
+      <div><h4>Journey</h4><a href="#blueprint">Free Build Blueprint</a><a href="#journey">Pricing</a><a href="#stage-02">Strategy Session</a><a href="#stage-03">90-Day AI Operating System Sprints</a><a href="#stage-04">Optimization &amp; System Support</a><a href="#stage-05">Fractional Growth Executive</a></div>
+      <div><h4>Company</h4><a href="#about">About Mark</a><a href="#partners">For coaches &amp; consultants</a><a href="https://app.automate2scale.io/" target="_blank" rel="noopener">Client Login</a><a href="#session">Book a Complimentary Strategy Session</a><a href="#privacy">Privacy Policy</a><a href="tel:+18175271980">817-527-1980</a><span style="display:block;padding:4px 0;color:var(--band-ink)">mark@automate2scale.io</span><span style="display:block;padding:4px 0;color:var(--band-ink-2)">Fort Worth, Texas</span></div>
     </div>
     <div class="vals"><span>Add Value · Be Proactive · Continuous Learning · Do the Right Thing · Exceed Expectations · Find a Way</span><span>© 2026 Automate2Scale</span></div>
   </div>
@@ -2883,7 +2927,7 @@ const mb=document.getElementById('menuBtn'),dr=document.getElementById('drawer')
 mb.onclick=()=>{const o=dr.hidden;dr.hidden=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
 
 /* router */
-const PAGES=['home','system','journey','align','crm','accelerate','scorecard','session','about','privacy','mark','inbox','audit','blueprint','review'];
+const PAGES=['home','system','journey','align','crm','accelerate','scorecard','session','about','privacy','mark','inbox','audit','blueprint','review','partners'];
 /* free assessments: open full-screen from the repo, so they work on GHL and Netlify alike
    #checkup · #visionary-integrator · #report-<answers>-<yyyymmdd> (a shareable checkup report) */
 let toolEl=null,toolKey='';
@@ -2918,7 +2962,7 @@ function route(){
   if(page==='blueprint')bpCal();
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   dr.hidden=true;mb.setAttribute('aria-expanded','false');mb.textContent='Menu';
-  const T={home:'A³ Business Operating Systems™ | Automate2Scale',system:'A³ Business Operating Systems™ | Automate2Scale',journey:'The A³ Customer Journey | Automate2Scale',align:'Align: Business Operating System & Integrator | Automate2Scale',crm:'Automate: AI-Powered CRM | Automate2Scale',accelerate:'Accelerate: Your AI Team | Automate2Scale',scorecard:'Free A³ Readiness Scorecard | Automate2Scale',session:'Book a Strategy Session | Automate2Scale',about:'About Mark Cupp | Automate2Scale',privacy:'Privacy Policy | Automate2Scale'};
+  const T={home:'A³ Business Operating Systems™ | Automate2Scale',system:'A³ Business Operating Systems™ | Automate2Scale',journey:'Pricing · The A³ Journey | Automate2Scale',partners:'For Coaches & Consultants | Automate2Scale',align:'Align: Business Operating System & Integrator | Automate2Scale',crm:'Automate: AI-Powered CRM | Automate2Scale',accelerate:'Accelerate: Your AI Team | Automate2Scale',scorecard:'Free A³ Readiness Scorecard | Automate2Scale',session:'Book a Strategy Session | Automate2Scale',about:'About Mark Cupp | Automate2Scale',privacy:'Privacy Policy | Automate2Scale'};
   T.mark='Book Time with Mark Cupp | Automate2Scale';T.blueprint='Free Build Blueprint ($1,500 Value) | Automate2Scale';T.review='Book Your Blueprint Review | Automate2Scale';T.inbox='Inbox Autopilot: AI Email Triage for Gmail | Automate2Scale';T.audit='Free Website Audit + Prototype | Automate2Scale';
   if(T[page])document.title=T[page];
   let rb=document.querySelector('meta[name="robots"]');if(page==='mark'){if(!rb){rb=document.createElement('meta');rb.name='robots';document.head.appendChild(rb)}rb.content='noindex, nofollow';const mf=document.querySelector('[data-page=mark] iframe[data-src]');if(mf){mf.src=mf.dataset.src;mf.removeAttribute('data-src');if(!window.__a2sFE){window.__a2sFE=1;try{const sc=document.createElement('script');sc.src='https://link.automate2scale.io/js/form_embed.js';sc.onerror=()=>{};document.body.appendChild(sc)}catch(e){}}}}else if(rb){rb.content='index, follow'}
@@ -4087,6 +4131,11 @@ html.fp-lock { overflow: hidden; }
   var root=document.documentElement;function ok(){root.classList.add('a2s-chat-ok');removeEventListener('scroll',sc)}
   function sc(){if(scrollY>innerHeight*0.6)ok()}
   addEventListener('scroll',sc,{passive:true});setTimeout(ok,30000);
+  var dd=document.querySelector('.dd'),ddb=dd&&dd.querySelector('.dd-btn');
+  if(ddb){ddb.addEventListener('click',function(){var o=dd.classList.toggle('open');ddb.setAttribute('aria-expanded',String(o))});
+    document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}});
+    dd.querySelectorAll('.dd-menu a').forEach(function(a){a.addEventListener('click',function(){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false');if(document.activeElement)document.activeElement.blur()})});
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('open')){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false');ddb.focus()}});}
   var HT='A³ Business Operating Systems™ | Automate2Scale';
   function fixT(){if(/Revenue Operating System/i.test(document.title))document.title=HT}
   fixT();[800,2500,6000].forEach(function(t){setTimeout(fixT,t)});
