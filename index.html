@@ -1146,6 +1146,10 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 .hero-cta{display:grid;gap:12px;justify-items:start;margin-top:4px}
 .page[data-page="home"] .hero{padding-block:clamp(40px,5vw,72px) clamp(48px,6vw,80px)}
 .page[data-page="home"] .hero-copy{gap:20px}
+.page[data-page="home"] .hero-side{display:flex;flex-direction:column}
+.page[data-page="home"] .hero-side .hero-cta{margin-top:22px;justify-items:stretch;text-align:center}
+.page[data-page="home"] .hero-side .hero-cta .btn{width:100%}
+@media (max-width:960px){.page[data-page="home"] .hero-side .hero-cta{order:-1;margin:0 0 24px}}
 .page[data-page="home"] .hero .h1{font-size:clamp(32px,3.5vw,48px)}
 .hero-trust{margin:0;font-size:13.5px;color:var(--ink-3);line-height:1.5}
 .hero-cta .sublink{padding:2px 0}
@@ -1261,11 +1265,6 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <h1 class="h1">Replace Founder-Dependence with an <span class="hl">AI-Powered Operating System</span>, Installed in <span class="hl">30&nbsp;Days</span></h1>
         <p class="lede">For owner-operated and founder-led organizations looking to scale. We align your leadership team, automate your revenue engine and add AI capacity, so growth stops depending on you remembering, deciding and following up.</p>
         <p class="hero-timeline"><b>Installed in 30 days.</b> Then we integrate, train and support your team through day 90.</p>
-        <div class="hero-cta">
-          <a class="btn cta lg" href="#blueprint">Get my Free Build Blueprint <span class="ar">→</span></a>
-          <p class="hero-trust">A written plan in 24 hours · Reviewed by Mark · Yours to keep, whether or not we work together</p>
-          <a class="sublink" href="#scorecard">Not sure you're ready? Take the 10-minute Readiness Score →</a>
-        </div>
       </div>
 
       <div class="hero-side">
@@ -1277,6 +1276,11 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <button type="button" class="a2s-vid-play" aria-label="Play the 1 minute 32 second video: How Automate2Scale works"><span class="tri"></span><span class="lbl">Watch · How Automate2Scale works · 1:32</span></button>
         <div class="a2s-vid-end" hidden><a class="btn cta" href="#blueprint">Get my Free Build Blueprint <span class="ar">→</span></a><button type="button" class="a2s-vid-replay">Watch again</button></div>
       </figure>
+<div class="hero-cta">
+          <a class="btn cta lg" href="#blueprint">Get my Free Build Blueprint <span class="ar">→</span></a>
+          <p class="hero-trust">A written plan in 24 hours · Reviewed by Mark · Yours to keep, whether or not we work together</p>
+          <a class="sublink" href="#scorecard">Not sure you're ready? Take the 10-minute Readiness Score →</a>
+        </div>
 </div>
     </div>
   </section>
