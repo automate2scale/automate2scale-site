@@ -1202,6 +1202,21 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 .rr-why b{color:#FFFFFF}
 @media (max-width:860px){.rr{grid-template-columns:1fr}}
 .close-alt{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:6px}
+/* founder strip */
+.founder-sec{border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.founder{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3.5vw,44px);align-items:center}
+.f-photo{margin:0;width:132px;height:132px;border-radius:50%;background:var(--tint);display:grid;place-items:center;overflow:hidden;position:relative;box-shadow:0 0 0 4px var(--paper),0 0 0 6px #2F7A00}
+.f-photo span{font-family:var(--display);font-size:38px;font-weight:700;color:var(--blue)}
+.f-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.f-copy{display:grid;gap:8px;justify-items:start}
+.f-copy p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.f-copy .sublink{padding:2px 0}
+.f-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.f-stats li{background:var(--mist);border:1px solid var(--rule-2);border-radius:6px;padding:16px;display:grid;gap:4px;align-content:start}
+.f-stats b{font-family:var(--display);font-size:clamp(24px,2.4vw,30px);line-height:1;color:var(--ink)}
+.f-stats span{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+@media (max-width:1000px){.founder{grid-template-columns:auto minmax(0,1fr)}.f-stats{grid-column:1/-1}}
+@media (max-width:560px){.founder{grid-template-columns:1fr;justify-items:start}.f-photo{width:104px;height:104px}.f-stats{grid-template-columns:1fr}}
 /* Ava waits on phones until the visitor has seen the offer */
 @media (max-width:760px){html:not(.a2s-chat-ok) chat-widget{display:none!important}}
 </style>
@@ -1318,6 +1333,23 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
           <li><b>~21 hrs</b><span>of the owner's time back in a single week</span></li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="sec tight founder-sec" aria-label="Who leads the work">
+    <div class="wrap founder">
+      <figure class="f-photo"><span aria-hidden="true">MC</span><img src="https://raw.githubusercontent.com/automate2scale/automate2scale-site/main/img/mark-cupp.jpg" alt="Mark Cupp, founder of Automate2Scale" width="132" height="132" loading="lazy" onerror="this.remove()"></figure>
+      <div class="f-copy">
+        <span class="label">Who leads the work</span>
+        <h2 class="h3">Mark Cupp, founder of Automate2Scale</h2>
+        <p>25+ years running sales and operations. Fractional Chief Growth Officer to founder-led companies since 2018. Based in Fort Worth, Texas.</p>
+        <a class="sublink" href="#about">Meet Mark →</a>
+      </div>
+      <ul class="f-stats">
+        <li><b>$100M</b><span>division taken from worst to first in 180 days</span></li>
+        <li><b>$270M</b><span>in revenue growth through partnerships and automation</span></li>
+        <li><b>7 units</b><span>franchise scaled to the top of its national system</span></li>
+      </ul>
     </div>
   </section>
 
@@ -1507,7 +1539,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
       <div class="faq">
         <details><summary>What does it cost?</summary><div class="a">The Strategy Session is complimentary for decision makers committed to growing their business, and every Sprint starts with a free Build Blueprint ($1,500 value). The 90-Day AI Operating System Sprint is $7,500 paid in full or 3 payments of $2,800 for founder-led businesses, and $3,750 or 3 payments of $1,400 for coaches and consultants, then Optimization &amp; System Support at $997 a month for founder-led businesses or $497 a month for coaches and consultants. The Strategy Session also includes a $1,000 website audit and rebuilt prototype. Optimization &amp; System Support clients get 50% off every future build. The AI Skills Team is an optional add-on at $1,200 a year or 12 monthly payments of $100 (regularly <s>$2,400 a year</s>). If you only need the CRM working now, the CRM Track starts at $297 a month.</div></details>
         <details><summary>How much of my time will this take?</summary><div class="a">Less than you are spending today chasing updates. You and your leadership team join the working sessions and the weekly meeting rhythm; we do the design, the build and the automation. The point of the system is to take work off your plate, not add to it.</div></details>
-        <details><summary>What if we are not a fit?</summary><div class="a">Then we will tell you on the first call. You still leave the Strategy Session with a Constraint Confirmation Brief and a documented next step, so the 30 minutes pays for itself either way.</div></details>
+        <details><summary>What if we are not a fit?</summary><div class="a">Then we will tell you on the first call. You still leave the Strategy Session with a Constraint Confirmation Brief and a documented next step, so the session pays for itself either way.</div></details>
         <details><summary>Why not hire an EOS Implementer and a CRM agency separately?</summary><div class="a">You can. The risk is that strategy and technology stay separate: one team clarifies priorities, another builds tools, and your company is left to connect the two. We integrate operating rhythm, revenue process, CRM, automation, reporting and AI into one installed system.</div></details>
         <details><summary>Are you replacing EOS?</summary><div class="a">No. We install the operating discipline owner-led companies need, including priorities, ownership, scorecards and meeting rhythm. The difference is that we connect that discipline directly to revenue operations, automation and AI-enabled execution.</div></details>
         <details><summary>Is this mainly a CRM implementation?</summary><div class="a">No. The CRM is part of the system. The real work is designing how leads are captured, followed up, sold, measured and improved. The platform supports the operating model. It is not the strategy.</div></details>
@@ -2882,7 +2914,7 @@ function route(){
   if(page==='blueprint')bpCal();
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   dr.hidden=true;mb.setAttribute('aria-expanded','false');mb.textContent='Menu';
-  const T={home:'Automate2Scale | Business Operating Systems for Owner-Led Companies',system:'A³ Business Operating Systems™ | Automate2Scale',journey:'The A³ Customer Journey | Automate2Scale',align:'Align: Business Operating System & Integrator | Automate2Scale',crm:'Automate: AI-Powered CRM | Automate2Scale',accelerate:'Accelerate: Your AI Team | Automate2Scale',scorecard:'Free A³ Readiness Scorecard | Automate2Scale',session:'Book a Strategy Session | Automate2Scale',about:'About Mark Cupp | Automate2Scale',privacy:'Privacy Policy | Automate2Scale'};
+  const T={home:'A³ Business Operating Systems™ | Automate2Scale',system:'A³ Business Operating Systems™ | Automate2Scale',journey:'The A³ Customer Journey | Automate2Scale',align:'Align: Business Operating System & Integrator | Automate2Scale',crm:'Automate: AI-Powered CRM | Automate2Scale',accelerate:'Accelerate: Your AI Team | Automate2Scale',scorecard:'Free A³ Readiness Scorecard | Automate2Scale',session:'Book a Strategy Session | Automate2Scale',about:'About Mark Cupp | Automate2Scale',privacy:'Privacy Policy | Automate2Scale'};
   T.mark='Book Time with Mark Cupp | Automate2Scale';T.blueprint='Free Build Blueprint ($1,500 Value) | Automate2Scale';T.review='Book Your Blueprint Review | Automate2Scale';T.inbox='Inbox Autopilot: AI Email Triage for Gmail | Automate2Scale';T.audit='Free Website Audit + Prototype | Automate2Scale';
   if(T[page])document.title=T[page];
   let rb=document.querySelector('meta[name="robots"]');if(page==='mark'){if(!rb){rb=document.createElement('meta');rb.name='robots';document.head.appendChild(rb)}rb.content='noindex, nofollow';const mf=document.querySelector('[data-page=mark] iframe[data-src]');if(mf){mf.src=mf.dataset.src;mf.removeAttribute('data-src');if(!window.__a2sFE){window.__a2sFE=1;try{const sc=document.createElement('script');sc.src='https://link.automate2scale.io/js/form_embed.js';sc.onerror=()=>{};document.body.appendChild(sc)}catch(e){}}}}else if(rb){rb.content='index, follow'}
@@ -4051,6 +4083,10 @@ html.fp-lock { overflow: hidden; }
   var root=document.documentElement;function ok(){root.classList.add('a2s-chat-ok');removeEventListener('scroll',sc)}
   function sc(){if(scrollY>innerHeight*0.6)ok()}
   addEventListener('scroll',sc,{passive:true});setTimeout(ok,30000);
+  var HT='A³ Business Operating Systems™ | Automate2Scale';
+  function fixT(){if(/Revenue Operating System/i.test(document.title))document.title=HT}
+  fixT();[800,2500,6000].forEach(function(t){setTimeout(fixT,t)});
+  try{var te=document.querySelector('title');if(te)new MutationObserver(fixT).observe(te,{childList:true,characterData:true,subtree:true})}catch(_){}
 })();
 </script>
 </body>
