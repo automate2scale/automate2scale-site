@@ -525,6 +525,7 @@ button.btn{font-family:var(--body)}
 .rec .pr{font-family:var(--mono);font-weight:600;color:var(--band-green);font-size:16px}
 .rec .btn{background:#FFFFFF;border-color:#FFFFFF;color:#0D1620;justify-self:start}
 @media (max-width:820px){.finder{grid-template-columns:1fr}}
+.finder label.opt{display:flex;grid-template-columns:none;justify-content:flex-start;text-align:left}
 
 /* tiers */
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
@@ -1253,10 +1254,45 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 .steps-cta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
 @media (max-width:1000px){.steps5{grid-template-columns:repeat(2,minmax(0,1fr))}.steps5 li.main{grid-column:1/-1}}
 @media (max-width:520px){.steps5{grid-template-columns:1fr}}
+/* founders: add-on table */
+.addtbl{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
+.addtbl table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.addtbl th,.addtbl td{padding:12px 16px;border-bottom:1px solid var(--rule-2);text-align:left}
+.addtbl thead th{font:600 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:var(--mist)}
+.addtbl tbody tr:last-child td{border-bottom:0}
+.addtbl td:not(:first-child){white-space:nowrap;font-weight:600}
+.addtbl td[colspan]{white-space:normal;font-weight:500;color:var(--ink-2)}
 /* pricing: CRM box */
 .crmbox{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;background:var(--mist);border:1px solid var(--rule);border-radius:8px;padding:24px}
 .crmbox>div{display:grid;gap:8px;max-width:64ch}
 .crmbox p{margin:0;color:var(--ink-2)}
+/* advisors */
+.advprice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.advprice article{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:28px;display:grid;gap:12px;align-content:start}
+.advprice article.main{border:2px solid var(--blue)}
+.advprice .k{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.advprice p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.advprice .pr{font-family:var(--display);font-size:40px;font-weight:700;color:var(--ink);line-height:1}
+.advprice .pr small{font-family:var(--body);font-size:16px;font-weight:500;color:var(--ink-3)}
+.advsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.advsteps li{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:24px;display:grid;gap:8px;align-content:start}
+.advsteps .n{font:700 28px var(--display);color:var(--green)}
+.advsteps b{font-family:var(--display);font-size:20px;color:var(--ink)}
+.advsteps span:last-child{color:var(--ink-2);line-height:1.55}
+.advjourney{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:aj}
+.advjourney li{counter-increment:aj;border-top:3px solid var(--blue);padding-top:14px;display:grid;gap:6px;align-content:start}
+.advjourney li::before{content:counter(aj,decimal-leading-zero);font:600 12px var(--mono);letter-spacing:.1em;color:var(--blue)}
+.advjourney b{font-family:var(--display);font-size:18px;color:var(--ink)}
+.advjourney span{color:var(--ink-2);font-size:15px;line-height:1.55}
+.advsplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+.advsplit>div{display:grid;gap:12px;justify-items:start}
+.advsplit p{margin:0;color:var(--ink-2);line-height:1.6}
+.advlist{list-style:none;margin:4px 0 6px;padding:0;width:100%;border-top:1px solid var(--rule)}
+.advlist li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.advlist b{color:var(--ink);font-weight:600}
+.advlist span{color:var(--ink);font-weight:600;white-space:nowrap}
+@media (max-width:900px){.advprice,.advsteps,.advsplit{grid-template-columns:1fr}.advjourney{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.advjourney{grid-template-columns:1fr}.advlist li{flex-direction:column;gap:2px}}
 /* partners */
 .pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pcards article{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:26px;display:grid;gap:12px;align-content:start;justify-items:start}
@@ -1326,8 +1362,8 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <nav class="nav" aria-label="Main">
       <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddSys">The system <span class="dd-car" aria-hidden="true">▾</span></button>
         <div class="dd-menu" id="ddSys"><a href="#align" data-nav="align"><b>Align</b><span>Leadership rhythm and accountability</span></a><a href="#crm" data-nav="crm"><b>Automate</b><span>The CRM and revenue engine</span></a><a href="#accelerate" data-nav="accelerate"><b>Accelerate</b><span>Your AI team</span></a></div></div>
-      <a href="#journey" data-nav="journey">Investment</a>
-      <a href="#partners" data-nav="partners">For coaches</a>
+      <a href="#journey" data-nav="journey">For founders</a>
+      <a href="#partners" data-nav="partners">For advisors</a>
       <a href="#about" data-nav="about">About</a>
     </nav>
     <div class="acts desk">
@@ -1339,7 +1375,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
   </div>
   <div class="drawer" id="drawer" hidden>
     <div class="wrap">
-      <a href="#home">Home</a><span class="drawer-h">The system</span><a class="sub" href="#align">Align</a><a class="sub" href="#crm">Automate</a><a class="sub" href="#accelerate">Accelerate</a><a href="#journey">Investment</a><a href="#partners">For coaches</a><a href="#about">About</a>
+      <a href="#home">Home</a><span class="drawer-h">The system</span><a class="sub" href="#align">Align</a><a class="sub" href="#crm">Automate</a><a class="sub" href="#accelerate">Accelerate</a><a href="#journey">For founders</a><a href="#partners">For advisors</a><a href="#about">About</a>
       <div class="acts"><a class="btn cta" href="#blueprint">Free Build Blueprint <span class="ar">→</span></a><a class="btn outline" href="#session">Book a Strategy Session</a><a class="drawer-sub" href="#scorecard">Take the Readiness Score →</a><a class="drawer-sub" href="tel:+18175271980">Call 817-527-1980</a><a class="drawer-sub" href="https://app.automate2scale.io/" target="_blank" rel="noopener">Client login (existing clients) →</a></div>
     </div>
   </div>
@@ -1457,7 +1493,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
       <div class="lanes">
         <a class="lane lane-main" href="#blueprint"><span class="q">“Everything still comes back to me.”</span><span class="d">You are the best salesperson and the bottleneck. Get the written plan for taking it off your shoulders.</span><span class="go">Free Build Blueprint →</span></a>
         <a class="lane" href="#scorecard"><span class="q">“I'm not sure we're ready.”</span><span class="d">15 plain-English statements, about 10 minutes. See your score and the one constraint to fix first.</span><span class="go">Readiness Score →</span></a>
-        <a class="lane" href="#partners"><span class="q">“I advise founders who need this.”</span><span class="d">Coaches and consultants get the same system for their own practice, with a Sprint investment built for coaches.</span><span class="go">See the partner path →</span></a>
+        <a class="lane" href="#partners"><span class="q">“I advise founders who need this.”</span><span class="d">Become a Certified A2S Advisor: install the system in your own practice, then bring it to the founders you serve.</span><span class="go">See the advisor program →</span></a>
         <a class="lane" href="#crm"><span class="q">“I just need the CRM working.”</span><span class="d">The A³ Automate™ CRM Track gets leads captured and followed up now, from $297 a month.</span><span class="go">See the CRM Track →</span></a>
       </div>
     </div>
@@ -1536,7 +1572,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <li><span class="k">04 · Monthly</span><b>Optimization &amp; System Support</b><p>Can you keep it working?</p></li>
         <li><span class="k">05 · Monthly</span><b>Fractional Growth Executive</b><p>Can you help lead and improve it?</p></li>
       </ol>
-      <div class="steps-cta"><a class="btn outline" href="#journey">See the investment for every step <span class="ar">→</span></a><a class="sublink" href="#finder">Find my starting point →</a></div>
+      <div class="steps-cta"><a class="btn outline" href="#journey">See the founder journey and investment <span class="ar">→</span></a><a class="sublink" href="#finder">Find my starting point →</a></div>
     </div>
   </section>
 
@@ -1559,7 +1595,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <div class="wrap">
       <div class="head"><span class="label">Before you start</span><h2 class="h2">Questions founders ask first.</h2></div>
       <div class="faq">
-        <details><summary>What does it cost?</summary><div class="a">The Strategy Session is complimentary for decision makers committed to growing their business, and every Sprint starts with a free Build Blueprint ($1,500 value). The 90-Day AI Operating System Sprint is $7,500 paid in full or 3 payments of $2,800 for founder-led businesses, and $3,750 or 3 payments of $1,400 for coaches and consultants. It&rsquo;s installed in 30 days, then we integrate, train and support your team through day 90. After that, Optimization &amp; System Support is $997 a month for founder-led businesses or $497 a month for coaches and consultants. The Strategy Session also includes a $1,000 website audit and rebuilt prototype. Optimization &amp; System Support clients get 50% off every future build. The AI Team is an optional add-on for anyone at $1,200 a year or 12 monthly payments of $100 (regularly <s>$2,400 a year</s>), and it&rsquo;s included for the first 90 days of a founder-led Sprint. If you only need the CRM working now, the CRM Track starts at $297 a month.</div></details>
+        <details><summary>What does it cost?</summary><div class="a">The Strategy Session is complimentary for decision makers committed to growing their business, and every Sprint starts with a free Build Blueprint ($1,500 value). The 90-Day AI Operating System Sprint is $7,500 paid in full or 3 payments of $2,800. It&rsquo;s installed in 30 days, then we integrate, train and support your team through day 90. After that, Optimization &amp; System Support is $997 a month (with our AI Agent Team, a Quarterly Business Review and 50% off add-on builds) or $497 a month on the Gold plan (25% off add-on builds). Both include the platform, hosting and usage. The Strategy Session also includes a $1,000 website audit and rebuilt prototype. Add-on builds, such as an AI receptionist, start at $497.</div></details>
         <details><summary>How much of my time will this take?</summary><div class="a">Less than you are spending today chasing updates. You and your leadership team join the working sessions and the weekly meeting rhythm; we do the design, the build and the automation. The point of the system is to take work off your plate, not add to it.</div></details>
         <details><summary>What if we are not a fit?</summary><div class="a">Then we will tell you on the first call. You still leave the Strategy Session with a Constraint Confirmation Brief and a documented next step, so the session pays for itself either way.</div></details>
         <details><summary>Why not hire an EOS Implementer and a CRM agency separately?</summary><div class="a">You can. The risk is that strategy and technology stay separate: one team clarifies priorities, another builds tools, and your company is left to connect the two. We integrate operating rhythm, revenue process, CRM, automation, reporting and AI into one installed system.</div></details>
@@ -1578,10 +1614,10 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 <!-- ======================= JOURNEY ======================= -->
 <div class="page" data-page="journey" hidden>
   <section class="phero" id="pricing"><div class="wrap">
-    <span class="crumb"><a href="#home">Home</a> / Investment</span>
-    <span class="label" id="investment">Investment · The A³ Ascension Journey</span>
+    <span class="crumb"><a href="#home">Home</a> / For founders</span>
+    <span class="label" id="founders"><span id="investment"></span>For founders · The A³ Ascension Journey</span>
     <h1 class="h1">One clear decision <em>at every step.</em></h1>
-    <p class="lede">You never commit to the whole path up front. Each stage answers one question, shows what it costs and tells you whether the next one makes sense.</p>
+    <p class="lede">For founder-led businesses doing <span style="white-space:nowrap">$1M–$20M</span>. You never commit to the whole path up front. Each stage answers one question, shows the investment and tells you whether the next one makes sense.</p>
     <div class="acts"><a class="btn cta" href="#blueprint">Get my Free Build Blueprint <span class="ar">→</span></a><a class="sublink" href="#scorecard">Not sure you're ready? Take the 10-minute Readiness Score →</a></div>
   </div></section>
 
@@ -1595,7 +1631,21 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
   </div></section>
 
   <section class="sec" style="padding-top:0"><div class="wrap"><div class="stages" id="stages"></div>
-    <div class="crmbox"><div><span class="label">Just need the CRM?</span><h2 class="h3">A³ Automate™ CRM Track, from $297 a month</h2><p>White-label HighLevel with AI employees, set up well, without the strategy work. For people who only want the platform working now.</p></div><a class="btn outline" href="#tiers">Compare the CRM tiers <span class="ar">→</span></a></div>
+  </div></section>
+
+  <section class="sec" id="addons" style="padding-top:0"><div class="wrap">
+    <div class="head"><span class="label">Add-on builds · priced separately</span><h2 class="h2">Add what you need next, when you need it.</h2><p class="lede">Add-ons are built after your Sprint. Support clients pay less: 25% off on Gold, 50% off on the $997 plan.</p></div>
+    <div class="addtbl"><table>
+      <thead><tr><th>Add-on build</th><th>Investment</th><th>On Gold ($497/mo)</th><th>On the $997 plan</th></tr></thead>
+      <tbody>
+        <tr><td>AI receptionist</td><td>$997</td><td>$748</td><td>$499</td></tr>
+        <tr><td>AI receptionist, phase two</td><td>$997</td><td>$748</td><td>$499</td></tr>
+        <tr><td>Referral and affiliate pipeline</td><td>$997</td><td>$748</td><td>$499</td></tr>
+        <tr><td>Recruiting and partner pipeline</td><td>$997</td><td>$748</td><td>$499</td></tr>
+        <tr><td>Past-customer reactivation</td><td>$497</td><td>$373</td><td>$249</td></tr>
+        <tr><td>Second service line, reviews, payments, dashboards and other builds</td><td colspan="3">Quoted for your business</td></tr>
+      </tbody>
+    </table></div>
   </div></section>
 
   <section class="sec bg-mist" id="finder">
@@ -1860,7 +1910,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <details><summary>Do we have to run EOS® to work with you?</summary><div class="a">No. If you already run EOS, we strengthen it and connect it to your revenue system. If you don't, we install the same proven disciplines (vision, seats, Rocks, Scorecard and a weekly meeting rhythm) in a way that fits your company.</div></details>
         <details><summary>We already work with an EOS Implementer. Is this different?</summary><div class="a">Yes, and the two work well together. An Implementer teaches your leadership team the system. An Integrator runs it every day inside the business. Mark fills that seat on a fractional basis or develops the leader who will, and then connects the rhythm to your CRM, automation and AI.</div></details>
         <details><summary>Do we need a full-time Integrator?</summary><div class="a">Not always. Many owner-led companies in our range ($1M–$20M) start with a fractional Integrator to build the habits, then promote or hire into the seat once the role is clearly defined and the rhythm is working.</div></details>
-        <details><summary>What does it cost?</summary><div class="a">Align is part of the 90-Day AI Operating System Sprint: $7,500 paid in full or 3 payments of $2,800 for founder-led businesses ($3,750 or 3 payments of $1,400 for coaches and consultants), then Optimization &amp; System Support at $997 a month for founder-led businesses or $497 a month for coaches and consultants. Start with a complimentary Strategy Session and a free Build Blueprint to confirm it's the right first step.</div></details>
+        <details><summary>What does it cost?</summary><div class="a">Align is part of the 90-Day AI Operating System Sprint: $7,500 paid in full or 3 payments of $2,800, then Optimization &amp; System Support at $997 a month, or $497 a month on the Gold plan. Start with a complimentary Strategy Session and a free Build Blueprint to confirm it's the right first step.</div></details>
       </div>
       <p class="fine" style="margin-top:28px;font-style:normal">EOS®, Entrepreneurial Operating System®, Traction®, Integrator™, Visionary™, Rocket Fuel™, Level 10 Meeting™ and Vision/Traction Organizer™ are trademarks of EOS Worldwide, LLC. Automate2Scale is an independent firm and is not affiliated with or endorsed by EOS Worldwide. Learn more at <a href="https://www.eosworldwide.com" target="_blank" rel="noopener">eosworldwide.com</a>.</p>
     </div>
@@ -1953,7 +2003,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <tbody>
           <tr><td>A³ Strategy Session™</td><td>Complimentary</td><td>AI Team preview included</td></tr>
           <tr><td>Free Build Blueprint</td><td>$1,500 value, free</td><td>AI Team preview included</td></tr>
-          <tr><td>90-Day AI Operating System Sprint</td><td>$7,500 or 3 × $2,800<br><small>Coaches &amp; consultants: $3,750 or 3 × $1,400</small></td><td class="num"><b>Included for 90 days</b> (founder-led Sprint), then +$1,200/yr or 12 × $100/mo</td></tr>
+          <tr><td>90-Day AI Operating System Sprint</td><td>$7,500 or 3 × $2,800</td><td class="num"><b>Included for 90 days</b> (founder-led Sprint), then +$1,200/yr or 12 × $100/mo</td></tr>
           <tr><td>A³ Automate™ CRM Track</td><td>From $297/mo</td><td class="num"><s>$2,400/yr</s> +$1,200/yr or 12 × $100/mo</td></tr>
         </tbody></table></div>
       <div class="acts" style="margin-top:26px"><a class="btn" href="#session">Book a Complimentary Strategy Session <span class="ar">→</span></a><a class="btn ghost" href="#workforce">Meet Our AI Team</a></div>
@@ -2149,7 +2199,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
         <details><summary>Is it really free?</summary><div class="a">Yes. The Free Build Blueprint is a $1,500 value, and there is no charge and no obligation. It is the best way we know to show you how we think. You keep it whether or not we ever work together.</div></details>
         <details><summary>How long does it take?</summary><div class="a">About 10 minutes to tell us how your business runs. You can type your answers or record them. Your answers save in your browser as you go, so you can come back and finish.</div></details>
         <details><summary>Who reads my answers?</summary><div class="a">A person reads every request. Mark reviews each Blueprint before it goes out. If something is unclear, we may email you a quick question first.</div></details>
-        <details><summary>What happens on the Blueprint Review?</summary><div class="a">You and Mark walk through your Blueprint, confirm what to fix first and talk about the build that fits. If we're a fit, you'll know what it costs: the 90-Day AI Operating System Sprint is $7,500 or 3 payments of $2,800 for founder-led businesses, or $3,750 or 3 payments of $1,400 for coaches and consultants. If we're not, you still leave with a plan.</div></details>
+        <details><summary>What happens on the Blueprint Review?</summary><div class="a">You and Mark walk through your Blueprint, confirm what to fix first and talk about the build that fits. If we're a fit, you'll know what it costs: the 90-Day AI Operating System Sprint is $7,500 or 3 payments of $2,800, then Support from $497 a month. If we're not, you still leave with a plan.</div></details>
         <details><summary>What do you do with my information?</summary><div class="a">We use it only to build your Blueprint and follow up with you. Your details are never sold or shared. See our <a href="#privacy">privacy policy</a>.</div></details>
       </div>
     </div>
@@ -2208,28 +2258,77 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 
 <!-- ======================= PARTNERS ======================= -->
 <div class="page" data-page="partners" hidden>
-  <section class="phero"><div class="wrap">
-    <span class="crumb"><a href="#home">Home</a> / For coaches &amp; consultants</span>
-    <span class="label">For coaches &amp; consultants</span>
-    <h1 class="h1">Your clients need systems, <em>not just more advice.</em></h1>
-    <p class="lede">You advise founder-led businesses. We give you the same operating system to run your own practice, and a way to bring it to the founders you serve without becoming their automation department.</p>
-    <div class="acts"><a class="btn cta" href="#blueprint">Get my Free Build Blueprint <span class="ar">→</span></a><a class="sublink" href="https://link.automate2scale.io/widget/bookings/30-min-certified-partner-discovery-call" data-book="https://link.automate2scale.io/widget/bookings/30-min-certified-partner-discovery-call" data-book-title="Certified Partner discovery call · 30 minutes" target="_blank" rel="noopener">Or book a partner call with Mark →</a></div>
+  <section class="phero" id="advisors"><div class="wrap">
+    <span class="crumb"><a href="#home">Home</a> / For advisors</span>
+    <span class="label">For advisors · Certified A2S Advisor Program</span>
+    <h1 class="h1">Bring the operating system <em>to the founders you advise.</em></h1>
+    <p class="lede">For coaches, consultants and fractional executives who advise founder-led businesses. Install A³ in your own practice first, then run the A³ journey with your clients while our team builds and supports every install.</p>
+    <div class="acts"><a class="btn" href="https://link.automate2scale.io/widget/bookings/30-min-certified-partner-discovery-call" data-book="https://link.automate2scale.io/widget/bookings/30-min-certified-partner-discovery-call" data-book-title="Certified Advisor call · 30 minutes" target="_blank" rel="noopener">Book an advisor call with Mark <span class="ar">→</span></a><a class="sublink" href="#blueprint">Or start with a Free Build Blueprint for your own practice →</a></div>
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="pcards">
-      <article><span class="k">For your own practice</span><h2 class="h3">Install it in your practice</h2><p>A 90-Day AI Operating System Sprint built in your own sub-account, so your follow-up, pipeline and delivery stop depending on what you remember that week.</p><p class="pr">$3,750 <small>or 3 payments of $1,400</small></p><a class="sublink" href="#journey">See the full path →</a></article>
-      <article><span class="k">For your clients</span><h2 class="h3">Become a Certified Partner</h2><p>Bring us a founder who needs the build. We install it, you stay the trusted advisor, and you're paid on what they buy in their first year. We walk through the partner terms on a call.</p><a class="btn outline" href="https://link.automate2scale.io/widget/bookings/30-min-certified-partner-discovery-call" data-book="https://link.automate2scale.io/widget/bookings/30-min-certified-partner-discovery-call" data-book-title="Certified Partner discovery call · 30 minutes" target="_blank" rel="noopener">Book a partner call <span class="ar">→</span></a></article>
-      <article class="main"><span class="k">Not sure which?</span><h2 class="h3">Start with a Blueprint</h2><p>Start where every client starts: a written plan of how your own practice runs today, and what to fix first. Free, within 24 hours.</p><a class="btn cta" href="#blueprint">Get my Free Build Blueprint <span class="ar">→</span></a></article>
+    <div class="head"><span class="label">Your investment</span><h2 class="h2">Your own install, then a monthly membership.</h2><p class="lede">You run your practice on the same system your clients buy, so you sell what you use.</p></div>
+    <div class="advprice">
+      <article><span class="k">Step one · one time</span><h3 class="h3">Your own A2S install</h3><p class="pr">$1,997</p>
+        <p>The 90-Day Install Sprint, built in your own sub-account. Clients pay $7,500 for the same install.</p>
+        <ul class="blist"><li>Six one-hour onboarding sessions in the first 30 days</li><li>CRM, calendars and one sales pipeline with automated text and email follow-up</li><li>Missed-call text-back and Conversation AI trained on your website</li><li>Your website rebuilt, and a hub for every login and training video</li><li>60 days of training through day 90</li></ul></article>
+      <article class="main"><span class="k">Ongoing · monthly</span><h3 class="h3">Certified Advisor membership</h3><p class="pr">$497<small>/mo</small></p>
+        <p>Everything you need to run the A³ journey with your clients.</p>
+        <ul class="blist"><li>The Certified Advisor Playbook: a script for every client call, and a Claude prompt that writes the recap, CRM note and next asset</li><li>Our AI Agent Team, included</li><li>50% off add-on builds for your own practice</li><li>Mark and our build team behind every client install</li></ul></article>
     </div>
   </div></section>
 
   <section class="sec bg-mist"><div class="wrap">
-    <div class="head"><span class="label">Why coaches partner with us</span><h2 class="h2">Your advice lands better when the system is already running.</h2></div>
+    <div class="head"><span class="label">Path to certification</span><h2 class="h2">Two steps make you a Certified A2S Advisor.</h2></div>
+    <ol class="advsteps">
+      <li><span class="n">01</span><b>Install it in your own practice</b><span>Complete your own 90-Day Install Sprint in your sub-account. You learn the build from the client's side of the table.</span></li>
+      <li><span class="n">02</span><b>Complete one client install</b><span>Sell one client Install Sprint, signed, and see it through with our team.</span></li>
+    </ol>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head"><span class="label">The client journey you run</span><h2 class="h2">You own the relationship. We build the system.</h2><p class="lede">Every call follows the same loop: prep in 5 minutes, run the call to the script, then paste the transcript into Claude with that call's prompt within an hour.</p></div>
+    <ol class="advjourney">
+      <li><b>Free Build Blueprint</b><span>Your prospect tells us how the business runs. Mark reviews every plan before it goes out.</span></li>
+      <li><b>A³ Strategy Session</b><span>You run the 30 minutes. We add a website audit and a prototype site in their brand.</span></li>
+      <li><b>Install Kickoff</b><span>Day 1. Owners named, access granted, CRM, phone and SMS set up.</span></li>
+      <li><b>Onboarding and training</b><span>Five more onboarding sessions in 30 days, then check-ins while the team builds the habit.</span></li>
+      <li><b>Sprint Review</b><span>Day 90. Results against the starting point, and the Support plan that fits.</span></li>
+      <li><b>Quarterly Business Review</b><span>Every 90 days on the $997 plan. You run it.</span></li>
+    </ol>
+  </div></section>
+
+  <section class="sec bg-mist"><div class="wrap">
+    <div class="head"><span class="label">Who does what</span><h2 class="h2">Clear seats on every account.</h2></div>
+    <div class="pcards">
+      <article><span class="k">You · Certified Advisor</span><ul class="blist"><li>Bring in and qualify prospects</li><li>Run the Strategy Session</li><li>Own the relationship through the Sprint: kickoff, check-ins, Sprint Review</li><li>Run Quarterly Business Reviews</li><li>Refer Fractional Growth Executive fits to Mark</li></ul></article>
+      <article><span class="k">Mark</span><ul class="blist"><li>Strategy at the top of the account</li><li>Reviews every Blueprint before it goes out</li><li>The website rebuild, landing pages, copy and scripts</li><li>Quotes add-ons that aren't priced yet</li></ul></article>
+      <article><span class="k">Our build team</span><ul class="blist"><li>The technical build in HighLevel</li><li>Tests every form, call path and automation</li><li>Connects forms, pipelines and integrations</li></ul></article>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="advsplit">
+      <div><span class="label">What your clients invest</span><h2 class="h3">One standard package, whatever the business.</h2>
+        <ul class="advlist"><li><b>Free Build Blueprint</b><span>Free</span></li><li><b>A³ Strategy Session</b><span>Complimentary</span></li><li><b>90-Day Install Sprint</b><span>$7,500 or 3 × $2,800</span></li><li><b>Support, after the Sprint</b><span>$997/mo, or $497/mo Gold</span></li><li><b>Add-on builds</b><span>From $497</span></li></ul>
+        <a class="sublink" href="#journey">See the full founder journey →</a></div>
+      <div><span class="label">How advisors earn</span><h2 class="h3">You're paid on what your clients invest in their first year.</h2>
+        <p>Commission covers both the build and the software for clients you bring in. Mark walks through the full terms on the advisor call.</p>
+        <span class="label" style="margin-top:22px;display:block">Bring your ideal client to the call</span>
+        <p>We'll pull leads from our ZoomInfo license: mid-market companies researching strategic planning right now.</p>
+        <a class="btn" href="https://link.automate2scale.io/widget/bookings/30-min-certified-partner-discovery-call" data-book="https://link.automate2scale.io/widget/bookings/30-min-certified-partner-discovery-call" data-book-title="Certified Advisor call · 30 minutes" target="_blank" rel="noopener">Book an advisor call with Mark <span class="ar">→</span></a></div>
+    </div>
+  </div></section>
+
+  <section class="sec bg-mist"><div class="wrap">
+    <div class="head"><span class="label">The advisor standard</span><h2 class="h2">How every Certified Advisor works.</h2></div>
     <ul class="pwhy">
-      <li><b>Your clients need systems, not more advice</b><span>The leadership rhythm you teach sticks when the CRM and follow-up run on the same priorities.</span></li>
-      <li><b>You don't become the automation department</b><span>We design, build and support the install. You keep the relationship.</span></li>
-      <li><b>Your own practice runs on the same system</b><span>Referrals and follow-up stop depending on how much time you have that month.</span></li>
+      <li><b>Strategy before technology</b><span>Align, then Automate, then Accelerate. AI only accelerates what is already aligned and automated.</span></li>
+      <li><b>No pitch, no pressure</b><span>One decision per stage. "Not now" and "do it yourself" are good outcomes.</span></li>
+      <li><b>Nothing invented</b><span>No made-up numbers, ROI, testimonials or guarantees ever reach a client.</span></li>
+      <li><b>No owner, no build</b><span>Every part of the system has a named owner on the client's side before it's built.</span></li>
+      <li><b>Serve the fit</b><span>Founder-led businesses doing $1M–$20M. Not for anyone after a cheap software setup or a pile of AI tools.</span></li>
+      <li><b>Recap within an hour</b><span>Every call ends with a recap sent and the CRM updated, so nothing is left to memory.</span></li>
     </ul>
   </div></section>
 
@@ -2515,8 +2614,8 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
     <div class="grid">
       <div><a class="flogo" href="#home" aria-label="Automate2Scale home"><img src="https://assets.cdn.filesafe.space/3UbxqX8zLDM4QvDExPHM/media/6ac2d014bbad531ac8b1be31.png" alt="Automate2Scale" onerror="this.onerror=null;this.src='https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/3UbxqX8zLDM4QvDExPHM/media/6a0955a82e98e28fa1547b2b.png';this.parentNode.className='plaque'"></a><p class="tag-line">A³ Business Operating System™ for founder-led businesses and the coaches and consultants who serve them. We install your system. You reclaim your life.</p></div>
       <div><h4>System</h4><a href="#align">Align (operating system)</a><a href="#crm">Automate (CRM)</a><a href="#accelerate">Accelerate (AI workforce)</a><a href="#scorecard">Readiness Score</a></div>
-      <div><h4>Journey</h4><a href="#blueprint">Free Build Blueprint</a><a href="#journey">Investment</a><a href="#stage-02">Strategy Session</a><a href="#stage-03">90-Day AI Operating System Sprints</a><a href="#stage-04">Optimization &amp; System Support</a><a href="#stage-05">Fractional Growth Executive</a></div>
-      <div><h4>Company</h4><a href="#about">About Mark</a><a href="#partners">For coaches &amp; consultants</a><a href="https://app.automate2scale.io/" target="_blank" rel="noopener">Client Login</a><a href="#session">Book a Complimentary Strategy Session</a><a href="#privacy">Privacy Policy</a><a href="tel:+18175271980">817-527-1980</a><span style="display:block;padding:4px 0;color:var(--band-ink)">mark@automate2scale.io</span><span style="display:block;padding:4px 0;color:var(--band-ink-2)">Fort Worth, Texas</span></div>
+      <div><h4>Journey</h4><a href="#blueprint">Free Build Blueprint</a><a href="#journey">For founders</a><a href="#stage-02">Strategy Session</a><a href="#stage-03">90-Day AI Operating System Sprints</a><a href="#stage-04">Optimization &amp; System Support</a><a href="#stage-05">Fractional Growth Executive</a></div>
+      <div><h4>Company</h4><a href="#about">About Mark</a><a href="#partners">For advisors</a><a href="https://app.automate2scale.io/" target="_blank" rel="noopener">Client Login</a><a href="#session">Book a Complimentary Strategy Session</a><a href="#privacy">Privacy Policy</a><a href="tel:+18175271980">817-527-1980</a><span style="display:block;padding:4px 0;color:var(--band-ink)">mark@automate2scale.io</span><span style="display:block;padding:4px 0;color:var(--band-ink-2)">Fort Worth, Texas</span></div>
     </div>
     <div class="vals"><span>Add Value · Be Proactive · Continuous Learning · Do the Right Thing · Exceed Expectations · Find a Way</span><span>© 2026 Automate2Scale</span></div>
   </div>
@@ -2552,22 +2651,21 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 const STAGES=[
  {n:"01",name:"Free Build Blueprint",full:"A³ Free Build Blueprint™",q:"How does my business run today, and how should it run?",price:"Complimentary",priceSub:"$1,500 value",tag:"Start here · Complimentary",kind:"",
   list:["Walk us through how your business runs today, from the first call to the finished job. Type it or record it.","<b>A plan written for your business:</b> where things slip, what to fix first and what to automate","Every answer read and reviewed by a person, not just software","Delivered to your inbox within 24 hours","No call needed, and no obligation"],
-  format:"Online form, typed or recorded · about 10 minutes",outcome:"A written plan for how your business should run, and a clear picture of what to build first.",fine:"Free for owner-led businesses, coaches and consultants. Your details are never sold or shared.",cta:["Start my Free Build Blueprint","#blueprint"],next:"With your blueprint in hand, talk it through with Mark."},
+  format:"Online form, typed or recorded · about 10 minutes",outcome:"A written plan for how your business should run, and a clear picture of what to build first.",fine:"Free for founder-led businesses. Your details are never sold or shared.",cta:["Start my Free Build Blueprint","#blueprint"],next:"With your blueprint in hand, talk it through with Mark."},
  {n:"02",name:"Strategy Session",full:"A³ Strategy Session™",q:"What should we build first, and which build fits?",price:"Complimentary",priceSub:"+ $1,000 site audit &amp; rebuilt prototype",sp:"30-Minute Strategy Session<br>+ $1,000 Site Audit &amp; Rebuilt Prototype",tag:"Complimentary · $1,000 value",kind:"",
   list:["Walk through your Free Build Blueprint together, line by line","<b>A $1,000 website audit and a rebuilt prototype</b> of your site, yours to keep","Confirm the constraint and what it is costing the business","Agree on the build that fits and what it will cost","<b>Five-Second Positioning Statement</b> and <b>Ideal Client Precision Card</b>","A documented next-step recommendation, whether or not we work together"],
-  format:"30-minute session with Mark",outcome:"A clear decision on what to build, in what order, and what it will cost.",cta:["Book a Complimentary Strategy Session","#session"],next:"The plan is agreed. Now we build it with you."},
- {n:"03",name:"90-Day AI Operating System Sprints",full:"A³ 90-Day AI Operating System Sprints™",q:"Can you build it with us?",price:"$7,500",priceSub:"or 3 × $2,800 · Coaches: $3,750",tag:"Main offer",kind:"core",
-  groups:[["Align","al",["V/TO (your one-page vision and plan) completed with AI support: core focus, 3-year picture, 1-year plan, issues list","Accountability Chart: every seat, owner and decision right","Quarterly Rocks (90-day priorities) with owners, milestones and a definition of done","Level 10 meetings (a weekly 90-minute leadership meeting) run in Ninety.io","Monthly executive reviews and quarterly planning"]],["Automate","au",["CRM and pipeline installation: migration, pipelines, calendars, forms, landing pages","Workflow installation: instant lead response, routing, no-show and proposal follow-up, onboarding, reactivation, reviews, referrals","Revenue visibility dashboards: leads, appointments, conversion, pipeline value, attribution"]],["Accelerate","ac",["AI Employees: receptionist, speed-to-lead, appointment setter, follow-up and reactivation, review agent","Campaign engine: segmentation, email, LinkedIn, call tasks, lead scoring","Sales enablement: discovery, qualification, objection handling, call scorecard"]]],
-  format:"Installed in 30 days, then we integrate, train and support your team through day 90",outcome:"The business runs from one connected system instead of owner memory: clear ownership, visible performance, less reliance on you.",
-  up:["Included","","Included for the first 90 days of a founder-led Sprint: our 47 AI specialists and 1,400+ skills work alongside your install team on campaigns, content, SOPs and analysis. After that, or for a coach &amp; consultant Sprint, add it for $1,200 a year.",1,"Our AI Team, included for 90 days"],
-  fine:"Every Sprint starts with your Free Build Blueprint. Optimization &amp; System Support begins when the Sprint ends.",cta:["Talk about my build","#session"],next:"Once installed, keep it sharp."},
- {n:"04",name:"Optimization &amp; System Support",full:"A³ Optimization &amp; System Support™",q:"Can you keep it working?",price:"$497–$997/mo",priceSub:"+ 50% off future builds",tag:"Ongoing",kind:"cont",
-  list:["CRM hosting and 24/7 technical support","Workflow monitoring and optimization","Monthly system-health review covering adoption and workflow performance","Controlled automation adjustments, approved before any live change","<b>50% off every future build</b>","Quarterly A³ maturity rescore"],
-  up:["$1,200/yr","or 12 × $100/mo","Keep the AI Team working on new campaigns, content, reporting and optimization after your Sprint."],
-  format:"Monthly retainer that begins automatically when your Sprint ends",outcome:"The system you installed stays sharp, and every new build costs half.",next:"When you want executive leadership on growth itself."},
- {n:"05",name:"Fractional Growth Executive",full:"A³ Fractional Growth Executive™",q:"Can you help lead and improve it?",price:"$1,997–$4,997/mo",priceSub:"+ net new revenue share",up:["$1,200/yr","or 12 × $100/mo","The full AI Team works behind your growth agenda: research, campaigns, sales enablement and board-ready reporting."],tag:"Fractional CGO",kind:"cont",
+  format:"30-minute session with Mark or a Certified A2S Advisor",outcome:"A clear decision on what to build, in what order, and what it will cost.",cta:["Book a Complimentary Strategy Session","#session"],next:"The plan is agreed. Now we build it with you."},
+ {n:"03",name:"90-Day AI Operating System Sprints",full:"A³ 90-Day AI Operating System Sprints™",q:"Can you build it with us?",price:"$7,500",priceSub:"or 3 × $2,800 · then $997/mo Support",tag:"Main offer",kind:"core",
+  groups:[["Days 1–30 · installed with you","au",["Six one-hour white-glove onboarding sessions with your team","CRM, calendars, social planner and subdomain set up","Every website form feeding one sales pipeline, with automated text and email follow-up","Missed-call text-back on an SMS-compliant phone number","Conversation AI trained on your website and documents","Your website rebuilt from the audit findings, live on your domain","A client hub: every deliverable, login and training video in one place"]],["Days 31–90 · your team builds the habit","al",["60 days of training and follow-up support","Training also covers reputation and payments","Sprint Review at day 90: results against your starting point, and what comes next"]]],
+  format:"Installed in 30 days with six one-hour sessions, then 60 days of training and support through day 90",outcome:"Leads, follow-up and booking run from one connected system instead of owner memory, and your team knows how to use it.",
+  fine:"Every Sprint starts with your Free Build Blueprint. Support begins when the Sprint ends: $997 a month, or the $497 Gold plan. Add-on builds, such as an AI receptionist, are priced separately.",cta:["Talk about my build","#session"],next:"Once installed, keep it sharp."},
+ {n:"04",name:"Optimization &amp; System Support",full:"A³ Optimization &amp; System Support™",q:"Can you keep it working?",price:"$997/mo",priceSub:"or $497/mo Gold",tag:"Ongoing",kind:"cont",
+  list:["The HighLevel platform, hosting and usage included: Voice AI, phone, SMS and email","Weekly office hours: a live call for questions and build help","24/7 live chat support on the platform","A discount on every future add-on build"],
+  opts:[["Software &amp; Optimization","$997/mo","Everything in Gold, plus our AI Agent Team in your own Claude or ChatGPT, a Quarterly Business Review with a Certified A2S Advisor, and 50% off add-on builds","Recommended"],["Gold","$497/mo","Platform, hosting and usage, weekly office hours, 24/7 live chat and 25% off add-on builds",""]],
+  format:"Monthly plan that begins when your Sprint ends",outcome:"The system you installed stays sharp, and every new build costs less.",next:"When you want executive leadership on growth itself."},
+ {n:"05",name:"Fractional Growth Executive",full:"A³ Fractional Growth Executive™",q:"Can you help lead and improve it?",price:"$1,997–$4,997/mo",priceSub:"+ net new revenue share",tag:"Fractional CGO · opens Q1 2027",kind:"cont",
   list:["Executive growth leadership and leadership-team facilitation","An approved executive mandate: meeting cadence, priorities, decision rights","Weekly or quarterly strategy meetings with KPI reviews","Scorecard refinement and revenue accountability","AI and automation prioritization","Board or owner reporting tied to enterprise value and owner freedom"],
-  format:"Ongoing monthly engagement",outcome:"Executive-level growth leadership, so you can scale without hiring another full-time executive.",fine:"The revenue share applies only to growth above a written starting baseline, so our incentives stay tied to your results."}
+  format:"Ongoing monthly engagement with Mark, opening in Q1 2027",outcome:"Executive-level growth leadership, so you can scale without hiring another full-time executive.",fine:"The revenue share applies only to growth above a written starting baseline, so our incentives stay tied to your results."}
 ];
 
 /* staircase */
@@ -2619,8 +2717,8 @@ const FIND=[
  ["I know something is off, but I can't name exactly what.","Readiness Score","Ten minutes of honest answers gives you a scored view of Align, Automate and Accelerate, and names the constraint that is actually holding you back.","Free","#scorecard"],
  ["I need a plan: how my business should run and what to build first.","A³ Free Build Blueprint™","Walk us through how your business runs today and get a written plan within 24 hours: where things slip, what to fix first and what to automate.","Free · $1,500 value","#blueprint"],
  ["I have a plan. I want to talk through what to build first.","A³ Strategy Session™","Thirty focused minutes with Mark to walk through your blueprint, confirm the constraint and agree on the right build.","Complimentary","#session"],
- ["We are ready. We need it built.","A³ 90-Day AI Operating System Sprints™","We install your system with your team in 90 days, then keep it running with Optimization & System Support.","$7,500 or 3 payments of $2,800 (coaches and consultants: $3,750)","#stage-03"],
- ["Leads are slipping through the cracks and I need a working CRM now.","A³ Automate™ CRM Track","Get the revenue system working now with white-glove onboarding. The path to the full install stays open.","From $297/month","#crm"]
+ ["We are ready. We need it built.","A³ 90-Day AI Operating System Sprints™","We install your system with your team in 30 days, train them through day 90, then keep it running with Optimization & System Support.","$7,500 or 3 payments of $2,800, then $997/mo","#stage-03"],
+ ["It's installed. I want it kept sharp and growing.","A³ Optimization & System Support™","Platform, hosting and usage, weekly office hours and a discount on every add-on build. The $997 plan adds our AI Agent Team and a Quarterly Business Review.","$997/mo, or $497/mo Gold","#stage-04"]
 ];
 const fo=document.getElementById('finderOpts');
 fo.innerHTML=FIND.map((f,i)=>`<label class="opt"><input type="radio" name="finder" id="f${i}" value="${i}" ${i===0?'checked':''}><span>${f[0]}</span></label>`).join('');
@@ -2696,7 +2794,7 @@ function calc(){
   const band=total>=80?"Strong":total>=60?"Solid foundation":total>=40?"Stretched":"Founder-dependent";
   let rec;if(total<50)rec=["A³ Strategy Session™","Several foundational components are below where they need to be. Start by confirming which one is costing you the most.","Complimentary"];
   else if(total<75)rec=["A³ Free Build Blueprint™","The foundation is partly in place. The highest-leverage move is a written plan for how the business should run and what to build first.","Free · $1,500 value"];
-  else rec=["A³ 90-Day AI Operating System Sprints™","You are further along than most. Install the full operating and revenue system with your team and lock in the gains.","$7,500 or 3 × $2,800 (coaches and consultants: $3,750 or 3 × $1,400)"];
+  else rec=["A³ 90-Day AI Operating System Sprints™","You are further along than most. Install the full operating and revenue system with your team and lock in the gains.","$7,500 or 3 × $2,800, then $997/mo"];
   return {comp,total,weak,band,rec};
 }
 function reportUrl(){const d=new Date();return 'https://automate2scale.io/#report-'+a.join('')+'-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
@@ -2884,7 +2982,7 @@ function route(){
   if(page==='blueprint')bpCal();
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   dr.hidden=true;mb.setAttribute('aria-expanded','false');mb.textContent='Menu';
-  const T={home:'A³ Business Operating System™ | Automate2Scale',system:'A³ Business Operating System™ | Automate2Scale',journey:'Investment · The A³ Journey | Automate2Scale',partners:'For Coaches & Consultants | Automate2Scale',align:'Align: Business Operating System & Integrator | Automate2Scale',crm:'Automate: AI-Powered CRM | Automate2Scale',accelerate:'Accelerate: Your AI Team | Automate2Scale',scorecard:'Free Readiness Score | Automate2Scale',session:'Book a Strategy Session | Automate2Scale',about:'About Mark Cupp | Automate2Scale',privacy:'Privacy Policy | Automate2Scale'};
+  const T={home:'A³ Business Operating System™ | Automate2Scale',system:'A³ Business Operating System™ | Automate2Scale',journey:'For Founders · The A³ Journey | Automate2Scale',partners:'For Advisors · Certified A2S Advisor Program | Automate2Scale',align:'Align: Business Operating System & Integrator | Automate2Scale',crm:'Automate: AI-Powered CRM | Automate2Scale',accelerate:'Accelerate: Your AI Team | Automate2Scale',scorecard:'Free Readiness Score | Automate2Scale',session:'Book a Strategy Session | Automate2Scale',about:'About Mark Cupp | Automate2Scale',privacy:'Privacy Policy | Automate2Scale'};
   T.mark='Book Time with Mark Cupp | Automate2Scale';T.blueprint='Free Build Blueprint ($1,500 Value) | Automate2Scale';T.review='Book Your Blueprint Review | Automate2Scale';T.inbox='Inbox Autopilot: AI Email Triage for Gmail | Automate2Scale';T.audit='Free Website Audit + Prototype | Automate2Scale';
   if(T[page])document.title=T[page];
   let rb=document.querySelector('meta[name="robots"]');if(page==='mark'){if(!rb){rb=document.createElement('meta');rb.name='robots';document.head.appendChild(rb)}rb.content='noindex, nofollow';const mf=document.querySelector('[data-page=mark] iframe[data-src]');if(mf){mf.src=mf.dataset.src;mf.removeAttribute('data-src');if(!window.__a2sFE){window.__a2sFE=1;try{const sc=document.createElement('script');sc.src='https://link.automate2scale.io/js/form_embed.js';sc.onerror=()=>{};document.body.appendChild(sc)}catch(e){}}}}else if(rb){rb.content='index, follow'}
@@ -3006,7 +3104,7 @@ function results(){
   const lo=ps.indexOf(Math.min(...ps)),names=["Align","Automate","Accelerate"];
   let rec;if(ov<45)rec=["A³ Strategy Session™","Your score points to a foundational constraint. Start by confirming it and putting a cost on it.","Complimentary","#session"];
   else if(ov<70)rec=["A³ Free Build Blueprint™","You have pieces in place. The highest-leverage move is a written plan for how the business should run and what to build first.","Free · $1,500 value","#blueprint"];
-  else rec=["A³ 90-Day AI Operating System Sprints™","You are further along than most. You are ready to install the full system with your team.","$7,500 or 3 × $2,800 (coaches and consultants: $3,750 or 3 × $1,400)","#stage-03"];
+  else rec=["A³ 90-Day AI Operating System Sprints™","You are further along than most. You are ready to install the full system with your team.","$7,500 or 3 × $2,800, then $997/mo","#stage-03"];
   if(lo===1&&ps[1]<40&&ov>=45)rec=["A³ Automate™ CRM Track","Your revenue engine is the clear gap. Get the CRM working now while you plan the rest.","From $297/month","#crm"];
   return {ps,ov,lo,names,rec};
 }
