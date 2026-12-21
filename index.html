@@ -2671,7 +2671,7 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 (function(){
   /* Switch: set to true to turn the pop-up on for visitors. */
   var AUDIT_POPUP_ON=false;
-  var WEBHOOK='https://services.leadconnectorhq.com/hooks/3UbxqX8zLDM4QvDExPHM/webhook-trigger/9a660f51-3d51-480b-b6b0-2d786ef326e7';
+  var WEBHOOK='https://services.leadconnectorhq.com/hooks/3UbxqX8zLDM4QvDExPHM/webhook-trigger/d94c1e6f-1209-4599-a659-fb07e3f6e021';
   var KEY='a2sAuditPop', DAYS=14, DELAY=40000, SCROLL=0.6;
   var SKIP=['audit','blueprint','review','session','scorecard','privacy'];
   var dlg=document.getElementById('auditPop'); if(!dlg||!dlg.showModal) return;
@@ -3108,6 +3108,7 @@ d.appendChild(h);d.appendChild(q);d.appendChild(a);f.replaceWith(d);d.focus()})}
 /* website audit landing page (embedded) */
 (function(){
   var WEBHOOK='https://services.leadconnectorhq.com/hooks/3UbxqX8zLDM4QvDExPHM/webhook-trigger/9a660f51-3d51-480b-b6b0-2d786ef326e7';
+  var WEBHOOK_OPP='https://services.leadconnectorhq.com/hooks/3UbxqX8zLDM4QvDExPHM/webhook-trigger/d94c1e6f-1209-4599-a659-fb07e3f6e021'; /* Website Audit Request → Opportunity workflow */
   var BOOK='#session';
   var f=document.getElementById('waLpForm');if(!f)return;
   var err=document.getElementById('waLpErr');
@@ -3121,6 +3122,7 @@ d.appendChild(h);d.appendChild(q);d.appendChild(a);f.replaceWith(d);d.focus()})}
     var site=d.website.replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/+$/,'');
     var p=new URLSearchParams({first_name:d.first_name,full_name:d.first_name,email:d.email,website:d.website,website_domain:site,opportunity_name:'Website Audit - '+site,source:'Free Website Audit + Prototype',form:'landing_page',page_url:location.href,submitted_at:new Date().toISOString()});
     try{fetch(WEBHOOK,{method:'POST',mode:'no-cors',body:p,keepalive:true}).catch(function(){})}catch(x){}
+    try{fetch(WEBHOOK_OPP,{method:'POST',mode:'no-cors',body:new URLSearchParams(p),keepalive:true}).catch(function(){})}catch(x){}
     try{if(window.dataLayer)window.dataLayer.push({event:'website_audit_request',form:'landing_page'})}catch(x){}
     var done=document.createElement('div');done.className='wa-done';done.setAttribute('tabindex','-1');
     var h=document.createElement('h2');h.textContent='Thanks, '+d.first_name+'. Your audit is in the queue.';
