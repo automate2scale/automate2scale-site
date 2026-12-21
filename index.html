@@ -2632,6 +2632,94 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
   </div>
 </template>
 
+<!-- ===== Website audit pop-up · OFF until AUDIT_POPUP_ON is true (preview any time with ?auditpop=1) ===== -->
+<style>
+.auditpop{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:var(--sh2);overflow:auto}
+.auditpop::backdrop{background:rgba(8,36,55,.62);backdrop-filter:blur(2px)}
+.auditpop .ap-in{padding:28px 28px 24px;display:grid;gap:12px;position:relative}
+.auditpop .ap-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:transparent;font-size:26px;line-height:1;color:var(--ink-3);cursor:pointer;border-radius:6px}
+.auditpop .ap-x:hover{background:var(--mist)}
+.auditpop h2{margin:0;padding-right:36px;font-family:var(--display);font-size:clamp(22px,3vw,27px);line-height:1.15;color:var(--ink)}
+.auditpop p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.55}
+.auditpop form{display:grid;gap:10px;margin-top:4px}
+.auditpop label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--ink)}
+.auditpop input{font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);min-height:46px}
+.auditpop input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.auditpop input[aria-invalid="true"]{border-color:#B42318}
+.auditpop .ap-err{min-height:1em;color:#B42318;font-size:14px}
+.auditpop .ap-fine{font-size:12.5px;color:var(--ink-3)}
+.auditpop .ap-later{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;color:var(--ink-3);text-decoration:underline;cursor:pointer;justify-self:center}
+</style>
+<dialog class="auditpop" id="auditPop" aria-labelledby="apTitle">
+  <div class="ap-in">
+    <button type="button" class="ap-x" id="apClose" aria-label="Close">×</button>
+    <span class="label">Free website audit</span>
+    <h2 id="apTitle">See your website scored out of 100, and a prototype of the fix.</h2>
+    <p>We name the one place your site loses buyers and build a clickable prototype in your own brand. Free, and the link is private.</p>
+    <form id="apForm" novalidate>
+      <label>First name<input name="first_name" autocomplete="given-name" required autofocus></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Your website<input name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required></label>
+      <p class="ap-err" id="apErr" role="alert"></p>
+      <button class="btn cta" type="submit">Audit my website <span class="ar">→</span></button>
+      <p class="ap-fine">By submitting, you agree Automate2Scale may email you about your audit and related services. Unsubscribe any time. <a href="#privacy">Privacy Policy</a></p>
+    </form>
+    <button type="button" class="ap-later" id="apLater">No thanks</button>
+  </div>
+</dialog>
+<script>
+(function(){
+  /* Switch: set to true to turn the pop-up on for visitors. */
+  var AUDIT_POPUP_ON=false;
+  var WEBHOOK='https://services.leadconnectorhq.com/hooks/3UbxqX8zLDM4QvDExPHM/webhook-trigger/9a660f51-3d51-480b-b6b0-2d786ef326e7';
+  var KEY='a2sAuditPop', DAYS=14, DELAY=40000, SCROLL=0.6;
+  var SKIP=['audit','blueprint','review','session','scorecard','privacy'];
+  var dlg=document.getElementById('auditPop'); if(!dlg||!dlg.showModal) return;
+  var preview=/[?&]auditpop=1/.test(location.search);
+  if(!AUDIT_POPUP_ON&&!preview) return;
+  function get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function put(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  var st=get();
+  if(!preview&&(st.done||(st.seen&&Date.now()-st.seen<DAYS*864e5))) return;
+  function page(){return (location.hash||'#home').slice(1).split(/[?&]/)[0]||'home'}
+  var shown=false;
+  function open(){
+    if(shown||dlg.open) return;
+    var p=page(); if(!preview&&SKIP.some(function(k){return p.indexOf(k)===0})) return;
+    if(document.querySelector('dialog[open]')) return;
+    shown=true; st.seen=Date.now(); put(st); dlg.showModal();
+    try{window.dataLayer&&window.dataLayer.push({event:'website_audit_popup_open'})}catch(e){}
+  }
+  function close(){dlg.close()}
+  document.getElementById('apClose').addEventListener('click',close);
+  document.getElementById('apLater').addEventListener('click',close);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
+  if(preview){setTimeout(open,600)}else{
+    setTimeout(open,DELAY);
+    window.addEventListener('scroll',function(){var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>=SCROLL)open()},{passive:true});
+    document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)open()});
+  }
+  var f=document.getElementById('apForm'), err=document.getElementById('apErr');
+  f.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')==='true')e.target.setAttribute('aria-invalid','false')});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});var bad=null;
+    [['first_name',!d.first_name],['email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)],['website',!/^(https?:\/\/)?[^\s.\/]+\.[^\s]{2,}$/i.test(d.website)]].forEach(function(x){var el=f.elements[x[0]];el.setAttribute('aria-invalid',x[1]);if(x[1]&&!bad)bad=el});
+    if(bad){err.textContent=bad.name==='email'?'Enter a valid email.':bad.name==='website'?'Enter your website address, like yourcompany.com.':'Enter your first name.';bad.focus();return}
+    err.textContent='';
+    var site=d.website.replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/+$/,'');
+    var p=new URLSearchParams({first_name:d.first_name,full_name:d.first_name,email:d.email,website:d.website,website_domain:site,opportunity_name:'Website Audit - '+site,source:'Website Audit Pop-up',form:'popup',page_url:location.href,submitted_at:new Date().toISOString()});
+    try{fetch(WEBHOOK,{method:'POST',mode:'no-cors',body:p,keepalive:true}).catch(function(){})}catch(x){}
+    try{window.dataLayer&&window.dataLayer.push({event:'website_audit_request',form:'popup'})}catch(x){}
+    st.done=Date.now();put(st);
+    var box=document.createElement('div');box.setAttribute('tabindex','-1');box.style.display='grid';box.style.gap='12px';
+    var h=document.createElement('h2');h.textContent='Thanks, '+d.first_name+'. Your audit is in the queue.';
+    var q=document.createElement('p');q.textContent='We\u2019ll review '+site+' and email '+d.email+' when your private link is ready.';
+    var b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Back to the site';b.addEventListener('click',close);
+    box.appendChild(h);box.appendChild(q);box.appendChild(b);f.replaceWith(box);document.getElementById('apLater').remove();box.focus();
+  });
+})();
+</script>
+
 <dialog class="bookdlg" id="bookDlg" aria-labelledby="bookTitle">
   <div class="bk-head"><div><span class="label">A³ Strategy Session™ · Complimentary</span><h2 class="h3" id="bookTitle">Pick a time that works for you.</h2></div><button type="button" class="bk-x" id="bookClose" aria-label="Close">×</button></div>
   <div class="bk-body">
@@ -3030,7 +3118,8 @@ d.appendChild(h);d.appendChild(q);d.appendChild(a);f.replaceWith(d);d.focus()})}
     [['first_name',!d.first_name],['email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)],['website',!/^(https?:\/\/)?[^\s.\/]+\.[^\s]{2,}$/i.test(d.website)]].forEach(function(x){var el=f.elements[x[0]];el.setAttribute('aria-invalid',x[1]);if(x[1]&&!bad)bad=el});
     if(bad){err.textContent=bad.name==='email'?'Enter a valid email.':bad.name==='website'?'Enter your website address, like yourcompany.com.':'Enter your first name.';bad.focus();return}
     err.textContent='';
-    var p=new URLSearchParams({first_name:d.first_name,full_name:d.first_name,email:d.email,website:d.website,source:'Free Website Audit + Prototype',page_url:location.href,submitted_at:new Date().toISOString()});
+    var site=d.website.replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/+$/,'');
+    var p=new URLSearchParams({first_name:d.first_name,full_name:d.first_name,email:d.email,website:d.website,website_domain:site,opportunity_name:'Website Audit - '+site,source:'Free Website Audit + Prototype',form:'landing_page',page_url:location.href,submitted_at:new Date().toISOString()});
     try{fetch(WEBHOOK,{method:'POST',mode:'no-cors',body:p,keepalive:true}).catch(function(){})}catch(x){}
     try{if(window.dataLayer)window.dataLayer.push({event:'website_audit_request',form:'landing_page'})}catch(x){}
     var done=document.createElement('div');done.className='wa-done';done.setAttribute('tabindex','-1');
