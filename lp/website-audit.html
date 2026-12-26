@@ -189,6 +189,8 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
       <label>First name<input name="first_name" autocomplete="given-name" required></label>
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
       <label>Your website<input name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required></label>
+      <label><span>Mobile <span style="font-weight:400;color:var(--muted)">(optional, if you'd like your report by text)</span></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(817) 555-0123"></label>
+      <label class="wa-check" style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;color:var(--muted)"><input type="checkbox" name="sms_consent" value="yes" style="width:18px;height:18px;margin-top:2px;flex:none"><span>Yes, text me my audit and a few follow-ups from Automate2Scale. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
       <p class="wa-err" id="waLpErr" role="alert"></p>
       <button class="wa-btn" type="submit">Audit my website &rarr;</button>
       <p class="wa-reassure">Free. No logins needed. Your audit link is private.</p>
@@ -268,6 +270,7 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
 <script>
 (function(){
   var WEBHOOK='https://services.leadconnectorhq.com/hooks/3UbxqX8zLDM4QvDExPHM/webhook-trigger/9a660f51-3d51-480b-b6b0-2d786ef326e7';
+  var WEBHOOK_OPP='https://services.leadconnectorhq.com/hooks/3UbxqX8zLDM4QvDExPHM/webhook-trigger/d94c1e6f-1209-4599-a659-fb07e3f6e021'; /* Website Audit Request → Opportunity workflow */
   var BOOK='https://automate2scale.io/#session';
   var f=document.getElementById('waLpForm');if(!f)return;
   var err=document.getElementById('waLpErr');
@@ -275,11 +278,13 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
   f.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')==='true')e.target.setAttribute('aria-invalid','false')});
   f.addEventListener('submit',function(e){
     e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});var bad=null;
-    [['first_name',!d.first_name],['email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)],['website',!/^(https?:\/\/)?[^\s.\/]+\.[^\s]{2,}$/i.test(d.website)]].forEach(function(x){var el=f.elements[x[0]];el.setAttribute('aria-invalid',x[1]);if(x[1]&&!bad)bad=el});
-    if(bad){err.textContent=bad.name==='email'?'Enter a valid email.':bad.name==='website'?'Enter your website address, like yourcompany.com.':'Enter your first name.';bad.focus();return}
+    [['first_name',!d.first_name],['email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)],['website',!/^(https?:\/\/)?[^\s.\/]+\.[^\s]{2,}$/i.test(d.website)],['phone',!!d.phone&&(d.phone.replace(/\D/g,'').length<10||d.phone.replace(/\D/g,'').length>15)],['sms_consent',!!d.phone&&d.sms_consent!=='yes']].forEach(function(x){var el=f.elements[x[0]];if(!el)return;el.setAttribute('aria-invalid',x[1]);if(x[1]&&!bad)bad=el});
+    if(bad){err.textContent=bad.name==='email'?'Enter a valid email.':bad.name==='website'?'Enter your website address, like yourcompany.com.':bad.name==='phone'?'Enter a full mobile number, or leave it blank.':bad.name==='sms_consent'?'Tick the box so we can text your report, or clear the mobile number.':'Enter your first name.';bad.focus();return}
     err.textContent='';
-    var p=new URLSearchParams({first_name:d.first_name,full_name:d.first_name,email:d.email,website:d.website,source:'Free Website Audit + Prototype - Landing Page',page_url:location.href,submitted_at:new Date().toISOString()});
+    var site=d.website.replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/+$/,'');
+    var p=new URLSearchParams({first_name:d.first_name,full_name:d.first_name,email:d.email,website:d.website,website_domain:site,opportunity_name:'Website Audit - '+site,source:'Free Website Audit + Prototype - Landing Page',form:'landing_page_standalone',phone:d.phone||'',sms_consent:(d.phone&&d.sms_consent==='yes')?'yes':'no',page_url:location.href,submitted_at:new Date().toISOString()});
     try{fetch(WEBHOOK,{method:'POST',mode:'no-cors',body:p,keepalive:true}).catch(function(){})}catch(x){}
+    try{fetch(WEBHOOK_OPP,{method:'POST',mode:'no-cors',body:new URLSearchParams(p),keepalive:true}).catch(function(){})}catch(x){}
     try{if(window.dataLayer)window.dataLayer.push({event:'website_audit_request',form:'landing_page'})}catch(x){}
     var done=document.createElement('div');done.className='wa-done';done.setAttribute('tabindex','-1');
     var h=document.createElement('h2');h.textContent='Thanks, '+d.first_name+'. Your audit is in the queue.';
