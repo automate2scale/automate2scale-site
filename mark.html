@@ -568,8 +568,8 @@ footer .vals{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-ru
 </style>
 <!-- ZoomInfo WebSights tag (loads https://js.zi-scripts.com/zi-tag.js) -->
 <script>
-/* ZoomInfo WebSights. Guarded so it loads once: the head copy runs when the page is opened directly, the body copy runs on automate2scale.io (the HighLevel loader keeps only body scripts). */
-if(!window.__a2sZiTag){window.__a2sZiTag=true;
+/* ZoomInfo WebSights. Loads once: skipped if the tag is already on the page (HighLevel's site tracking code adds it on automate2scale.io); otherwise the head copy runs when the page is opened directly, the body copy through a HighLevel loader. */
+if(!window.__a2sZiTag&&!window.ZIProjectKey&&!document.querySelector('script[src*="zi-tag.js"]')){window.__a2sZiTag=true;
 window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_hTY7VG++){var _MQlB=_Uof[_hTY7VG].charCodeAt();_MQlB-=_Tj;_Tj>9;_RRhVb==_RRhVb;_MQlB+=61;_MQlB!=_hTY7VG;_MQlB%=94;_MQlB+=33;_RRhVb+=String.fromCharCode(_MQlB)}return _RRhVb})(atob('bFtiJiN8d3UoXXct'), 18)] = '770a7d0bc41745985552';     var zi = document.createElement('script');     (zi.type = 'text/javascript'),     (zi.async = true),     (zi.src = (function(_9sm,_EB){var _2l1qK='';for(var _48zD0C=0;_48zD0C<_9sm.length;_48zD0C++){var _UYGW=_9sm[_48zD0C].charCodeAt();_UYGW-=_EB;_EB>5;_UYGW+=61;_UYGW%=94;_UYGW+=33;_UYGW!=_48zD0C;_2l1qK==_2l1qK;_2l1qK+=String.fromCharCode(_UYGW)}return _2l1qK})(atob('cHx8eHtCNzdyezYkcTV7a3pxeHx7Nmt3dTckcTV8aW82cns='), 8)),     document.readyState === 'complete'?document.body.appendChild(zi):     window.addEventListener('load', function(){         document.body.appendChild(zi)     });
 }
 </script>
@@ -577,8 +577,8 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
 <body>
 <!-- ZoomInfo WebSights tag: body copy for the HighLevel loader -->
 <script>
-/* ZoomInfo WebSights. Guarded so it loads once: the head copy runs when the page is opened directly, the body copy runs on automate2scale.io (the HighLevel loader keeps only body scripts). */
-if(!window.__a2sZiTag){window.__a2sZiTag=true;
+/* ZoomInfo WebSights. Loads once: skipped if the tag is already on the page (HighLevel's site tracking code adds it on automate2scale.io); otherwise the head copy runs when the page is opened directly, the body copy through a HighLevel loader. */
+if(!window.__a2sZiTag&&!window.ZIProjectKey&&!document.querySelector('script[src*="zi-tag.js"]')){window.__a2sZiTag=true;
 window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_hTY7VG++){var _MQlB=_Uof[_hTY7VG].charCodeAt();_MQlB-=_Tj;_Tj>9;_RRhVb==_RRhVb;_MQlB+=61;_MQlB!=_hTY7VG;_MQlB%=94;_MQlB+=33;_RRhVb+=String.fromCharCode(_MQlB)}return _RRhVb})(atob('bFtiJiN8d3UoXXct'), 18)] = '770a7d0bc41745985552';     var zi = document.createElement('script');     (zi.type = 'text/javascript'),     (zi.async = true),     (zi.src = (function(_9sm,_EB){var _2l1qK='';for(var _48zD0C=0;_48zD0C<_9sm.length;_48zD0C++){var _UYGW=_9sm[_48zD0C].charCodeAt();_UYGW-=_EB;_EB>5;_UYGW+=61;_UYGW%=94;_UYGW+=33;_UYGW!=_48zD0C;_2l1qK==_2l1qK;_2l1qK+=String.fromCharCode(_UYGW)}return _2l1qK})(atob('cHx8eHtCNzdyezYkcTV7a3pxeHx7Nmt3dTckcTV8aW82cns='), 8)),     document.readyState === 'complete'?document.body.appendChild(zi):     window.addEventListener('load', function(){         document.body.appendChild(zi)     });
 }
 </script>
