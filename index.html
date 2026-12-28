@@ -2906,8 +2906,8 @@ function calc(){
   const weak=Object.keys(C).filter(k=>comp[k]<80).sort((x,y)=>comp[x]-comp[y]);
   const band=total>=80?"Strong":total>=60?"Solid foundation":total>=40?"Stretched":"Founder-dependent";
   let rec;if(total<50)rec=["A³ Strategy Session™","Several foundational components are below where they need to be. Start by confirming which one is costing you the most.","Complimentary"];
-  else if(total<75)rec=["A³ Free Build Blueprint™","The foundation is partly in place. The highest-leverage move is a written plan for how the business should run and what to build first.","Free · $1,500 value"];
-  else rec=["A³ 90-Day AI Operating System Sprints™","You are further along than most. Install the full operating and revenue system with your team and lock in the gains.","$7,500 or 3 × $2,800, then $997/mo"];
+  else if(total<75)rec=["A³ Free Build Blueprint™","The foundation is partly in place. The highest-leverage move is a written plan for how the business should run and what to build first.","Free"];
+  else rec=["A³ 90-Day AI Operating System Sprints™","You are further along than most. Install the full operating and revenue system with your team and lock in the gains.","90-day install · scoped on your Strategy Session"];
   return {comp,total,weak,band,rec};
 }
 function reportUrl(){const d=new Date();return 'https://automate2scale.io/#report-'+a.join('')+'-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
@@ -3220,9 +3220,9 @@ function results(){
   const ps=ans.map(score),ov=Math.round(ps.reduce((a,b)=>a+b)/3);
   const lo=ps.indexOf(Math.min(...ps)),names=["Align","Automate","Accelerate"];
   let rec;if(ov<45)rec=["A³ Strategy Session™","Your score points to a foundational constraint. Start by confirming it and putting a cost on it.","Complimentary","#session"];
-  else if(ov<70)rec=["A³ Free Build Blueprint™","You have pieces in place. The highest-leverage move is a written plan for how the business should run and what to build first.","Free · $1,500 value","#blueprint"];
-  else rec=["A³ 90-Day AI Operating System Sprints™","You are further along than most. You are ready to install the full system with your team.","$7,500 or 3 × $2,800, then $997/mo","#stage-03"];
-  if(lo===1&&ps[1]<40&&ov>=45)rec=["A³ Automate™ CRM Track","Your revenue engine is the clear gap. Get the CRM working now while you plan the rest.","From $297/month","#crm"];
+  else if(ov<70)rec=["A³ Free Build Blueprint™","You have pieces in place. The highest-leverage move is a written plan for how the business should run and what to build first.","Free","#blueprint"];
+  else rec=["A³ 90-Day AI Operating System Sprints™","You are further along than most. You are ready to install the full system with your team.","90-day install · scoped on your Strategy Session","#stage-03"];
+  if(lo===1&&ps[1]<40&&ov>=45)rec=["A³ Automate™ CRM Track","Your revenue engine is the clear gap. Get the CRM working now while you plan the rest.","Monthly plan · scoped on your Strategy Session","#crm"];
   return {ps,ov,lo,names,rec};
 }
 function renderC(){
