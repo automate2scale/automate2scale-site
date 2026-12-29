@@ -87,6 +87,8 @@ textarea{width:100%;min-height:120px;font:13px ui-monospace,Menlo,Consolas,monos
       <label>Title<input type="text" id="title" autocomplete="organization-title"></label>
       <label>Company<input type="text" id="company" autocomplete="organization"></label>
     </div>
+    <label>Credentials (optional)<input type="text" id="creds"></label>
+    <p class="hint">Shown as a small line under your contact details. Separate items with a vertical bar ( | ).</p>
   </fieldset>
   <fieldset>
     <legend>Contact</legend>
@@ -185,7 +187,7 @@ textarea{width:100%;min-height:120px;font:13px ui-monospace,Menlo,Consolas,monos
 
 <script>
 {
-const SAMPLE={name:"Mark Cupp",title:"Founder & CEO",company:"Automate 2 Scale",phone:"817-527-1980",mobile:"682-414-7778",email:"mark@automate2scale.io",website:"automate2scale.io",photo:"",showSign:true,signoff:"To Your Success!",b1t:"Book A 20 Min Call",b1u:"https://automate2scale.io/mark#mark",b2t:"Get Your Free Build",b2u:"https://automate2scale.io/#blueprint",pf:"inter",sf:"inter",pc:"#005B8E",sc:"#2F7A00"};
+const SAMPLE={name:"Mark Cupp",title:"Founder & CEO",company:"Automate 2 Scale",phone:"817-527-1980",mobile:"682-414-7778",email:"mark@automate2scale.io",website:"automate2scale.io",photo:"",showSign:true,signoff:"To Your Success!",b1t:"Book A 20 Min Call",b1u:"https://automate2scale.io/mark#mark",b2t:"Get Your Free Build",b2u:"https://automate2scale.io/#blueprint",creds:"Certified EOS Integrator | Certified HighLevel Admin | Certified AI-Assisted CMO",pf:"inter",sf:"inter",pc:"#005B8E",sc:"#2F7A00"};
 const FONTS=[["inter","Inter / Arial (default)","Inter,Arial,Helvetica,sans-serif"],["arial","Arial","Arial,Helvetica,sans-serif"],["helvetica","Helvetica","Helvetica,Arial,sans-serif"],["verdana","Verdana","Verdana,Geneva,sans-serif"],["tahoma","Tahoma","Tahoma,Verdana,sans-serif"],["trebuchet","Trebuchet MS","'Trebuchet MS',Helvetica,sans-serif"],["georgia","Georgia","Georgia,'Times New Roman',serif"],["times","Times New Roman","'Times New Roman',Times,serif"],["garamond","Garamond","Garamond,Georgia,serif"],["palatino","Palatino","'Palatino Linotype',Palatino,Georgia,serif"],["courier","Courier New","'Courier New',Courier,monospace"]];
 const STYLE_KEYS=["pf","sf","pc","sc"];
 const KEY="a2s-sig-v1";
@@ -237,6 +239,7 @@ function build(photoSrc){
   `<td valign="middle" style="vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">`+
   (s.name?`<tr><td style="${F}font-size:18px;line-height:24px;font-weight:bold;color:#2D2E30;white-space:nowrap;">${esc(s.name)}</td></tr>`:"")+
   titleRow+lines+`</table></td></tr></table></td></tr>`+
+  (s.creds?`<tr><td style="padding:12px 0 0 0;${F2}font-size:12px;line-height:17px;color:#666666;">${s.creds.split("|").map(x=>esc(x.trim())).filter(Boolean).join(`&nbsp;&nbsp;<span style="color:${BLUE};">|</span>&nbsp;&nbsp;`)}</td></tr>`:"")+
   (btns?`<tr><td style="padding:14px 0 0 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>${btns}</tr></table></td></tr>`:"")+
   `</table>`;
 }
@@ -256,7 +259,7 @@ function flash(m){$("st").textContent=m;clearTimeout(flash.t);flash.t=setTimeout
 
 async function copyRich(){
   const html=build(url(state.photo));
-  const text=[state.signoff&&state.showSign?state.signoff:"",state.name,[state.title,state.company].filter(Boolean).join(", "),state.phone,state.mobile,state.email,state.website].filter(Boolean).join("\n");
+  const text=[state.signoff&&state.showSign?state.signoff:"",state.name,[state.title,state.company].filter(Boolean).join(", "),state.phone,state.mobile,state.email,state.website,state.creds].filter(Boolean).join("\n");
   try{
     if(!window.ClipboardItem)throw 0;
     await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);
