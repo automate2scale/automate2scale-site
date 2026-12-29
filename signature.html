@@ -31,8 +31,11 @@ legend{font-weight:700;font-size:15px;color:var(--navy);margin-bottom:10px;paddi
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
 label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:10px}
-input[type=text],input[type=url],input[type=email],input[type=tel]{display:block;width:100%;margin-top:4px;font:16px Inter,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);min-height:44px}
+select,input[type=text],input[type=url],input[type=email],input[type=tel]{display:block;width:100%;margin-top:4px;font:16px Inter,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);min-height:44px}
 input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.color{display:flex;gap:8px;margin-top:4px}.color input[type=text]{margin-top:0;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase}
+.color input[type=color]{flex:none;width:52px;height:44px;padding:3px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);cursor:pointer}
+#resetStyle{margin-top:4px}
 .check{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink);min-height:32px}
 .check input{width:18px;height:18px;accent-color:var(--blue)}
 .hint{font-size:13px;color:var(--ink3);font-weight:400;margin:-4px 0 10px}
@@ -104,18 +107,32 @@ textarea{width:100%;min-height:120px;font:13px ui-monospace,Menlo,Consolas,monos
     <div id="roundOut"><img id="roundImg" alt="Round photo"><span class="hint" style="margin:0">Right-click the circle and choose “Save image as”, or <a href="#" id="dl">download it</a>. Then upload that file and paste its link above. A round PNG stays round in Outlook too.</span></div>
   </fieldset>
   <fieldset>
+    <legend>Fonts and colors</legend>
+    <div class="row">
+      <label>Primary font<select id="pf"></select></label>
+      <label>Secondary font<select id="sf"></select></label>
+    </div>
+    <p class="hint">The primary font is used for your name and company. The secondary font is used for your title, contact lines and buttons.</p>
+    <div class="row">
+      <label>Primary color<span class="color"><input type="color" id="pcPick" aria-label="Pick primary color"><input type="text" id="pc" maxlength="7" spellcheck="false"></span></label>
+      <label>Secondary color<span class="color"><input type="color" id="scPick" aria-label="Pick secondary color"><input type="text" id="sc" maxlength="7" spellcheck="false"></span></label>
+    </div>
+    <p class="hint">The primary color is used for the company name, the contact icons and the first button. The secondary color is used for the second button. Button text switches to dark automatically on light colors.</p>
+    <button type="button" id="resetStyle">Reset fonts and colors</button>
+  </fieldset>
+  <fieldset>
     <legend>Sign-off and buttons</legend>
     <label class="check"><input type="checkbox" id="showSign"> Show sign-off line</label>
     <label>Sign-off<input type="text" id="signoff"></label>
     <div class="row">
-      <label>Blue button text<input type="text" id="b1t"></label>
-      <label>Blue button link<input type="url" id="b1u"></label>
+      <label>Primary button text<input type="text" id="b1t"></label>
+      <label>Primary button link<input type="url" id="b1u"></label>
     </div>
     <div class="row">
-      <label>Green button text<input type="text" id="b2t"></label>
-      <label>Green button link<input type="url" id="b2u"></label>
+      <label>Secondary button text<input type="text" id="b2t"></label>
+      <label>Secondary button link<input type="url" id="b2u"></label>
     </div>
-    <p class="hint">Use your own booking link for the blue button if you have one. Clear a button's text to hide it.</p>
+    <p class="hint">Use your own booking link for the primary button if you have one. Clear a button's text to hide it.</p>
   </fieldset>
   <button type="button" id="reset">Reset to sample</button>
 </form>
@@ -168,7 +185,9 @@ textarea{width:100%;min-height:120px;font:13px ui-monospace,Menlo,Consolas,monos
 
 <script>
 {
-const SAMPLE={name:"Mark Cupp",title:"Founder & CEO",company:"Automate 2 Scale",phone:"817-527-1980",mobile:"682-414-7778",email:"mark@automate2scale.io",website:"automate2scale.io",photo:"",showSign:true,signoff:"To Your Success!",b1t:"Book A 20 Min Call",b1u:"https://automate2scale.io/mark#mark",b2t:"Get Your Free Build",b2u:"https://automate2scale.io/#blueprint"};
+const SAMPLE={name:"Mark Cupp",title:"Founder & CEO",company:"Automate 2 Scale",phone:"817-527-1980",mobile:"682-414-7778",email:"mark@automate2scale.io",website:"automate2scale.io",photo:"",showSign:true,signoff:"To Your Success!",b1t:"Book A 20 Min Call",b1u:"https://automate2scale.io/mark#mark",b2t:"Get Your Free Build",b2u:"https://automate2scale.io/#blueprint",pf:"inter",sf:"inter",pc:"#005B8E",sc:"#2F7A00"};
+const FONTS=[["inter","Inter / Arial (default)","Inter,Arial,Helvetica,sans-serif"],["arial","Arial","Arial,Helvetica,sans-serif"],["helvetica","Helvetica","Helvetica,Arial,sans-serif"],["verdana","Verdana","Verdana,Geneva,sans-serif"],["tahoma","Tahoma","Tahoma,Verdana,sans-serif"],["trebuchet","Trebuchet MS","'Trebuchet MS',Helvetica,sans-serif"],["georgia","Georgia","Georgia,'Times New Roman',serif"],["times","Times New Roman","'Times New Roman',Times,serif"],["garamond","Garamond","Garamond,Georgia,serif"],["palatino","Palatino","'Palatino Linotype',Palatino,Georgia,serif"],["courier","Courier New","'Courier New',Courier,monospace"]];
+const STYLE_KEYS=["pf","sf","pc","sc"];
 const KEY="a2s-sig-v1";
 const ids=Object.keys(SAMPLE);
 const $=id=>document.getElementById(id);
@@ -182,31 +201,34 @@ function read(){for(const k of ids){const el=$(k);state[k]=el.type==="checkbox"?
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const url=u=>{u=(u||"").trim();if(!u)return"";if(/^(https?:|mailto:|tel:)/i.test(u))return u;return"https://"+u.replace(/^\/+/,"")};
 const tel=p=>{const d=p.replace(/[^\d+]/g,"");if(!d)return"";return"tel:"+(d.startsWith("+")?d:(d.length===10?"+1"+d:d))};
-const F="font-family:Inter,Arial,Helvetica,sans-serif;";
-const BLUE="#005B8E",GREEN="#2F7A00";
+const hex=(v,d)=>{v=(v||"").trim();if(!v.startsWith("#"))v="#"+v;if(/^#[0-9a-f]{3}$/i.test(v))v="#"+[...v.slice(1)].map(c=>c+c).join("");return /^#[0-9a-f]{6}$/i.test(v)?v.toUpperCase():d};
+const fontStack=k=>(FONTS.find(f=>f[0]===k)||FONTS[0])[2].replace(/'/g,"&#39;");
+const onColor=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);const L=.2126*c[0]+.7152*c[1]+.0722*c[2];return (1.05/(L+.05))>=((L+.05)/.05)?"#FFFFFF":"#131C24"};
+let F,F2,BLUE,GREEN;
+function theme(){F=`font-family:${fontStack(state.pf)};`;F2=`font-family:${fontStack(state.sf)};`;BLUE=hex(state.pc,SAMPLE.pc);GREEN=hex(state.sc,SAMPLE.sc)}
 
 function line(letter,label,text,href){
   if(!text)return"";
   const t=esc(text);
   const inner=href?`<a href="${esc(href)}" target="_blank" style="color:#333333;text-decoration:none;">${t}</a>`:t;
   return `<tr><td style="padding:0 0 6px 0;vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>`+
-  `<td width="20" height="20" align="center" valign="middle" bgcolor="${BLUE}" title="${label}" style="width:20px;height:20px;background-color:${BLUE};border-radius:10px;color:#FFFFFF;${F}font-size:11px;font-weight:bold;line-height:20px;text-align:center;mso-line-height-rule:exactly;">${letter}</td>`+
+  `<td width="20" height="20" align="center" valign="middle" bgcolor="${BLUE}" title="${label}" style="width:20px;height:20px;background-color:${BLUE};border-radius:10px;color:${onColor(BLUE)};${F2}font-size:11px;font-weight:bold;line-height:20px;text-align:center;mso-line-height-rule:exactly;">${letter}</td>`+
   `<td width="8" style="width:8px;font-size:0;line-height:0;">&nbsp;</td>`+
-  `<td valign="middle" style="${F}font-size:14px;line-height:18px;color:#333333;white-space:nowrap;">${inner}</td></tr></table></td></tr>`;
+  `<td valign="middle" style="${F2}font-size:14px;line-height:18px;color:#333333;white-space:nowrap;">${inner}</td></tr></table></td></tr>`;
 }
 function button(text,href,color){
   if(!text||!href)return"";
   return `<td style="padding:0 10px 0 0;vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;"><tr>`+
   `<td align="center" valign="middle" bgcolor="${color}" style="background-color:${color};border-radius:4px;padding:9px 16px;mso-padding-alt:9px 16px;">`+
-  `<a href="${esc(href)}" target="_blank" style="color:#FFFFFF;${F}font-size:14px;font-weight:bold;line-height:16px;text-decoration:none;display:inline-block;white-space:nowrap;">${esc(text)}&nbsp;&#8250;</a></td></tr></table></td>`;
+  `<a href="${esc(href)}" target="_blank" style="color:${onColor(color)};${F2}font-size:14px;font-weight:bold;line-height:16px;text-decoration:none;display:inline-block;white-space:nowrap;">${esc(text)}&nbsp;&#8250;</a></td></tr></table></td>`;
 }
 function build(photoSrc){
-  const s=state;
+  const s=state;theme();
   const site=url(s.website);
   const siteText=s.website.replace(/^https?:\/\//i,"").replace(/\/$/,"");
   const photoLink=site||"https://automate2scale.io/";
   const lines=line("P","Phone",s.phone,tel(s.phone))+line("M","Mobile",s.mobile,tel(s.mobile))+line("E","Email",s.email,s.email?"mailto:"+s.email:"")+line("W","Website",siteText,site);
-  const titleRow=(s.title||s.company)?`<tr><td style="padding:2px 0 8px 0;${F}font-size:16px;line-height:22px;color:#333333;">${esc(s.title)}${s.title&&s.company?", ":""}${s.company?`<span style="color:${BLUE};font-weight:bold;">${esc(s.company)}</span>`:""}</td></tr>`:"";
+  const titleRow=(s.title||s.company)?`<tr><td style="padding:2px 0 8px 0;${F2}font-size:16px;line-height:22px;color:#333333;">${esc(s.title)}${s.title&&s.company?", ":""}${s.company?`<span style="color:${BLUE};${F}font-weight:bold;">${esc(s.company)}</span>`:""}</td></tr>`:"";
   const photo=photoSrc?`<td width="132" valign="middle" style="width:132px;padding:0 18px 0 0;vertical-align:middle;"><a href="${esc(photoLink)}" target="_blank"><img src="${esc(photoSrc)}" alt="${esc(s.name||"Photo")}" width="120" height="120" style="display:block;width:120px;height:120px;border-radius:60px;border:0;object-fit:cover;"></a></td>`:"";
   const btns=button(s.b1t,url(s.b1u),BLUE)+button(s.b2t,url(s.b2u),GREEN);
   return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;max-width:520px;">`+
@@ -271,7 +293,15 @@ function makeRound(file){
   img.src=URL.createObjectURL(file);
 }
 
-fill();render();
+for(const id of ["pf","sf"])$(id).innerHTML=FONTS.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join("");
+function syncPicks(){for(const k of ["pc","sc"])$(k+"Pick").value=hex($(k).value,SAMPLE[k]).toLowerCase()}
+for(const k of ["pc","sc"]){
+  $(k+"Pick").addEventListener("input",e=>{$(k).value=e.target.value.toUpperCase();render()});
+  $(k).addEventListener("blur",()=>{$(k).value=hex($(k).value,SAMPLE[k]);syncPicks();render()});
+  $(k).addEventListener("input",syncPicks);
+}
+$("resetStyle").addEventListener("click",()=>{for(const k of STYLE_KEYS)$(k).value=SAMPLE[k];syncPicks();render()});
+fill();syncPicks();render();
 $("f").addEventListener("input",render);
 $("f").addEventListener("change",render);
 $("f").addEventListener("submit",e=>e.preventDefault());
@@ -280,7 +310,7 @@ $("dl").addEventListener("click",e=>{e.preventDefault();if(previewPhoto)download
 $("copy").addEventListener("click",copyRich);
 $("copyHtml").addEventListener("click",copyCode);
 $("dlHtm").addEventListener("click",dlHtm);
-$("reset").addEventListener("click",()=>{state={...SAMPLE};previewPhoto="";$("roundOut").style.display="none";$("upload").value="";fill();render()});
+$("reset").addEventListener("click",()=>{state={...SAMPLE};previewPhoto="";$("roundOut").style.display="none";$("upload").value="";fill();syncPicks();render()});
 }
 </script>
 </body>
