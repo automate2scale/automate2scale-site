@@ -156,6 +156,10 @@ html.a2s-vid-open,html.a2s-vid-open body{overflow:hidden}
 .dlr-stats b{font-family:var(--display);font-size:clamp(30px,3vw,40px);line-height:1;color:var(--blue)}
 .dlr-stats span{font-size:14.5px;color:var(--ink-2)}
 @media(max-width:860px){.dlr{grid-template-columns:minmax(0,1fr)}}
+.dlr-head{display:flex;align-items:center;gap:clamp(18px,3vw,32px);max-width:none}
+.dlr-head-t{display:grid;gap:16px;min-width:0}
+.dlr-by{flex:none;border-radius:50%}
+@media(max-width:560px){.dlr-head{flex-direction:column;align-items:flex-start}.dlr-head .f-photo{width:96px;height:96px}}
 .acc-stats{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:14px 36px}
 .acc-stats li{display:grid;gap:2px}
 .acc-stats b{font-family:var(--display);font-size:clamp(28px,2.6vw,36px);font-weight:800;font-stretch:76%;line-height:1;color:var(--blue)}
@@ -1377,10 +1381,8 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
     <nav class="nav" aria-label="Main">
       <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddSys">The system <span class="dd-car" aria-hidden="true">▾</span></button>
         <div class="dd-menu" id="ddSys"><a href="#align" data-nav="align"><b>Align</b><span>Leadership rhythm and accountability</span></a><a href="#crm" data-nav="crm"><b>Automate</b><span>The CRM and revenue engine</span></a><a href="#accelerate" data-nav="accelerate"><b>Accelerate</b><span>Your AI team</span></a></div></div>
-      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddFounders">For founders <span class="dd-car" aria-hidden="true">▾</span></button>
-        <div class="dd-menu" id="ddFounders"><a href="#journey" data-nav="journey"><b>The A³ Journey for founders</b><span>Every stage and price, from a free Blueprint to a running system</span></a></div></div>
-      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddAdvisors">For advisors <span class="dd-car" aria-hidden="true">▾</span></button>
-        <div class="dd-menu" id="ddAdvisors"><a href="#partners" data-nav="partners"><b>Certified A2S Advisor Program</b><span>Bring the operating system to the founders you advise</span></a><a href="#advisor-journey" data-nav="advisor-journey"><b>The A³ Journey for advisors</b><span>Your build: $3,750 or 3 × $1,400, plus $497/mo software &amp; support</span></a></div></div>
+      <a href="#journey" data-nav="journey">For founders</a>
+      <a href="#advisor-journey" data-nav="advisor-journey">For advisors</a>
       <a href="#about" data-nav="about">About</a>
     </nav>
     <div class="acts desk">
@@ -1392,7 +1394,7 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
   </div>
   <div class="drawer" id="drawer" hidden>
     <div class="wrap">
-      <a href="#home">Home</a><span class="drawer-h">The system</span><a class="sub" href="#align">Align</a><a class="sub" href="#crm">Automate</a><a class="sub" href="#accelerate">Accelerate</a><span class="drawer-h">For founders</span><a class="sub" href="#journey">The A³ Journey for founders</a><span class="drawer-h">For advisors</span><a class="sub" href="#partners">Certified A2S Advisor Program</a><a class="sub" href="#advisor-journey">The A³ Journey for advisors</a><a href="#about">About</a>
+      <a href="#home">Home</a><span class="drawer-h">The system</span><a class="sub" href="#align">Align</a><a class="sub" href="#crm">Automate</a><a class="sub" href="#accelerate">Accelerate</a><a href="#journey">For founders</a><a href="#advisor-journey">For advisors</a><a href="#about">About</a>
       <div class="acts"><a class="btn cta" href="#blueprint">Free Build Blueprint <span class="ar">→</span></a><a class="btn outline" href="#session">Book a Strategy Session</a><a class="drawer-sub" href="#scorecard">Take the Readiness Score →</a><a class="drawer-sub" href="tel:+18175271980">Call 817-527-1980</a><a class="drawer-sub" href="https://app.automate2scale.io/" target="_blank" rel="noopener">Client login (existing clients) →</a></div>
     </div>
   </div>
@@ -1442,9 +1444,12 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
 
   <section class="sec bg-mist dlr-sec" id="proof">
     <div class="wrap">
-      <div class="head">
-        <span class="label">Client result · DBL Design · Verified Google review</span>
-        <h2 class="h2">“Every call, lead, and follow-up used to run through me.”</h2>
+      <div class="head dlr-head">
+        <a class="dlr-by" href="#about" aria-label="Meet Mark Cupp, founder of Automate2Scale"><figure class="f-photo"><span aria-hidden="true">MC</span><img src="https://raw.githubusercontent.com/automate2scale/automate2scale-site/main/img/mark-cupp.jpg" alt="Mark Cupp, founder of Automate2Scale" width="132" height="132" loading="lazy" onerror="this.remove()"></figure></a>
+        <div class="dlr-head-t">
+          <span class="label">Client result · DBL Design · Verified Google review</span>
+          <h2 class="h2">“Every call, lead, and follow-up used to run through me.”</h2>
+        </div>
       </div>
       <div class="dlr">
         <figure class="dlr-q">
@@ -1458,23 +1463,6 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
           <li><b>~21 hrs</b><span>of the owner's time back in a single week</span></li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="sec tight founder-sec" aria-label="Who leads the work">
-    <div class="wrap founder">
-      <figure class="f-photo"><span aria-hidden="true">MC</span><img src="https://raw.githubusercontent.com/automate2scale/automate2scale-site/main/img/mark-cupp.jpg" alt="Mark Cupp, founder of Automate2Scale" width="132" height="132" loading="lazy" onerror="this.remove()"></figure>
-      <div class="f-copy">
-        <span class="label">Who leads the work</span>
-        <h2 class="h3">Mark Cupp, founder of Automate2Scale</h2>
-        <p>25+ years running sales and operations. Fractional Chief Growth Officer to founder-led companies since 2018. Based in Fort Worth, Texas.</p>
-        <div class="f-links"><a class="sublink" href="#about">Meet Mark →</a><a class="sublink" href="tel:+18175271980">Call 817-527-1980</a></div>
-      </div>
-      <ul class="f-stats">
-        <li><b>~21 hrs</b><span>of the owner's week back at DBL Design, within three weeks of install</span></li>
-        <li><b>16</b><span>appointments a week booked without the owner, plus 52 calls routed away from him</span></li>
-        <li><b>$100M</b><span>division taken from worst to first in 180 days. Same playbook, sized for $1M–$20M companies</span></li>
-      </ul>
     </div>
   </section>
 
