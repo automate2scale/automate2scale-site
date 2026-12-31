@@ -1349,7 +1349,7 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
      Runs before am.js so the click is recorded against the right affiliate. -->
 <script>
 (function(){try{
-  var P=['home','journey','align','crm','accelerate','scorecard','session','about','privacy','mark','inbox','audit','blueprint','review','partners','advisor'];
+  var P=['home','journey','align','crm','accelerate','scorecard','session','about','privacy','mark','inbox','audit','blueprint','review','partners','advisor','advisor-journey'];
   var q=new URLSearchParams(location.search),h=location.hash.slice(1),id=q.get('am_id'),page=null;
   var m=h.match(/^([a-z-]+)\?(.*)$/);
   if(m){var hq=new URLSearchParams(m[2]);if(hq.get('am_id')){id=hq.get('am_id');page=m[1];hq.forEach(function(v,k){if(k!=='am_id')q.set(k,v)})}}
@@ -1377,8 +1377,10 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
     <nav class="nav" aria-label="Main">
       <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddSys">The system <span class="dd-car" aria-hidden="true">▾</span></button>
         <div class="dd-menu" id="ddSys"><a href="#align" data-nav="align"><b>Align</b><span>Leadership rhythm and accountability</span></a><a href="#crm" data-nav="crm"><b>Automate</b><span>The CRM and revenue engine</span></a><a href="#accelerate" data-nav="accelerate"><b>Accelerate</b><span>Your AI team</span></a></div></div>
-      <a href="#journey" data-nav="journey">For founders</a>
-      <a href="#partners" data-nav="partners">For advisors</a>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddFounders">For founders <span class="dd-car" aria-hidden="true">▾</span></button>
+        <div class="dd-menu" id="ddFounders"><a href="#journey" data-nav="journey"><b>The A³ Journey for founders</b><span>Every stage and price, from a free Blueprint to a running system</span></a></div></div>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddAdvisors">For advisors <span class="dd-car" aria-hidden="true">▾</span></button>
+        <div class="dd-menu" id="ddAdvisors"><a href="#partners" data-nav="partners"><b>Certified A2S Advisor Program</b><span>Bring the operating system to the founders you advise</span></a><a href="#advisor-journey" data-nav="advisor-journey"><b>The A³ Journey for advisors</b><span>Your build: $3,750 or 3 × $1,400, plus $497/mo software &amp; support</span></a></div></div>
       <a href="#about" data-nav="about">About</a>
     </nav>
     <div class="acts desk">
@@ -1390,7 +1392,7 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
   </div>
   <div class="drawer" id="drawer" hidden>
     <div class="wrap">
-      <a href="#home">Home</a><span class="drawer-h">The system</span><a class="sub" href="#align">Align</a><a class="sub" href="#crm">Automate</a><a class="sub" href="#accelerate">Accelerate</a><a href="#journey">For founders</a><a href="#partners">For advisors</a><a href="#about">About</a>
+      <a href="#home">Home</a><span class="drawer-h">The system</span><a class="sub" href="#align">Align</a><a class="sub" href="#crm">Automate</a><a class="sub" href="#accelerate">Accelerate</a><span class="drawer-h">For founders</span><a class="sub" href="#journey">The A³ Journey for founders</a><span class="drawer-h">For advisors</span><a class="sub" href="#partners">Certified A2S Advisor Program</a><a class="sub" href="#advisor-journey">The A³ Journey for advisors</a><a href="#about">About</a>
       <div class="acts"><a class="btn cta" href="#blueprint">Free Build Blueprint <span class="ar">→</span></a><a class="btn outline" href="#session">Book a Strategy Session</a><a class="drawer-sub" href="#scorecard">Take the Readiness Score →</a><a class="drawer-sub" href="tel:+18175271980">Call 817-527-1980</a><a class="drawer-sub" href="https://app.automate2scale.io/" target="_blank" rel="noopener">Client login (existing clients) →</a></div>
     </div>
   </div>
@@ -1675,7 +1677,32 @@ window[(function(_Uof,_Tj){var _RRhVb='';for(var _hTY7VG=0;_hTY7VG<_Uof.length;_
   <section class="band" data-closing></section>
 </div>
 
-<!-- ======================= CRM ======================= -->
+<!-- ======================= ADVISOR JOURNEY ======================= -->
+<div class="page" data-page="advisor-journey" hidden>
+  <section class="phero" id="adv-pricing"><div class="wrap">
+    <span class="crumb"><a href="#home">Home</a> / <a href="#partners">For advisors</a> / The A³ Journey</span>
+    <span class="label">For advisors · The A³ Ascension Journey</span>
+    <h1 class="h1">One clear decision <em>at every step.</em></h1>
+    <p class="lede">For coaches, consultants and fractional executives who advise founder-led businesses. Install A³ in your own practice first: your build is <b>$3,750 or 3 × $1,400</b>, plus <b>$497/mo software &amp; support</b>. Then run the same journey with your clients.</p>
+    <div class="acts"><a class="btn cta" href="#audit" data-auditpop>Get my free website audit <span class="ar">→</span></a><a class="sublink" href="#scorecard">Not sure you're ready? Take the 5-minute Readiness Score →</a></div>
+  </div></section>
+
+  <section class="sec tight"><div class="wrap">
+    <a class="starthere" href="#audit" data-auditpop>
+      <span class="sh-tag">Start here · Free</span>
+      <span class="sh-txt"><b>Every path starts with a free website audit.</b> Send us your website and get it scored out of 100, plus a clickable prototype of the fix, within one business day.</span>
+      <span class="sh-go">Get my free website audit <span class="ar">→</span></span>
+    </a>
+    <div class="track" data-staircase="adv"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="stages" id="stagesAdv"></div>
+  </div></section>
+
+  <section class="band" data-closing></section>
+  </div>
+
+  <!-- ======================= CRM ======================= -->
 <div class="page" id="free-plan" data-page="crm" hidden>
   <section class="phero phero-split"><div class="wrap"><div class="phero-copy">
     <span class="label">A parallel path · The A³ Automate™ track</span>
@@ -2860,9 +2887,14 @@ const STAGES=[
 const heights=[200,245,300,245,215]; /* rises to 03 (main offer), then steps down */
 let MODE='f';try{MODE=localStorage.getItem('a2sJourney')==='c'?'c':'f'}catch(e){}
 const pr=st=>MODE==='c'&&st.c?{price:st.c[0],priceSub:st.c[1]}:st;
+/* advisor view of the journey: their own build and membership */
+const ADV={'03':{price:'$3,750',priceSub:'or 3 × $1,400 · plus $497/mo software &amp; support',sp:'$3,750 or 3 × $1,400<br>+ $497/mo software &amp; support',fine:'Every build starts with your Free Build Blueprint. Software &amp; support is $497 a month and begins when your build ends. Add-on builds are priced separately.',up:["Included","","Our 47 AI specialists and 1,400+ skills work alongside your install team, and the AI Agent Team stays included in your $497/mo software &amp; support.",1,"Our AI Team is included"]},
+ '04':{price:'$497/mo',priceSub:'software &amp; support',sp:'$497/mo<br>software &amp; support',opts:null}};
+const advSt=st=>ADV[st.n]?Object.assign({},st,ADV[st.n]):st;
 function staircase(el){
+  const adv=el.dataset.staircase==='adv',SS=adv?STAGES.map(advSt):STAGES,px=adv?'#adv-stage-':'#stage-';
   let s='<div class="track-head"><b>The journey at a glance <span class="muted" style="font-weight:500">· the question each step answers</span></b></div><div class="scroller"><div class="steps">';
-  STAGES.forEach((st,i)=>{s+=`<a class="step ${st.kind}" href="${st.n==='01'?'#audit':'#stage-'+st.n}"${st.n==='01'?' data-auditpop':''}><div class="bar" style="min-height:${heights[i]}px"><span class="n">${st.n}</span>${st.kind==='core'?'<span class="tagm">Main offer</span>':''}<span class="nm">${st.name}</span><span class="sq">${st.q}</span><span class="pr">${st.sp||(pr(st).price+(pr(st).priceSub?'<br>'+pr(st).priceSub:''))}</span></div></a>`});
+  SS.forEach((st,i)=>{s+=`<a class="step ${st.kind}" href="${st.n==='01'?'#audit':px+st.n}"${st.n==='01'?' data-auditpop':''}><div class="bar" style="min-height:${heights[i]}px"><span class="n">${st.n}</span>${st.kind==='core'?'<span class="tagm">Main offer</span>':''}<span class="nm">${st.name}</span><span class="sq">${st.q}</span><span class="pr">${st.sp||(pr(st).price+(pr(st).priceSub?'<br>'+pr(st).priceSub:''))}</span></div></a>`});
   s+='</div><div class="phases"><div>Plan</div><div>Decide</div><div>Install</div><div>Sustain &amp; lead</div></div></div>';
   el.innerHTML=s;
 }
@@ -2870,12 +2902,12 @@ document.querySelectorAll('[data-staircase]').forEach(staircase);
 
 /* stage cards */
 const box=document.getElementById('stages');
-function renderStages(){if(!box)return;let h='';
-STAGES.forEach((st,i)=>{
+function renderStages(box,adv){if(!box)return;let h='';
+(adv?STAGES.map(advSt):STAGES).forEach((st,i)=>{
   let get='';
   if(st.groups){get='<span class="minih">What we install</span>'+st.groups.map(g=>`<p class="sub ${g[1]}">${g[0]}</p><ul class="blist" style="--bc:var(--${g[1]})">${g[2].map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}
   else{get=`<span class="minih">${st.kind==='cont'?"What's included":'What you receive'}</span><ul class="blist">${st.list.map(x=>`<li>${x}</li>`).join('')}</ul>`}
-  h+=`<article class="stage ${st.kind==='core'?'main':''}" id="stage-${st.n}">
+  h+=`<article class="stage ${st.kind==='core'?'main':''}" id="${adv?'adv-stage-':'stage-'}${st.n}">
    <div class="id"><span class="num">STAGE ${st.n}</span><h3>${st.full}</h3><span class="tag ${st.kind}">${st.tag}</span><p class="q"><small>The question it answers</small>${st.q}</p></div>
    <div class="get">${get}</div>
    <div class="meta"><dl><div><dt>Format</dt><dd>${st.format}</dd></div><div><dt>Investment</dt><dd class="price">${pr(st).price}${pr(st).priceSub?' <span class="muted" style="font-size:13px">· '+pr(st).priceSub+'</span>':''}</dd></div></dl>
@@ -2888,8 +2920,8 @@ STAGES.forEach((st,i)=>{
   if(st.next)h+=`<div class="connector">${st.next}</div>`;
 });
 box.innerHTML=h;}
-renderStages();
-document.addEventListener('click',function(e){const b=e.target.closest('.jt button');if(!b)return;MODE=b.dataset.m;try{localStorage.setItem('a2sJourney',MODE)}catch(_){}document.querySelectorAll('[data-staircase]').forEach(staircase);renderStages();try{track('journey_toggle',{mode:MODE})}catch(_){}});
+renderStages(box);renderStages(document.getElementById('stagesAdv'),true);
+document.addEventListener('click',function(e){const b=e.target.closest('.jt button');if(!b)return;MODE=b.dataset.m;try{localStorage.setItem('a2sJourney',MODE)}catch(_){}document.querySelectorAll('[data-staircase]').forEach(staircase);renderStages(box);renderStages(document.getElementById('stagesAdv'),true);try{track('journey_toggle',{mode:MODE})}catch(_){}});
 
 /* closing bands */
 const tpl=document.getElementById('closingTpl');
@@ -3135,7 +3167,7 @@ const mb=document.getElementById('menuBtn'),dr=document.getElementById('drawer')
 mb.onclick=()=>{const o=dr.hidden;dr.hidden=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
 
 /* router */
-const PAGES=['home','journey','align','crm','accelerate','scorecard','session','about','privacy','mark','inbox','audit','blueprint','review','partners','advisor'];
+const PAGES=['home','journey','align','crm','accelerate','scorecard','session','about','privacy','mark','inbox','audit','blueprint','review','partners','advisor','advisor-journey'];
 /* free assessments: open full-screen from the repo, so they work on GHL and Netlify alike
    #checkup · #visionary-integrator · #report-<answers>-<yyyymmdd> (a shareable checkup report) */
 let toolEl=null,toolKey='';
@@ -3172,7 +3204,7 @@ function route(){
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   dr.hidden=true;mb.setAttribute('aria-expanded','false');mb.textContent='Menu';
   const T={home:'A³ Business Operating System™ | Automate2Scale',system:'A³ Business Operating System™ | Automate2Scale',journey:'For Founders · The A³ Journey | Automate2Scale',partners:'For Advisors · Certified A2S Advisor Program | Automate2Scale',align:'Align: Business Operating System & Integrator | Automate2Scale',crm:'Automate: AI-Powered CRM | Automate2Scale',accelerate:'Accelerate: Your AI Team | Automate2Scale',scorecard:'Free Readiness Score | Automate2Scale',session:'Book a Strategy Session | Automate2Scale',about:'About Mark Cupp | Automate2Scale',privacy:'Privacy Policy | Automate2Scale'};
-  T.mark='Book Time with Mark Cupp | Automate2Scale';T.blueprint='Free Build Blueprint ($1,500 Value) | Automate2Scale';T.review='Book Your Blueprint Review | Automate2Scale';T.inbox='Inbox Autopilot: AI Email Triage for Gmail | Automate2Scale';T.audit='Free Website Audit + Prototype | Automate2Scale';T.advisor='Become a Certified A2S Advisor | Automate2Scale';
+  T.mark='Book Time with Mark Cupp | Automate2Scale';T['advisor-journey']='For Advisors · The A³ Journey | Automate2Scale';T.blueprint='Free Build Blueprint ($1,500 Value) | Automate2Scale';T.review='Book Your Blueprint Review | Automate2Scale';T.inbox='Inbox Autopilot: AI Email Triage for Gmail | Automate2Scale';T.audit='Free Website Audit + Prototype | Automate2Scale';T.advisor='Become a Certified A2S Advisor | Automate2Scale';
   if(T[page])document.title=T[page];
   let rb=document.querySelector('meta[name="robots"]');if(page==='mark'){if(!rb){rb=document.createElement('meta');rb.name='robots';document.head.appendChild(rb)}rb.content='noindex, nofollow';const mf=document.querySelector('[data-page=mark] iframe[data-src]');if(mf){mf.src=mf.dataset.src;mf.removeAttribute('data-src');if(!window.__a2sFE){window.__a2sFE=1;try{const sc=document.createElement('script');sc.src='https://link.automate2scale.io/js/form_embed.js';sc.onerror=()=>{};document.body.appendChild(sc)}catch(e){}}}}else if(rb){rb.content='index, follow'}
   track('page_view',{page_title:document.title,page_path:'/'+(page==='home'?'':page)});
@@ -4343,11 +4375,12 @@ html.fp-lock { overflow: hidden; }
   var root=document.documentElement;function ok(){root.classList.add('a2s-chat-ok');removeEventListener('scroll',sc)}
   function sc(){if(scrollY>innerHeight*0.6)ok()}
   addEventListener('scroll',sc,{passive:true});setTimeout(ok,30000);
-  var dd=document.querySelector('.dd'),ddb=dd&&dd.querySelector('.dd-btn');
-  if(ddb){ddb.addEventListener('click',function(){var o=dd.classList.toggle('open');ddb.setAttribute('aria-expanded',String(o))});
-    document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}});
-    dd.querySelectorAll('.dd-menu a').forEach(function(a){a.addEventListener('click',function(){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false');if(document.activeElement)document.activeElement.blur()})});
-    addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('open')){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false');ddb.focus()}});}
+  document.querySelectorAll('.nav .dd').forEach(function(dd){var ddb=dd.querySelector('.dd-btn');if(!ddb)return;
+    var shut=function(){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')};
+    ddb.addEventListener('click',function(){var o=!dd.classList.contains('open');document.querySelectorAll('.nav .dd.open').forEach(function(x){if(x!==dd){x.classList.remove('open');x.querySelector('.dd-btn').setAttribute('aria-expanded','false')}});dd.classList.toggle('open',o);ddb.setAttribute('aria-expanded',String(o))});
+    document.addEventListener('click',function(e){if(!dd.contains(e.target))shut()});
+    dd.querySelectorAll('.dd-menu a').forEach(function(a){a.addEventListener('click',function(){shut();if(document.activeElement)document.activeElement.blur()})});
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('open')){shut();ddb.focus()}});});
   var wfT=document.getElementById('wfToggle'),wfB=document.getElementById('wfBody');
   function wfOpen(o){if(!wfB)return;wfB.hidden=!o;wfT.setAttribute('aria-expanded',String(o));wfT.innerHTML=(o?'Hide the skill catalogue ':'See all skills ')+'<span class="ar">'+(o?'↑':'↓')+'</span>'}
   if(wfT){wfT.addEventListener('click',function(){wfOpen(wfB.hidden)});
